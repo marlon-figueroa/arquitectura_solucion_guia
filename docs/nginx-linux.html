@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>nginx-linux</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">@page {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+@page portada {
+size: A4 portrait;
+margin: 0;
+@bottom-left { content: none; }
+@bottom-right { content: none; }
+}
+@page servicio-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Servicio en Linux · systemd";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-servicio-linux {
+page: servicio-linux;
+}
+@page nginx-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "NGINX en Linux";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-nginx-linux {
+page: nginx-linux;
+}
+@page ollama-vscode {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Ollama · modelos locales · VS Code";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-ollama-vscode {
+page: ollama-vscode;
+}
+body.doc-ollama-vscode pre,
+body.doc-ollama-vscode pre code,
+body.doc-ollama-vscode pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-ollama-vscode div.sourceCode,
+body.doc-ollama-vscode pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page migracion-medallon {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon {
+page: migracion-medallon;
+}
+@page modelado-datos {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos {
+page: modelado-datos;
+}
+@page modelado-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos figure.apaisada {
+page: modelado-apaisada;
+}
+@page migracion-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon figure.apaisada {
+page: migracion-apaisada;
+}
+@page apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+html {
+font-size: 10pt;
+}
+body {
+font-family: "ITC New Baskerville", Baskerville, "Libre Baskerville", serif;
+color: #232f3e;
+line-height: 1.45;
+margin: 0;
+hyphens: auto;
+-webkit-hyphens: auto;
+}
+h1, h2, h3, h4 {
+position: relative;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 700;
+line-height: 1.25;
+color: #1b2838;
+page-break-after: avoid;
+}
+h1 {
+font-size: 22pt;
+margin-bottom: 0.2em;
+}
+h2 {
+font-size: 16pt;
+margin-top: 1.3em;
+border-bottom: 1px solid #d5dde5;
+padding-bottom: 0.15em;
+}
+h3, h4 {
+font-weight: 500;
+font-size: 13pt;
+margin-top: 1.1em;
+}
+p, li {
+orphans: 3;
+widows: 3;
+}
+p {
+text-align: justify;
+}
+a {
+color: #1f4e79;
+text-decoration: none;
+}
+figure {
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+break-inside: avoid;
+}
+figure img {
+display: block;
+max-width: 100%;
+max-height: 220mm;
+width: auto;
+height: auto;
+margin: 0 auto;
+object-fit: contain;
+}
+figure.apaisada {
+page: apaisada;
+break-before: page;
+break-after: page;
+}
+figure.apaisada img {
+max-height: 155mm;
+width: 100%;
+}
+figcaption {
+font-style: italic;
+font-size: 10pt;
+margin-top: 0.35em;
+}
+table {
+border-collapse: collapse;
+width: calc(100% - 1pt);
+border-right: 1pt solid #5c6b78;
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+font-size: 10pt;
+}
+th, td {
+border: 1pt solid #5c6b78;
+padding: 6px 8px;
+vertical-align: top;
+text-align: left;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+th {
+background: #f4f7fa;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 500;
+}
+code {
+font-family: Courier, "Courier New", monospace;
+font-size: 0.92em;
+}
+code b,
+code strong,
+b code,
+strong code {
+font-family: Courier, "Courier New", monospace;
+font-weight: 700;
+}
+@media print {
+.fuera-del-pdf {
+display: none;
+}
+}
+#TOC {
+break-after: page;
+margin: 0;
+padding: 0;
+background: none;
+border: none;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC::before {
+content: "Índice";
+display: block;
+margin: 0 0 5mm;
+padding-bottom: 2.4mm;
+border-bottom: 0.8mm solid #5a2d9a;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 22pt;
+font-weight: 700;
+line-height: 1.2;
+color: #1b2838;
+}
+#TOC ul {
+list-style: none;
+margin: 0;
+padding: 0;
+}
+#TOC li {
+margin: 0;
+padding: 0;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC > ul > li > a {
+display: none;
+}
+#TOC a {
+display: flex;
+align-items: baseline;
+gap: 2.5mm;
+color: #1b2838;
+text-decoration: none;
+text-align: left;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+#TOC > ul > li > ul > li {
+padding: 1.25mm 0 1mm;
+}
+#TOC > ul > li > ul > li > a {
+font-size: 11pt;
+font-weight: 500;
+}
+#TOC ul ul ul {
+margin-top: 0.4mm;
+}
+#TOC li li li {
+padding: 0.2mm 0 0.2mm 6mm;
+}
+#TOC li li li a {
+font-size: 10pt;
+font-weight: 400;
+color: #33414f;
+}
+#TOC a::after {
+content: "";
+order: 1;
+flex: 1 1 auto;
+border-bottom: 0.25mm dotted #c5ced6;
+transform: translateY(-0.45mm);
+}
+#TOC .toc-pagina {
+order: 2;
+flex: 0 0 auto;
+font-variant-numeric: tabular-nums;
+font-weight: 500;
+font-size: 10pt;
+color: #5a2d9a;
+}
+#TOC li li li .toc-pagina {
+font-weight: 400;
+color: #5c6b78;
+}
+.toc-ancla {
+position: absolute;
+left: 0;
+top: 0;
+color: #ffffff;
+font-size: 4pt;
+line-height: 1;
+white-space: nowrap;
+}
+blockquote {
+margin-left: 0;
+padding-left: 12px;
+border-left: 3px solid #8c4fff;
+color: #33414f;
+}
+.portada {
+page: portada;
+break-after: page;
+box-sizing: border-box;
+width: 210mm;
+height: 297mm;
+margin: 0;
+background: #ffffff;
+color: #2c3338;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+.portada-banda {
+position: relative;
+flex: 1.15;
+display: flex;
+flex-direction: column;
+justify-content: center;
+box-sizing: border-box;
+padding: 22mm 18mm 12mm;
+background: #ffffff;
+color: #2c3338;
+border-bottom: 0.3mm solid #d5dbe0;
+}
+.portada-banda::before {
+content: "";
+position: absolute;
+top: 14mm;
+left: 18mm;
+width: 18mm;
+height: 0.45mm;
+background: #5f6b76;
+}
+.portada-kicker {
+margin: 0 0 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-titulo {
+margin: 0;
+font-family: Baskerville, "ITC New Baskerville", "Libre Baskerville", serif;
+font-size: 34pt;
+line-height: 1.08;
+font-weight: 700;
+letter-spacing: -0.015em;
+color: #243038;
+}
+.portada-caso {
+margin: 7mm 0 0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 12pt;
+font-weight: 500;
+color: #3e4a53;
+}
+.portada-capas {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 7mm;
+margin: 12mm 0 0;
+}
+.portada-capas p {
+margin: 0;
+padding-top: 3.5mm;
+border-top: 0.3mm solid #c5ced6;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+line-height: 1.25;
+color: #243038;
+}
+.portada-capas span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-cuerpo {
+flex: 1;
+display: flex;
+flex-direction: column;
+box-sizing: border-box;
+padding: 12mm 18mm 16mm;
+}
+.portada-autor {
+margin: 0 0 6mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 13pt;
+font-weight: 500;
+color: #243038;
+}
+.portada-autor span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8.5pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada p {
+text-align: left;
+hyphens: manual;
+}
+.portada-lead {
+margin: 0;
+max-width: 158mm;
+font-size: 11pt;
+line-height: 1.45;
+color: #3e4a53;
+}
+.portada-lista {
+list-style: none;
+margin: 8mm 0 0;
+padding: 0;
+counter-reset: pieza;
+}
+.portada-lista li {
+counter-increment: pieza;
+display: grid;
+grid-template-columns: 12mm 1fr;
+gap: 3mm;
+align-items: baseline;
+margin: 0;
+padding: 3.2mm 0;
+border-top: 0.25mm solid #d5dbe0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+color: #243038;
+}
+.portada-lista li:last-child {
+border-bottom: 0.25mm solid #d5dbe0;
+}
+.portada-lista li::before {
+content: counter(pieza, decimal-leading-zero);
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.04em;
+color: #5f6b76;
+}
+.portada-nota {
+margin: auto 0 0;
+padding-top: 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 9pt;
+color: #5c6b78;
+}
+</style>
+</head>
+<body class="doc-nginx-linux">
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#nginx-en-linux" id="toc-nginx-en-linux">NGINX en Linux</a>
+<ul>
+<li><a href="#qué-es-nginx" id="toc-qué-es-nginx">Qué es NGINX</a></li>
+<li><a href="#instalación-y-servicio" id="toc-instalación-y-servicio">Instalación y servicio</a></li>
+<li><a href="#uso-diario" id="toc-uso-diario">Uso diario</a></li>
+<li><a href="#árbol-de-configuración" id="toc-árbol-de-configuración">Árbol de configuración</a></li>
+<li><a href="#bloques-y-directivas" id="toc-bloques-y-directivas">Bloques y directivas</a></li>
+<li><a href="#proxy-inverso" id="toc-proxy-inverso">Proxy
+inverso</a></li>
+<li><a href="#tls" id="toc-tls">TLS</a></li>
+<li><a href="#angular-en-el-puerto-443" id="toc-angular-en-el-puerto-443">Angular en el puerto 443</a></li>
+<li><a href="#manejo-del-proceso" id="toc-manejo-del-proceso">Manejo del
+proceso</a></li>
+<li><a href="#mantenimiento" id="toc-mantenimiento">Mantenimiento</a></li>
+<li><a href="#monitoreo" id="toc-monitoreo">Monitoreo</a></li>
+<li><a href="#buenas-prácticas" id="toc-buenas-prácticas">Buenas
+prácticas</a></li>
+<li><a href="#ejemplo-reunido" id="toc-ejemplo-reunido">Ejemplo
+reunido</a></li>
+<li><a href="#glosario" id="toc-glosario">Glosario</a></li>
+</ul></li>
+</ul>
+</nav>
+<section class="portada">
+<div class="portada-banda">
+<p class="portada-kicker">
+Linux · NGINX
+</p>
+<p class="portada-titulo">
+NGINX en Linux
+</p>
+<p class="portada-caso">
+Servidor web, proxy inverso y TLS
+</p>
+<div class="portada-capas">
+<p>
+<span>Servir</span>Estático y estático con caché
+</p>
+<p>
+<span>Enviar</span>Proxy a backends
+</p>
+<p>
+<span>Operar</span>systemd y recarga suave
+</p>
+</div>
+</div>
+<div class="portada-cuerpo">
+<p class="portada-autor">
+<span>Autor</span>Marlon Figueroa
+</p>
+<p class="portada-lead">
+Uso, configuración, mantenimiento y monitoreo de NGINX open source en un
+servidor Linux. Incluye systemd, archivos de configuración, proxy
+inverso, TLS y hábitos de operación.
+</p>
+<ul class="portada-lista">
+<li>
+Instalación y comando diario
+</li>
+<li>
+Angular en 443: Certbot y autofirmado
+</li>
+<li>
+Logs, estado y buenas prácticas
+</li>
+</ul>
+<p class="portada-nota">
+Documento didáctico. Los nombres de sitio y rutas son de ejemplo.
+</p>
+</div>
+</section>
+<h1 id="nginx-en-linux">NGINX en Linux</h1>
+<p><strong>NGINX</strong> es un servidor que atiende HTTP y HTTPS con
+pocos procesos y muchas conexiones a la vez. En Linux suele instalarse
+como paquete, configurarse en <code>/etc/nginx/</code> y administrarse
+con <strong>systemd</strong> y el binario <code>nginx</code>. Este texto
+cubre ese escenario: no NGINX Plus, no OpenResty en detalle, no un
+controlador de Kubernetes ni un WAF de terceros.</p>
+<h2 id="qué-es-nginx">Qué es NGINX</h2>
+<p>NGINX separa dos papeles en el proceso:</p>
+<ul>
+<li><strong>Proceso maestro (master):</strong> lee la configuración,
+abre puertos privilegiados si hace falta, lanza workers y aplica
+<code>reload</code> sin cortar el servicio entero.</li>
+<li><strong>Procesos worker:</strong> atienden conexiones. Cada worker
+es un proceso del sistema; no hay un hilo por cliente como en servidores
+más antiguos.</li>
+</ul>
+<p>En la práctica NGINX hace tres trabajos habituales en el mismo
+binario:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servidor web</td>
+<td>Sirve archivos estáticos (<code>root</code>, <code>index</code>)
+desde disco.</td>
+</tr>
+<tr>
+<td>Proxy inverso</td>
+<td>Recibe la petición del cliente y la reenvía a otra aplicación
+(<code>proxy_pass</code>).</td>
+</tr>
+<tr>
+<td>Terminación TLS</td>
+<td>Descifra HTTPS en NGINX y habla HTTP o HTTPS con el backend.</td>
+</tr>
+</tbody>
+</table>
+<p>El cliente solo ve el puerto de NGINX. La aplicación puede escuchar
+en <code>127.0.0.1</code> sin exponerse a internet.</p>
+<h2 id="instalación-y-servicio">Instalación y servicio</h2>
+<p>En Debian y Ubuntu el paquete <code>nginx</code> trae la unidad
+<code>nginx.service</code>. En RHEL, AlmaLinux y Rocky, el paquete suele
+llamarse igual. Para versiones recientes muchos equipos usan el <a href="https://nginx.org/en/linux_packages.html">repositorio oficial de
+NGINX</a>; el nombre del paquete y la ruta de logs pueden cambiar un
+poco, pero la idea es la misma.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nginx</span> <span class="at">-v</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> status nginx.service</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable <span class="at">--now</span> nginx.service</span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudo systemctl start nginx</code></td>
+<td>Arranca NGINX si estaba parado.</td>
+</tr>
+<tr>
+<td><code>sudo systemctl stop nginx</code></td>
+<td>Para el maestro y los workers.</td>
+</tr>
+<tr>
+<td><code>sudo systemctl reload nginx</code></td>
+<td>Pide a NGINX que relea la config y recargue sin cortar conexiones
+activas.</td>
+</tr>
+<tr>
+<td><code>sudo systemctl restart nginx</code></td>
+<td>Para y vuelve a arrancar. Útil si el reload falla o tras un cambio
+de binario.</td>
+</tr>
+<tr>
+<td><code>sudo systemctl enable nginx</code></td>
+<td>Deja el servicio en el arranque del sistema.</td>
+</tr>
+</tbody>
+</table>
+<p><code>reload</code> es la operación habitual tras editar
+configuración. <code>restart</code> corta todas las conexiones. Tras
+actualizar el paquete del sistema, conviene <code>nginx -t</code> y
+luego <code>reload</code> o <code>restart</code> según lo que indique la
+distribución.</p>
+<h2 id="uso-diario">Uso diario</h2>
+<p>El administrador alterna entre <strong>systemctl</strong> y el
+binario <strong>nginx</strong>:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> nginx <span class="at">-t</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> nginx <span class="at">-T</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl reload nginx</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sI</span> http://127.0.0.1/</span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nginx -t</code></td>
+<td>Comprueba sintaxis y rutas de certificados sin aplicar cambios.
+Obligatorio antes de cada reload en producción.</td>
+</tr>
+<tr>
+<td><code>nginx -T</code></td>
+<td>Muestra la configuración ya mezclada (todos los
+<code>include</code>), útil para ver qué regla manda.</td>
+</tr>
+<tr>
+<td><code>systemctl reload nginx</code></td>
+<td>Aplica la config que pasó <code>-t</code>.</td>
+</tr>
+<tr>
+<td><code>curl -sI</code> o <code>curl -vk</code></td>
+<td>Prueba un <code>server_name</code>, un puerto o HTTPS desde la
+propia máquina.</td>
+</tr>
+</tbody>
+</table>
+<p>Si <code>nginx -t</code> falla, no hagas <code>reload</code>: el
+proceso viejo sigue con la config anterior y el disco queda con un error
+que hay que corregir.</p>
+<h2 id="árbol-de-configuración">Árbol de configuración</h2>
+<p>El archivo raíz es <code>/etc/nginx/nginx.conf</code>. Casi nunca se
+edita entero; al final trae <code>include</code> hacia otros
+archivos.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/nginx/nginx.conf</code></td>
+<td>Contexto global: <code>user</code>, <code>worker_processes</code>,
+bloque <code>events</code>, bloque <code>http</code> con includes.</td>
+</tr>
+<tr>
+<td><code>/etc/nginx/conf.d/*.conf</code></td>
+<td>Un archivo por sitio o por rol. Común en RHEL y en instalaciones
+mínimas.</td>
+</tr>
+<tr>
+<td><code>/etc/nginx/sites-available/</code></td>
+<td>Sitios definidos (Debian/Ubuntu).</td>
+</tr>
+<tr>
+<td><code>/etc/nginx/sites-enabled/</code></td>
+<td>Enlaces simbólicos a lo que está activo. Solo lo enlazado se
+carga.</td>
+</tr>
+<tr>
+<td><code>/etc/nginx/mime.types</code></td>
+<td>Tipos MIME incluidos desde <code>http</code>.</td>
+</tr>
+<tr>
+<td><code>/var/log/nginx/access.log</code> y <code>error.log</code></td>
+<td>Logs por defecto (rutas pueden variar).</td>
+</tr>
+</tbody>
+</table>
+<p>Regla práctica: un sitio nuevo en Debian suele ser un archivo en
+<code>sites-available</code>, un enlace en <code>sites-enabled</code> y
+<code>nginx -t &amp;&amp; systemctl reload nginx</code>. En RHEL, un
+<code>.conf</code> nuevo en <code>conf.d/</code> suele bastar.</p>
+<h2 id="bloques-y-directivas">Bloques y directivas</h2>
+<p>La configuración es jerárquica. Cada bloque <code>{ }</code> anida
+contexto.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Nivel</th>
+<th>Contenido típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>events</code></td>
+<td>Global</td>
+<td><code>worker_connections</code> — cuántas conexiones por
+worker.</td>
+</tr>
+<tr>
+<td><code>http</code></td>
+<td>Global</td>
+<td>Directivas HTTP compartidas y <code>server</code> dentro.</td>
+</tr>
+<tr>
+<td><code>server</code></td>
+<td>Virtual host</td>
+<td><code>listen</code>, <code>server_name</code>,
+<code>location</code>, TLS.</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>URI</td>
+<td><code>root</code>, <code>proxy_pass</code>, reglas por ruta.</td>
+</tr>
+<tr>
+<td><code>upstream</code></td>
+<td>Dentro de <code>http</code></td>
+<td>Grupo de backends para balanceo.</td>
+</tr>
+</tbody>
+</table>
+<p>Directivas que aparecen en casi todo despliegue:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Qué fija</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>listen</code></td>
+<td>Puerto e interfaz (<code>80</code>, <code>443 ssl</code>,
+<code>8080</code>).</td>
+</tr>
+<tr>
+<td><code>server_name</code></td>
+<td>Nombres que activan este <code>server</code> (SNI en HTTPS).</td>
+</tr>
+<tr>
+<td><code>root</code></td>
+<td>Directorio de archivos para peticiones estáticas.</td>
+</tr>
+<tr>
+<td><code>index</code></td>
+<td>Archivo por defecto (<code>index.html</code>).</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>Coincidencia de URI (<code>/</code>, <code>/api/</code>,
+<code>=</code> exacta, <code>~</code> regex).</td>
+</tr>
+<tr>
+<td><code>proxy_pass</code></td>
+<td>URL del backend (<code>http://127.0.0.1:8080</code>).</td>
+</tr>
+<tr>
+<td><code>ssl_certificate</code> y <code>ssl_certificate_key</code></td>
+<td>Par de certificado y clave privada.</td>
+</tr>
+<tr>
+<td><code>access_log</code> / <code>error_log</code></td>
+<td>Ruta o <code>off</code> por <code>server</code> o
+<code>location</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>El primer <code>location</code> que coincide gana según el tipo de
+modificador. Una <code>location /api/</code> más específica debe ir
+antes o usar prefijo claro; las regex tienen reglas de precedencia que
+conviene revisar en la documentación oficial cuando mezclas
+<code>^~</code> y <code>~</code>.</p>
+<h2 id="proxy-inverso">Proxy inverso</h2>
+<p>Un <code>server</code> escucha en el puerto público. Las peticiones
+hacia <code>/api/</code> van a una aplicación que solo escucha en
+localhost.</p>
+<pre class="nginx"><code>upstream api_backend {
+    server 127.0.0.1:8080;
+    keepalive 32;
+}
+
+server {
+    listen 80;
+    server_name ejemplo.local;
+
+    location /api/ {
+        proxy_pass http://api_backend/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_connect_timeout 10s;
+        proxy_read_timeout 60s;
+    }
+}</code></pre>
+<p>La barra final en <code>proxy_pass</code> importa:
+<code>http://api_backend/</code> reescribe la URI; sin barra se pasa la
+URI completa. Las cabeceras <code>X-Forwarded-*</code> permiten al
+backend saber IP real y si el cliente usó HTTPS delante del proxy.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pieza del ejemplo</th>
+<th>Rol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>upstream api_backend</code></td>
+<td>Nombre lógico del backend; permite añadir más <code>server</code>
+luego para balanceo.</td>
+</tr>
+<tr>
+<td><code>keepalive 32</code></td>
+<td>Reutiliza conexiones HTTP hacia el backend; reduce latencia frente a
+abrir TCP en cada petición.</td>
+</tr>
+<tr>
+<td><code>proxy_http_version 1.1</code></td>
+<td>HTTP/1.1 es necesario para keepalive hacia el upstream.</td>
+</tr>
+<tr>
+<td><code>proxy_set_header Host</code></td>
+<td>El backend recibe el mismo host que eligió el cliente (virtual host,
+enlaces absolutos).</td>
+</tr>
+<tr>
+<td><code>X-Real-IP</code></td>
+<td>IP del cliente vista por NGINX.</td>
+</tr>
+<tr>
+<td><code>X-Forwarded-For</code></td>
+<td>Cadena de proxies; útil si hay más de uno delante.</td>
+</tr>
+<tr>
+<td><code>X-Forwarded-Proto</code></td>
+<td><code>http</code> o <code>https</code> tal como llegó NGINX; la API
+puede generar URLs correctas.</td>
+</tr>
+<tr>
+<td><code>proxy_*_timeout</code></td>
+<td>Evita workers colgados si el backend no responde; ajusta según
+latencia real de la API.</td>
+</tr>
+</tbody>
+</table>
+<p>Si el backend tarda o cae, el <code>error.log</code> mostrará
+<code>upstream timed out</code> o <code>connection refused</code>.
+Ajusta timeouts y comprueba que el proceso escucha en la IP y puerto del
+<code>upstream</code>.</p>
+<h2 id="tls">TLS</h2>
+<p><strong>HTTPS</strong> añade cifrado y autenticación del servidor: el
+cliente y NGINX negocian TLS en el puerto <strong>443</strong> antes de
+enviar la petición HTTP. NGINX necesita dos piezas en disco: el
+<strong>certificado</strong> (público, lo ve el navegador) y la
+<strong>clave privada</strong> (solo en el servidor; sin ella no puede
+descifrar).</p>
+<p>En un host con varios sitios, el cliente envía el nombre en
+<strong>SNI</strong> (<code>server_name</code>); NGINX elige el bloque
+<code>server</code> correcto y el par certificado/clave que corresponde
+a ese nombre.</p>
+<p>HTTPS se configura en el mismo <code>server</code> o en uno dedicado
+al puerto 443:</p>
+<pre class="nginx"><code>server {
+    listen 443 ssl;
+    server_name ejemplo.local;
+
+    ssl_certificate     /etc/ssl/certs/ejemplo.crt;
+    ssl_certificate_key /etc/ssl/private/ejemplo.key;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+
+    location / {
+        root /var/www/ejemplo;
+        index index.html;
+    }
+}
+
+server {
+    listen 80;
+    server_name ejemplo.local;
+    return 301 https://$host$request_uri;
+}</code></pre>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Directiva o línea</th>
+<th>Qué hace en este ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>listen 443 ssl</code></td>
+<td>Escucha en 443 y activa TLS en este <code>server</code>.</td>
+</tr>
+<tr>
+<td><code>ssl_certificate</code></td>
+<td>Ruta al certificado (o cadena) que el servidor presenta al
+cliente.</td>
+</tr>
+<tr>
+<td><code>ssl_certificate_key</code></td>
+<td>Clave privada emparejada con ese certificado.</td>
+</tr>
+<tr>
+<td><code>ssl_protocols</code></td>
+<td>Versiones TLS permitidas; 1.2 y 1.3 son el mínimo razonable
+hoy.</td>
+</tr>
+<tr>
+<td><code>ssl_prefer_server_ciphers off</code></td>
+<td>En TLS 1.3 el cliente suele elegir cipher; esta línea evita
+preferencias obsoletas del servidor.</td>
+</tr>
+<tr>
+<td><code>return 301 https://$host$request_uri</code></td>
+<td>En el puerto 80, responde redirección permanente a la misma ruta
+pero por HTTPS. <code>$host</code> respeta el nombre que pidió el
+cliente.</td>
+</tr>
+</tbody>
+</table>
+<p>En producción los certificados suelen venir de Let’s Encrypt
+(<code>certbot</code>) o del PKI del banco. La clave privada no debe ser
+legible por usuarios de la aplicación; permisos <code>640</code> y grupo
+del que use NGINX (<code>www-data</code> / <code>nginx</code>).</p>
+<p>Redirigir todo el HTTP a HTTPS evita credenciales y cookies en claro.
+Mantén <code>nginx -t</code> después de cada cambio de ruta de
+certificado: un certificado caducado, un CN/SAN que no coincide con
+<code>server_name</code> o una ruta mal escrita impiden el
+<code>reload</code> o rompen el handshake (ver
+<code>SSL_do_handshake() failed</code> en <code>error.log</code>).</p>
+<h2 id="angular-en-el-puerto-443">Angular en el puerto 443</h2>
+<p>Este apartado une tres capas que en producción van separadas pero
+encadenadas: <strong>compilar</strong> la app, <strong>publicar</strong>
+los archivos en el servidor y <strong>exponer</strong> esos archivos por
+HTTPS con NGINX.</p>
+<h3 id="cómo-encaja-angular-con-nginx">Cómo encaja Angular con
+NGINX</h3>
+<p>Angular, una vez compilado, es una <strong>SPA</strong> (aplicación
+de una sola página): el navegador carga <code>index.html</code> y unos
+bundles JavaScript; las rutas como <code>/clientes/123</code> las
+resuelve el <strong>enrutador de Angular en el cliente</strong>, no
+existen como carpetas en disco. NGINX no ejecuta TypeScript ni Node en
+este modelo: solo sirve archivos estáticos.</p>
+<p>Si NGINX usara solo <code>try_files $uri $uri/ =404</code>, al
+refrescar el navegador en <code>/clientes/123</code> buscaría un archivo
+llamado <code>123</code> y devolvería <strong>404</strong>. Por eso el
+patrón habitual es devolver <code>index.html</code> cuando no hay
+archivo físico; el bundle ya cargado o que cargará con esa página
+rehidrata la ruta.</p>
+<p>Flujo resumido:</p>
+<ol type="1">
+<li>En la máquina de build:
+<code>ng build --configuration production</code> genera la carpeta
+<code>dist/…</code> (en Angular 17+ suele ser
+<code>dist/nombre-proyecto/browser</code>).</li>
+<li>En el servidor: copias ese contenido a una ruta fija, por ejemplo
+<code>/var/www/mi-app</code>, con permisos de lectura para el usuario
+worker de NGINX.</li>
+<li>En NGINX: un <code>server</code> con <code>listen 443 ssl</code>
+apunta <code>root</code> a esa carpeta y usa <code>try_files</code> para
+la SPA.</li>
+</ol>
+<p>Ejemplo de publicación (ajusta usuario y ruta):</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># En el servidor, directorio destino</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mkdir <span class="at">-p</span> /var/www/mi-app</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> rsync <span class="at">-av</span> <span class="at">--delete</span> ./dist/mi-app/browser/ /var/www/mi-app/</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> chown <span class="at">-R</span> root:www-data /var/www/mi-app</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> find /var/www/mi-app <span class="at">-type</span> d <span class="at">-exec</span> chmod 755 {} <span class="dt">\;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> find /var/www/mi-app <span class="at">-type</span> f <span class="at">-exec</span> chmod 644 {} <span class="dt">\;</span></span></code></pre></div>
+<p><code>rsync --delete</code> evita dejar JS viejos mezclados tras un
+despliegue nuevo. El usuario <code>www-data</code> (o
+<code>nginx</code>) debe poder leer; no hace falta que sea dueño si los
+permisos de grupo o «otros» permiten lectura.</p>
+<h3 id="bloque-estático-qué-hace-cada-directiva">Bloque estático: qué
+hace cada directiva</h3>
+<p>El mismo bloque se reutiliza dentro del <code>server</code> en 80
+(antes del certificado) y en 443 (con TLS):</p>
+<pre class="nginx"><code>location / {
+    root /var/www/mi-app;
+    index index.html;
+    try_files $uri $uri/ /index.html;
+}</code></pre>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>location /</code></td>
+<td>Aplica a todas las URIs de este <code>server</code> salvo otras
+<code>location</code> más específicas (p. ej. <code>/api/</code>).</td>
+</tr>
+<tr>
+<td><code>root /var/www/mi-app</code></td>
+<td>Ante la petición <code>/main.js</code>, NGINX busca el archivo
+<code>/var/www/mi-app/main.js</code>.</td>
+</tr>
+<tr>
+<td><code>index index.html</code></td>
+<td>Si la URI es un directorio, sirve <code>index.html</code> dentro de
+él.</td>
+</tr>
+<tr>
+<td><code>try_files $uri $uri/ /index.html</code></td>
+<td>1) ¿Existe archivo? → sírvelo. 2) ¿Existe directorio? → trátalo (con
+<code>index</code>). 3) Si no → sirve <code>/index.html</code> (ruta
+interna, sin redirección visible al usuario).</td>
+</tr>
+</tbody>
+</table>
+<p>Las peticiones a <code>*.js</code>, <code>*.css</code> e imágenes con
+hash en el nombre siguen yendo al archivo real; solo las rutas «de
+aplicación» caen en el fallback.</p>
+<h3 id="https-con-lets-encrypt-certbot">HTTPS con Let’s Encrypt
+(Certbot)</h3>
+<p><strong>Let’s Encrypt</strong> es una autoridad de certificación
+gratuita. Emite certificados de vida corta (~90 días).
+<strong>Certbot</strong> es el cliente que habla con la CA, guarda los
+PEM en el disco y puede modificar NGINX.</p>
+<p>El método más común con NGINX es <strong>HTTP-01</strong>: Let’s
+Encrypt pide una prueba en
+<code>http://tu-dominio/.well-known/acme-challenge/...</code>. NGINX
+debe atender el puerto <strong>80</strong> con el
+<code>server_name</code> correcto para que la prueba llegue a este
+servidor. Por eso el orden habitual es: sitio en HTTP funcionando →
+luego Certbot → luego redirección total a HTTPS.</p>
+<p>Requisitos previos: el registro DNS de <code>app.ejemplo.com</code>
+apunta a la IP del servidor; firewall y balanceadores permiten tráfico
+entrante en 80 y 443.</p>
+<h4 id="paso-1-instalar-certbot-y-el-plugin-de-nginx">Paso 1 — Instalar
+Certbot y el plugin de NGINX</h4>
+<p>En Debian/Ubuntu:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install certbot python3-certbot-nginx</span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Paquete</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>certbot</code></td>
+<td>Binario que obtiene, renueva y revoca certificados; escribe en
+<code>/etc/letsencrypt/</code>.</td>
+</tr>
+<tr>
+<td><code>python3-certbot-nginx</code></td>
+<td>Plugin que lee tu config NGINX, añade el desafío ACME y puede crear
+el bloque <code>listen 443 ssl</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>En RHEL/Alma/Rocky instala desde EPEL o el <a href="https://certbot.eff.org/">repositorio oficial de Certbot</a>; los
+nombres suelen ser los mismos.</p>
+<h4 id="paso-2-sitio-en-http-con-la-spa-lista">Paso 2 — Sitio en HTTP
+con la SPA lista</h4>
+<p>Define un <code>server</code> solo en el puerto 80 con el nombre real
+y los archivos ya desplegados. Certbot localizará este bloque por
+<code>server_name</code>:</p>
+<pre class="nginx"><code>server {
+    listen 80;
+    server_name app.ejemplo.com;
+
+    root /var/www/mi-app;
+    index index.html;
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}</code></pre>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Línea</th>
+<th>Por qué importa aquí</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>listen 80</code></td>
+<td>Puerto que usa HTTP-01 desde internet.</td>
+</tr>
+<tr>
+<td><code>server_name app.ejemplo.com</code></td>
+<td>Debe coincidir con el dominio del certificado y con el DNS.</td>
+</tr>
+<tr>
+<td><code>root</code> + <code>try_files</code></td>
+<td>Tu app ya debe responder en HTTP antes de pedir el certificado; así
+validas despliegue y desafío a la vez.</td>
+</tr>
+</tbody>
+</table>
+<p>Aplicar la config sin errores:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> nginx <span class="at">-t</span> <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> systemctl reload nginx</span></code></pre></div>
+<p><code>nginx -t</code> valida sintaxis y que las rutas de certificados
+existentes (si hay) sean legibles; no deja el servicio a medias si algo
+falla.</p>
+<h4 id="paso-3-emitir-el-certificado-e-integrar-https">Paso 3 — Emitir
+el certificado e integrar HTTPS</h4>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> certbot <span class="at">--nginx</span> <span class="at">-d</span> app.ejemplo.com</span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Parte del comando</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>certbot</code></td>
+<td>Cliente ACME.</td>
+</tr>
+<tr>
+<td><code>--nginx</code></td>
+<td>Usa el plugin: edita (o sugiere editar) los archivos en
+<code>/etc/nginx/</code>.</td>
+</tr>
+<tr>
+<td><code>-d app.ejemplo.com</code></td>
+<td>Dominio incluido en el certificado (puedes repetir <code>-d</code>
+para varios nombres).</td>
+</tr>
+</tbody>
+</table>
+<p>El asistente pide correo (avisos de expiración), aceptación de
+términos y, al final, si quieres <strong>redirigir todo HTTP a
+HTTPS</strong>. En producción conviene aceptar esa redirección.</p>
+<p>Tras el éxito, los archivos útiles viven en
+<code>/etc/letsencrypt/live/app.ejemplo.com/</code> (enlaces a versiones
+con fecha en <code>archive/</code>). Un bloque <strong>443</strong>
+equivalente al que deja Certbot — o que puedes mantener a mano — es:</p>
+<pre class="nginx"><code>server {
+    listen 443 ssl http2;
+    server_name app.ejemplo.com;
+
+    ssl_certificate     /etc/letsencrypt/live/app.ejemplo.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/app.ejemplo.com/privkey.pem;
+    include             /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam         /etc/letsencrypt/ssl-dhparams.pem;
+
+    root /var/www/mi-app;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+
+server {
+    listen 80;
+    server_name app.ejemplo.com;
+    return 301 https://$host$request_uri;
+}</code></pre>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Directiva / archivo</th>
+<th>Rol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>listen 443 ssl http2</code></td>
+<td>HTTPS en 443; <code>http2</code> permite HTTP/2 sobre TLS
+(multiplexación de peticiones).</td>
+</tr>
+<tr>
+<td><code>fullchain.pem</code></td>
+<td>Certificado del sitio + intermediarios; el navegador puede validar
+la cadena hasta una CA de confianza.</td>
+</tr>
+<tr>
+<td><code>privkey.pem</code></td>
+<td>Clave privada; nunca la sirvas como archivo estático ni la subas al
+repositorio de la app.</td>
+</tr>
+<tr>
+<td><code>options-ssl-nginx.conf</code></td>
+<td>Ciphers y opciones TLS recomendadas por Certbot; centraliza buenas
+prácticas.</td>
+</tr>
+<tr>
+<td><code>ssl-dhparam.pem</code></td>
+<td>Parámetros Diffie-Hellman para cipher suites que lo usan; refuerza
+el intercambio de claves.</td>
+</tr>
+</tbody>
+</table>
+<p>Si <code>options-ssl-nginx.conf</code> o
+<code>ssl-dhparams.pem</code> no existen, créalos con la guía de Certbot
+para tu versión; sin ellos puedes usar solo
+<code>ssl_protocols TLSv1.2 TLSv1.3</code> como en el bloque
+autofirmado, pero pierdes el perfil predefinido.</p>
+<h4 id="renovación-y-operación">Renovación y operación</h4>
+<p>Los certificados de Let’s Encrypt caducan; la renovación es parte del
+diseño:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> certbot renew <span class="at">--dry-run</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl list-timers <span class="kw">|</span> <span class="fu">grep</span> certbot</span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Explicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>certbot renew</code></td>
+<td>Solo renueva lo que está por vencer; no duplica certificados sanos
+cada día.</td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td>Simula contra la API de staging; útil para comprobar que el timer no
+fallará en silencio.</td>
+</tr>
+<tr>
+<td>Timer systemd</td>
+<td>Ejecuta <code>renew</code> dos veces al día; si hay certificado
+nuevo, los hooks recargan NGINX.</td>
+</tr>
+</tbody>
+</table>
+<p>Si cambias solo la app Angular, suele bastar <code>rsync</code> al
+<code>root</code>; no hace falta tocar Certbot. Si cambias
+<code>server_name</code> o dominios, emite un certificado nuevo con
+<code>-d</code> actualizado.</p>
+<p><strong>API en el mismo sitio:</strong> el front y la API comparten
+nombre y certificado. Las peticiones a <code>/api/</code> no deben caer
+en <code>try_files</code> de la SPA; define una
+<code>location /api/</code> con <code>proxy_pass</code> hacia tu backend
+en <code>127.0.0.1</code>, como en la sección de proxy inverso, dentro
+del mismo bloque <code>server</code> en 443.</p>
+<h3 id="certificado-autofirmado-laboratorio">Certificado autofirmado
+(laboratorio)</h3>
+<p>Aquí <strong>tú</strong> actúas como autoridad de certificación:
+generas certificado y clave en el servidor. El cifrado en tránsito
+funciona, pero ningún navegador confía en esa CA por defecto. Sirve para
+aprender, entornos locales o VLAN donde importas el <code>.crt</code> en
+cada equipo.</p>
+<p>No uses autofirmado en un dominio público si esperas que los usuarios
+entren sin advertencias.</p>
+<h4 id="paso-1-crear-certificado-y-clave-con-openssl">Paso 1 — Crear
+certificado y clave con OpenSSL</h4>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mkdir <span class="at">-p</span> /etc/ssl/private</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> openssl req <span class="at">-x509</span> <span class="at">-nodes</span> <span class="at">-days</span> 365 <span class="at">-newkey</span> rsa:2048 <span class="dt">\</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-keyout</span> /etc/ssl/private/mi-app-selfsigned.key <span class="dt">\</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-out</span> /etc/ssl/certs/mi-app-selfsigned.crt <span class="dt">\</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">-subj</span> <span class="st">&quot;/CN=app.ejemplo.local&quot;</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> chmod 640 /etc/ssl/private/mi-app-selfsigned.key</span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Opción / argumento</th>
+<th>Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>req -x509</code></td>
+<td>Crea un certificado autofirmado en un solo paso (no una CSR
+pendiente de firma externa).</td>
+</tr>
+<tr>
+<td><code>-nodes</code></td>
+<td>Sin cifrar la clave privada en disco (NGINX puede arrancar sin pedir
+contraseña en cada reload).</td>
+</tr>
+<tr>
+<td><code>-days 365</code></td>
+<td>Validez en días; tras eso hay que regenerar o el handshake
+fallará.</td>
+</tr>
+<tr>
+<td><code>-newkey rsa:2048</code></td>
+<td>Genera clave RSA nueva de 2048 bits junto con el certificado.</td>
+</tr>
+<tr>
+<td><code>-keyout</code> / <code>-out</code></td>
+<td>Rutas de clave privada y certificado público.</td>
+</tr>
+<tr>
+<td><code>-subj &quot;/CN=...&quot;</code></td>
+<td>Nombre común del certificado; debe coincidir con lo que el usuario
+escribe en el navegador (o con una entrada en
+<code>/etc/hosts</code>).</td>
+</tr>
+<tr>
+<td><code>chmod 640</code></td>
+<td>Solo root y el grupo autorizado leen la clave; el resto de usuarios
+no.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="paso-2-referenciar-el-par-en-nginx-puerto-443">Paso 2 —
+Referenciar el par en NGINX (puerto 443)</h4>
+<p>La parte Angular es idéntica a producción; solo cambian las rutas
+<code>ssl_*</code>:</p>
+<pre class="nginx"><code>server {
+    listen 443 ssl;
+    server_name app.ejemplo.local;
+
+    ssl_certificate     /etc/ssl/certs/mi-app-selfsigned.crt;
+    ssl_certificate_key /etc/ssl/private/mi-app-selfsigned.key;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    root /var/www/mi-app;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+
+server {
+    listen 80;
+    server_name app.ejemplo.local;
+    return 301 https://$host$request_uri;
+}</code></pre>
+<p>Tras guardar en <code>conf.d/</code> o
+<code>sites-available</code>:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> nginx <span class="at">-t</span> <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> systemctl reload nginx</span></code></pre></div>
+<h4 id="paso-3-probar-y-confiar-en-el-certificado">Paso 3 — Probar y
+confiar en el certificado</h4>
+<ul>
+<li><strong><code>/etc/hosts</code></strong> en tu PC: línea
+<code>203.0.113.10 app.ejemplo.local</code> si el servidor no tiene DNS
+interno.</li>
+<li><strong><code>curl -vk https://app.ejemplo.local/</code></strong> —
+<code>-k</code> ignora la verificación (solo diagnóstico);
+<code>-v</code> muestra el handshake y el CN del certificado.</li>
+<li><strong>Navegador:</strong> la primera visita muestra advertencia;
+en lab puedes aceptarla una vez o importar
+<code>mi-app-selfsigned.crt</code> como CA/confianza en el sistema
+operativo.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Let’s Encrypt (Certbot)</th>
+<th>Autofirmado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uso</td>
+<td>Producción con nombre público</td>
+<td>Lab, pruebas, red interna</td>
+</tr>
+<tr>
+<td>Confianza del navegador</td>
+<td>Sí, cadena reconocida</td>
+<td>Advertencia hasta importar o aceptar</td>
+</tr>
+<tr>
+<td>Renovación</td>
+<td>Automática con <code>certbot renew</code></td>
+<td>Manual antes de que venza <code>-days</code></td>
+</tr>
+<tr>
+<td>Requisitos</td>
+<td>DNS correcto y puerto 80 (u otro desafío ACME)</td>
+<td>Solo OpenSSL y NGINX</td>
+</tr>
+<tr>
+<td>Misma config SPA</td>
+<td><code>root</code> + <code>try_files</code> →
+<code>/index.html</code></td>
+<td>Igual</td>
+</tr>
+</tbody>
+</table>
+<h2 id="manejo-del-proceso">Manejo del proceso</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Qué ocurre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>systemctl reload nginx</code></td>
+<td>El maestro relee config, lanza workers nuevos y deja morir los
+viejos cuando terminan conexiones.</td>
+</tr>
+<tr>
+<td><code>systemctl restart nginx</code></td>
+<td>Cierre brusco y arranque de nuevo.</td>
+</tr>
+<tr>
+<td><code>nginx -s reload</code></td>
+<td>Equivalente enviado por señal al maestro (si systemd no está en
+medio).</td>
+</tr>
+<tr>
+<td><code>nginx -s quit</code></td>
+<td>Apagado ordenado.</td>
+</tr>
+</tbody>
+</table>
+<p>La directiva <code>user</code> en <code>nginx.conf</code> define con
+qué cuenta corren los <strong>workers</strong>. El maestro suele
+arrancar como root para abrir el puerto 80/443; los workers no deberían
+necesitar root. En Debian el usuario suele ser <code>www-data</code>; en
+RHEL, <code>nginx</code>.</p>
+<p>No edites la configuración en caliente en el único nodo sin
+<code>-t</code> ni backup. Un error de sintaxis en reload rechazado es
+mejor que un reload que deja half-workers con config distinta.</p>
+<h2 id="mantenimiento">Mantenimiento</h2>
+<p><strong>Antes de cada cambio:</strong> copia o control de versiones
+de <code>conf.d/</code> y <code>sites-available/</code>;
+<code>nginx -t</code>; <code>reload</code>.</p>
+<p><strong>Logs:</strong> crecen sin límite si no hay rotación. En
+muchas instalaciones <code>logrotate</code> ya trae reglas para
+<code>/var/log/nginx/*.log</code> con <code>reload</code> tras rotar.
+Comprueba que exista y que NGINX reabra los descriptores.</p>
+<p><strong>Actualización del paquete:</strong> el gestor instala el
+binario nuevo; la config en <code>/etc/nginx</code> se conserva salvo
+que el paquete deje un <code>.rpmnew</code> o <code>.dpkg-dist</code>.
+Revisa esos archivos tras el upgrade. Luego <code>nginx -t</code> y
+<code>systemctl reload nginx</code>.</p>
+<p><strong>Limpieza:</strong> quita enlaces rotos en
+<code>sites-enabled</code> y configs de prueba. Un
+<code>server_name</code> duplicado o un <code>default_server</code>
+olvidado produce comportamientos difíciles de depurar.</p>
+<p><strong>Permisos:</strong> solo lo que NGINX debe leer
+(<code>root</code>) necesita lectura para el usuario worker. No pongas
+claves TLS en directorios servidos como <code>root</code>.</p>
+<h2 id="monitoreo">Monitoreo</h2>
+<p><strong>Logs de acceso</strong> (<code>access.log</code>): una línea
+por petición — IP, método, URI, código, tamaño, referer. Sirve para
+volumen, códigos 4xx/5xx y rutas calientes.</p>
+<p><strong>Log de errores</strong> (<code>error.log</code>): fallos de
+configuración, TLS, upstream, permisos. Nivel <code>warn</code> o
+<code>error</code> en producción; <code>debug</code> solo en ventanas
+cortas porque llena disco.</p>
+<p>Patrones que conviene vigilar:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Mensaje o señal</th>
+<th>Suele indicar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>connect() failed</code> / <code>connection refused</code></td>
+<td>Backend caído o puerto equivocado.</td>
+</tr>
+<tr>
+<td><code>upstream timed out</code></td>
+<td>Backend lento o <code>proxy_read_timeout</code> corto.</td>
+</tr>
+<tr>
+<td><code>SSL_do_handshake() failed</code></td>
+<td>Cliente antiguo, certificado mal instalado o SNI incorrecto.</td>
+</tr>
+<tr>
+<td>Pico de <code>499</code> o <code>502</code> en access</td>
+<td>Cliente cerró antes de respuesta o upstream falló.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>stub_status</strong> (módulo
+<code>http_stub_status_module</code>, a menudo incluido): endpoint de
+métricas básicas. Debe escucharse solo en localhost o red admin:</p>
+<pre class="nginx"><code>location /nginx_status {
+    stub_status;
+    allow 127.0.0.1;
+    deny all;
+}</code></pre>
+<p><code>curl http://127.0.0.1/nginx_status</code> muestra conexiones
+activas y contadores. Para métricas exportables a Prometheus suele
+usarse el exporter oficial o NGINX Plus; aquí no entra en alcance.</p>
+<p><strong>systemd:</strong> <code>journalctl -u nginx.service -b</code>
+recoge arranques fallidos del servicio. Combinado con
+<code>error.log</code> cubre la mayoría de incidentes.</p>
+<h2 id="buenas-prácticas">Buenas prácticas</h2>
+<ul>
+<li>Ejecutar <strong>siempre</strong> <code>nginx -t</code> antes de
+<code>reload</code>.</li>
+<li><strong>Menor privilegio:</strong> workers con <code>user</code>
+dedicado; aplicaciones detrás del proxy sin puertos públicos.</li>
+<li><strong>Ocultar versión</strong> en respuestas de error:
+<code>server_tokens off;</code> en <code>http</code> (no sustituye
+parches de seguridad).</li>
+<li><strong>Límite de peticiones</strong> básico ante abuso:
+<code>limit_req_zone</code> y <code>limit_req</code> en
+<code>location</code> sensibles.</li>
+<li><strong>Cabeceras de seguridad</strong> en <code>server</code> o
+<code>location</code> cuando sirves HTML (<code>X-Frame-Options</code>,
+<code>Content-Security-Policy</code> según política).</li>
+<li><strong>No usar root del sistema</strong> como <code>root</code> de
+un sitio.</li>
+<li><strong>Backups y cambios graduales:</strong> un sitio por archivo;
+nombres claros; comentario con fecha y ticket si aplica.</li>
+<li><strong>Fail cerrando:</strong> si TLS o upstream no está listo,
+mejor que el <code>server</code> no responda bien que servir tráfico a
+un backend equivocado sin aviso en logs.</li>
+</ul>
+<h2 id="ejemplo-reunido">Ejemplo reunido</h2>
+<p>Sitio ficticio <code>app.ejemplo.local</code>: front
+<strong>Angular</strong> (o SPA similar) en <code>/</code>, API Java u
+otro backend en <code>/api/</code>, todo en HTTPS. El certificado del
+ejemplo asume un <code>.crt</code> de CA interna o autofirmado; en
+internet público sustituye las rutas <code>ssl_*</code> por las de Let’s
+Encrypt del apartado anterior.</p>
+<p>Lectura por bloques:</p>
+<ol type="1">
+<li><strong><code>upstream app_api</code></strong> — El proceso de la
+API escucha en <code>127.0.0.1:8080</code>; no está expuesto en el
+firewall.</li>
+<li><strong>Primer <code>server</code> (puerto 80)</strong> — Solo
+redirige a HTTPS; no sirve contenido en claro.</li>
+<li><strong>Segundo <code>server</code> (443)</strong> — Termina TLS,
+registra en logs propios y reparte tráfico por
+<code>location</code>.</li>
+</ol>
+<pre class="nginx"><code>upstream app_api {
+    server 127.0.0.1:8080;
+}
+
+server {
+    listen 80;
+    server_name app.ejemplo.local;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name app.ejemplo.local;
+
+    ssl_certificate     /etc/ssl/certs/app.ejemplo.local.crt;
+    ssl_certificate_key /etc/ssl/private/app.ejemplo.local.key;
+
+    access_log /var/log/nginx/app.ejemplo.access.log;
+    error_log  /var/log/nginx/app.ejemplo.error.log warn;
+
+    location / {
+        root /var/www/app.ejemplo;
+        index index.html;
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /api/ {
+        proxy_pass http://app_api/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}</code></pre>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th><code>location</code></th>
+<th>Comportamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Archivos del build Angular bajo <code>/var/www/app.ejemplo</code>;
+rutas de app sin archivo físico reciben <code>index.html</code>.</td>
+</tr>
+<tr>
+<td><code>/api/</code></td>
+<td>Todo lo que empieza por <code>/api/</code> va al upstream; la barra
+final en <code>proxy_pass</code> quita ese prefijo al reenviar (p. ej.
+<code>/api/users</code> → backend <code>/users</code> si el backend está
+montado en raíz).</td>
+</tr>
+</tbody>
+</table>
+<p>Guardar como <code>/etc/nginx/conf.d/app.ejemplo.conf</code> (RHEL) o
+en <code>sites-available</code> + enlace en <code>sites-enabled</code>
+(Debian). Siempre validar antes de aplicar:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> nginx <span class="at">-t</span> <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> systemctl reload nginx</span></code></pre></div>
+<p>Comprobación manual: <code>curl -sI https://app.ejemplo.local/</code>
+debe devolver <code>200</code> o <code>304</code>;
+<code>curl -sI https://app.ejemplo.local/api/health</code> debe reflejar
+lo que responda el backend en <code>:8080</code>.</p>
+<h2 id="glosario">Glosario</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Término</th>
+<th>En este documento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Master</td>
+<td>Proceso que lee config y gestiona workers.</td>
+</tr>
+<tr>
+<td>Worker</td>
+<td>Proceso que atiende conexiones de clientes.</td>
+</tr>
+<tr>
+<td>Virtual host</td>
+<td>Bloque <code>server</code> con su <code>server_name</code> y
+<code>listen</code>.</td>
+</tr>
+<tr>
+<td>Upstream</td>
+<td>Grupo de servidores backend detrás de <code>proxy_pass</code>.</td>
+</tr>
+<tr>
+<td>Location</td>
+<td>Regla que elige qué hacer con una URI.</td>
+</tr>
+<tr>
+<td>Reload graceful</td>
+<td>Recarga de config sin cortar conexiones ya abiertas.</td>
+</tr>
+<tr>
+<td>Terminación TLS</td>
+<td>NGINX descifra HTTPS hacia el cliente.</td>
+</tr>
+<tr>
+<td>Proxy inverso</td>
+<td>NGINX recibe la petición pública y llama al backend.</td>
+</tr>
+<tr>
+<td>SPA</td>
+<td>Una sola página cargada; rutas posteriores las resuelve JavaScript
+en el navegador.</td>
+</tr>
+<tr>
+<td><code>try_files</code></td>
+<td>Orden de búsqueda de archivo en disco antes de un fallback
+interno.</td>
+</tr>
+<tr>
+<td>SNI</td>
+<td>Nombre de host enviado en el handshake TLS para elegir certificado y
+<code>server</code>.</td>
+</tr>
+<tr>
+<td>ACME / HTTP-01</td>
+<td>Protocolo de Let’s Encrypt; prueba de control del dominio vía HTTP
+en puerto 80.</td>
+</tr>
+<tr>
+<td>Certbot</td>
+<td>Cliente que obtiene y renueva certificados Let’s Encrypt e integra
+con NGINX.</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

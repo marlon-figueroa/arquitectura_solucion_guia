@@ -1,0 +1,72 @@
+@startuml er-pedidos-logico
+!include estilo.puml
+title Modelo lógico · pedidos
+left to right direction
+hide circle
+skinparam linetype ortho
+skinparam dpi 120
+skinparam nodesep 28
+skinparam ranksep 95
+skinparam roundCorner 8
+skinparam Padding 8
+
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #232F3E
+  FontColor #232F3E
+  FontSize 13
+}
+
+entity "ciudad" as ciudad {
+  * id_ciudad <<PK>>
+  --
+  * nombre
+  * zona_envio
+}
+
+entity "cliente" as cliente {
+  * id_cliente <<PK>>
+  --
+  * nombre
+  * email <<UQ>>
+  * id_ciudad <<FK>>
+}
+
+entity "pedido" as pedido {
+  * id_pedido <<PK>>
+  --
+  * id_cliente <<FK>>
+  * fecha_pedido
+  * estado
+}
+
+entity "producto" as producto {
+  * id_producto <<PK>>
+  --
+  * sku <<UQ>>
+  * descripcion
+  * precio_lista
+}
+
+entity "linea_pedido" as linea {
+  * id_pedido <<PK, FK>>
+  * num_linea <<PK>>
+  --
+  * id_producto <<FK>>
+  * cantidad
+  * precio_unitario
+}
+
+ciudad ||--o{ cliente
+cliente ||--o{ pedido
+pedido ||--|{ linea
+producto ||--o{ linea
+
+legend bottom
+  ciudad — cliente: **vive en**
+  cliente — pedido: **realiza**
+  pedido — linea_pedido: **contiene**
+  producto — linea_pedido: **aparece en**
+endlegend
+
+@enduml

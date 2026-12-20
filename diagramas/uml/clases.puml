@@ -1,0 +1,80 @@
+@startuml clases
+!include estilo.puml
+title Modelo del canal para una orden de pago
+skinparam classAttributeIconSize 0
+
+enum TipoOrden {
+  INTERNA
+  INTERBANCARIA
+}
+
+enum EstadoOrden {
+  BORRADOR
+  VALIDADA
+  FONDOS_RESERVADOS
+  ENVIADA
+  LIQUIDADA
+  RECHAZADA
+  REVERSADA
+}
+
+enum Sentido {
+  DEBITO
+  CREDITO
+}
+
+class OrdenDePago {
+  +id: Identificador
+  +claveIdempotencia: Texto
+  +creadaEn: Instante
+  --
+  +validar()
+  +reservar()
+  +liquidar()
+  +rechazar()
+  +reversar()
+}
+
+class Dinero {
+  +monto: Decimal
+  +moneda: Texto
+}
+
+class CuentaVista {
+  +id: Identificador
+  +numeroEnmascarado: Texto
+  +moneda: Texto
+}
+
+class Beneficiario {
+  +alias: Texto
+  +cuentaEnmascarada: Texto
+  +bancoDestino: Texto
+}
+
+class ReferenciaDeAsiento {
+  +idAsientoCore: Texto
+  +registradaEn: Instante
+}
+
+OrdenDePago --> TipoOrden
+OrdenDePago --> EstadoOrden
+OrdenDePago "1" --> "1" Dinero : monto
+OrdenDePago "1" --> "1" CuentaVista : origen
+OrdenDePago "1" --> "0..1" Beneficiario : destino
+OrdenDePago "1" --> "0..*" ReferenciaDeAsiento : conserva
+ReferenciaDeAsiento --> Sentido
+ReferenciaDeAsiento --> Dinero : importe
+
+note bottom of CuentaVista
+  Proyección del canal.
+  En BIAN, Current Account.
+  El saldo vive en el core.
+end note
+
+note bottom of ReferenciaDeAsiento
+  Apunta al asiento del core,
+  Position Keeping.
+  No sustituye al libro mayor.
+end note
+@enduml

@@ -1,0 +1,46 @@
+@startuml casos-de-uso
+!include estilo.puml
+title Casos de uso de la banca digital
+skinparam nodesep 55
+skinparam ranksep 42
+
+actor "Cliente" as cliente
+actor "IdP del banco" as idp
+actor "Core bancario" as core
+actor "Cámara" as camara
+
+rectangle "Banca digital" {
+  usecase "Autenticarse" as UC_AUTH
+  usecase "Consultar saldo" as UC_SALDO
+  usecase "Transferir\ninternamente" as UC_INT
+  usecase "Pagar a\notro banco" as UC_EXT
+  usecase "Validar token" as UC_TOK
+  usecase "Reservar fondos" as UC_RES
+  usecase "Rechazar orden" as UC_REJ
+}
+
+cliente --> UC_AUTH
+cliente --> UC_SALDO
+cliente --> UC_INT
+cliente --> UC_EXT
+
+UC_AUTH ..> UC_TOK : <<include>>
+UC_SALDO ..> UC_TOK : <<include>>
+UC_INT ..> UC_TOK : <<include>>
+UC_EXT ..> UC_TOK : <<include>>
+UC_INT ..> UC_RES : <<include>>
+UC_EXT ..> UC_RES : <<include>>
+UC_REJ ..> UC_INT : <<extend>>
+UC_REJ ..> UC_EXT : <<extend>>
+
+UC_TOK <-- idp
+UC_SALDO <-- core
+UC_RES <-- core
+UC_EXT --> camara
+
+note bottom of UC_REJ
+  Extiende la orden cuando fallan
+  los datos, el límite, los fondos
+  o la respuesta de la cámara.
+end note
+@enduml

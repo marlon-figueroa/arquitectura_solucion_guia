@@ -1,0 +1,617 @@
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+@page portada {
+  size: A4 portrait;
+  margin: 0;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+@page servicio-linux {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "Servicio en Linux · systemd";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-servicio-linux {
+  page: servicio-linux;
+}
+
+@page nginx-linux {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "NGINX en Linux";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-nginx-linux {
+  page: nginx-linux;
+}
+
+@page ollama-vscode {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "Ollama · modelos locales · VS Code";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-ollama-vscode {
+  page: ollama-vscode;
+}
+
+body.doc-ollama-vscode pre,
+body.doc-ollama-vscode pre code,
+body.doc-ollama-vscode pre code span {
+  font-family: Courier, "Courier New", monospace;
+  font-size: 7pt;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+body.doc-ollama-vscode div.sourceCode,
+body.doc-ollama-vscode pre.text {
+  margin: 0.4em 0 0.7em;
+}
+
+@page migracion-medallon {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "Migración medallón · ADF · Elastic Pool";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-migracion-medallon {
+  page: migracion-medallon;
+}
+
+@page modelado-datos {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "Modelado ER · normalización · índices";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-modelado-datos {
+  page: modelado-datos;
+}
+
+@page modelado-apaisada {
+  size: A4 landscape;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "Modelado ER · normalización · índices";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-modelado-datos figure.apaisada {
+  page: modelado-apaisada;
+}
+
+@page migracion-apaisada {
+  size: A4 landscape;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "Migración medallón · ADF · Elastic Pool";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-migracion-medallon figure.apaisada {
+  page: migracion-apaisada;
+}
+
+@page apaisada {
+  size: A4 landscape;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+html {
+  font-size: 10pt;
+}
+
+body {
+  font-family: "ITC New Baskerville", Baskerville, "Libre Baskerville", serif;
+  color: #232f3e;
+  line-height: 1.45;
+  margin: 0;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+h1, h2, h3, h4 {
+  position: relative;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1b2838;
+  page-break-after: avoid;
+}
+
+h1 {
+  font-size: 22pt;
+  margin-bottom: 0.2em;
+}
+
+h2 {
+  font-size: 16pt;
+  margin-top: 1.3em;
+  border-bottom: 1px solid #d5dde5;
+  padding-bottom: 0.15em;
+}
+
+h3, h4 {
+  font-weight: 500;
+  font-size: 13pt;
+  margin-top: 1.1em;
+}
+
+p, li {
+  orphans: 3;
+  widows: 3;
+}
+
+p {
+  text-align: justify;
+}
+
+a {
+  color: #1f4e79;
+  text-decoration: none;
+}
+
+figure {
+  margin: 0.6em 0 1em;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 220mm;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+figure.apaisada {
+  page: apaisada;
+  break-before: page;
+  break-after: page;
+}
+
+figure.apaisada img {
+  max-height: 155mm;
+  width: 100%;
+}
+
+figcaption {
+  font-style: italic;
+  font-size: 10pt;
+  margin-top: 0.35em;
+}
+
+table {
+  border-collapse: collapse;
+  width: calc(100% - 1pt);
+  border-right: 1pt solid #5c6b78;
+  margin: 0.6em 0 1em;
+  page-break-inside: avoid;
+  font-size: 10pt;
+}
+
+th, td {
+  border: 1pt solid #5c6b78;
+  padding: 6px 8px;
+  vertical-align: top;
+  text-align: left;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+th {
+  background: #f4f7fa;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 500;
+}
+
+code {
+  font-family: Courier, "Courier New", monospace;
+  font-size: 0.92em;
+}
+
+code b,
+code strong,
+b code,
+strong code {
+  font-family: Courier, "Courier New", monospace;
+  font-weight: 700;
+}
+
+@media print {
+  .fuera-del-pdf {
+    display: none;
+  }
+}
+
+#TOC {
+  break-after: page;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+#TOC::before {
+  content: "Índice";
+  display: block;
+  margin: 0 0 5mm;
+  padding-bottom: 2.4mm;
+  border-bottom: 0.8mm solid #5a2d9a;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1b2838;
+}
+
+#TOC ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#TOC li {
+  margin: 0;
+  padding: 0;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+#TOC > ul > li > a {
+  display: none;
+}
+
+#TOC a {
+  display: flex;
+  align-items: baseline;
+  gap: 2.5mm;
+  color: #1b2838;
+  text-decoration: none;
+  text-align: left;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+#TOC > ul > li > ul > li {
+  padding: 1.25mm 0 1mm;
+}
+
+#TOC > ul > li > ul > li > a {
+  font-size: 11pt;
+  font-weight: 500;
+}
+
+#TOC ul ul ul {
+  margin-top: 0.4mm;
+}
+
+#TOC li li li {
+  padding: 0.2mm 0 0.2mm 6mm;
+}
+
+#TOC li li li a {
+  font-size: 10pt;
+  font-weight: 400;
+  color: #33414f;
+}
+
+#TOC a::after {
+  content: "";
+  order: 1;
+  flex: 1 1 auto;
+  border-bottom: 0.25mm dotted #c5ced6;
+  transform: translateY(-0.45mm);
+}
+
+#TOC .toc-pagina {
+  order: 2;
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: 10pt;
+  color: #5a2d9a;
+}
+
+#TOC li li li .toc-pagina {
+  font-weight: 400;
+  color: #5c6b78;
+}
+
+.toc-ancla {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #ffffff;
+  font-size: 4pt;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+blockquote {
+  margin-left: 0;
+  padding-left: 12px;
+  border-left: 3px solid #8c4fff;
+  color: #33414f;
+}
+
+.portada {
+  page: portada;
+  break-after: page;
+  box-sizing: border-box;
+  width: 210mm;
+  height: 297mm;
+  margin: 0;
+  background: #ffffff;
+  color: #2c3338;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.portada-banda {
+  position: relative;
+  flex: 1.15;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 22mm 18mm 12mm;
+  background: #ffffff;
+  color: #2c3338;
+  border-bottom: 0.3mm solid #d5dbe0;
+}
+
+.portada-banda::before {
+  content: "";
+  position: absolute;
+  top: 14mm;
+  left: 18mm;
+  width: 18mm;
+  height: 0.45mm;
+  background: #5f6b76;
+}
+
+.portada-kicker {
+  margin: 0 0 8mm;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 10pt;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5f6b76;
+}
+
+.portada-titulo {
+  margin: 0;
+  font-family: Baskerville, "ITC New Baskerville", "Libre Baskerville", serif;
+  font-size: 34pt;
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #243038;
+}
+
+.portada-caso {
+  margin: 7mm 0 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12pt;
+  font-weight: 500;
+  color: #3e4a53;
+}
+
+.portada-capas {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 7mm;
+  margin: 12mm 0 0;
+}
+
+.portada-capas p {
+  margin: 0;
+  padding-top: 3.5mm;
+  border-top: 0.3mm solid #c5ced6;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11pt;
+  line-height: 1.25;
+  color: #243038;
+}
+
+.portada-capas span {
+  display: block;
+  margin-bottom: 1.2mm;
+  font-size: 8pt;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5f6b76;
+}
+
+.portada-cuerpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 12mm 18mm 16mm;
+}
+
+.portada-autor {
+  margin: 0 0 6mm;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13pt;
+  font-weight: 500;
+  color: #243038;
+}
+
+.portada-autor span {
+  display: block;
+  margin-bottom: 1.2mm;
+  font-size: 8.5pt;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5f6b76;
+}
+
+.portada p {
+  text-align: left;
+  hyphens: manual;
+}
+
+.portada-lead {
+  margin: 0;
+  max-width: 158mm;
+  font-size: 11pt;
+  line-height: 1.45;
+  color: #3e4a53;
+}
+
+.portada-lista {
+  list-style: none;
+  margin: 8mm 0 0;
+  padding: 0;
+  counter-reset: pieza;
+}
+
+.portada-lista li {
+  counter-increment: pieza;
+  display: grid;
+  grid-template-columns: 12mm 1fr;
+  gap: 3mm;
+  align-items: baseline;
+  margin: 0;
+  padding: 3.2mm 0;
+  border-top: 0.25mm solid #d5dbe0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11pt;
+  color: #243038;
+}
+
+.portada-lista li:last-child {
+  border-bottom: 0.25mm solid #d5dbe0;
+}
+
+.portada-lista li::before {
+  content: counter(pieza, decimal-leading-zero);
+  font-size: 10pt;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #5f6b76;
+}
+
+.portada-nota {
+  margin: auto 0 0;
+  padding-top: 8mm;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9pt;
+  color: #5c6b78;
+}

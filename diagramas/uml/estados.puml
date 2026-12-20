@@ -1,0 +1,36 @@
+@startuml estados
+!include estilo.puml
+title Estados de la orden de pago
+hide empty description
+
+state "Fondos reservados" as Reservada
+state "En revisión" as Revision
+
+[*] --> Borrador
+Borrador --> Validada : datos y límite correctos
+Borrador --> Rechazada : validación fallida
+
+Validada --> Reservada : el core acepta la reserva
+Validada --> Rechazada : sin fondos
+
+Reservada --> Enviada : la cámara acusa recibo
+Reservada --> Liquidada : transferencia interna contabilizada
+Reservada --> Revision : la cola agotó los reintentos\ny la reserva sigue
+
+Revision --> Enviada : se reencola y hay acuse
+Revision --> Rechazada : la operación libera la reserva
+
+Enviada --> Liquidada : la cámara confirma
+Enviada --> Rechazada : la cámara rechaza
+
+Rechazada --> Reversada : había reserva y el core la libera
+Rechazada --> [*] : no había reserva
+Liquidada --> [*]
+Reversada --> [*]
+
+note bottom of Reversada
+  Un reintento de la cola no crea otra orden.
+  La transferencia interna no visita Enviada
+  ni En revisión: el core ya contabilizó.
+end note
+@enduml

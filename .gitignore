@@ -1,0 +1,4 @@
+node_modules/
+tools/
+docs/guia.html
+.DS_Store

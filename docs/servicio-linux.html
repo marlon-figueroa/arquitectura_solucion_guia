@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>servicio-linux</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">@page {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+@page portada {
+size: A4 portrait;
+margin: 0;
+@bottom-left { content: none; }
+@bottom-right { content: none; }
+}
+@page servicio-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Servicio en Linux · systemd";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-servicio-linux {
+page: servicio-linux;
+}
+@page nginx-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "NGINX en Linux";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-nginx-linux {
+page: nginx-linux;
+}
+@page ollama-vscode {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Ollama · modelos locales · VS Code";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-ollama-vscode {
+page: ollama-vscode;
+}
+body.doc-ollama-vscode pre,
+body.doc-ollama-vscode pre code,
+body.doc-ollama-vscode pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-ollama-vscode div.sourceCode,
+body.doc-ollama-vscode pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page migracion-medallon {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon {
+page: migracion-medallon;
+}
+@page modelado-datos {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos {
+page: modelado-datos;
+}
+@page modelado-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos figure.apaisada {
+page: modelado-apaisada;
+}
+@page migracion-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon figure.apaisada {
+page: migracion-apaisada;
+}
+@page apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+html {
+font-size: 10pt;
+}
+body {
+font-family: "ITC New Baskerville", Baskerville, "Libre Baskerville", serif;
+color: #232f3e;
+line-height: 1.45;
+margin: 0;
+hyphens: auto;
+-webkit-hyphens: auto;
+}
+h1, h2, h3, h4 {
+position: relative;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 700;
+line-height: 1.25;
+color: #1b2838;
+page-break-after: avoid;
+}
+h1 {
+font-size: 22pt;
+margin-bottom: 0.2em;
+}
+h2 {
+font-size: 16pt;
+margin-top: 1.3em;
+border-bottom: 1px solid #d5dde5;
+padding-bottom: 0.15em;
+}
+h3, h4 {
+font-weight: 500;
+font-size: 13pt;
+margin-top: 1.1em;
+}
+p, li {
+orphans: 3;
+widows: 3;
+}
+p {
+text-align: justify;
+}
+a {
+color: #1f4e79;
+text-decoration: none;
+}
+figure {
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+break-inside: avoid;
+}
+figure img {
+display: block;
+max-width: 100%;
+max-height: 220mm;
+width: auto;
+height: auto;
+margin: 0 auto;
+object-fit: contain;
+}
+figure.apaisada {
+page: apaisada;
+break-before: page;
+break-after: page;
+}
+figure.apaisada img {
+max-height: 155mm;
+width: 100%;
+}
+figcaption {
+font-style: italic;
+font-size: 10pt;
+margin-top: 0.35em;
+}
+table {
+border-collapse: collapse;
+width: calc(100% - 1pt);
+border-right: 1pt solid #5c6b78;
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+font-size: 10pt;
+}
+th, td {
+border: 1pt solid #5c6b78;
+padding: 6px 8px;
+vertical-align: top;
+text-align: left;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+th {
+background: #f4f7fa;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 500;
+}
+code {
+font-family: Courier, "Courier New", monospace;
+font-size: 0.92em;
+}
+code b,
+code strong,
+b code,
+strong code {
+font-family: Courier, "Courier New", monospace;
+font-weight: 700;
+}
+@media print {
+.fuera-del-pdf {
+display: none;
+}
+}
+#TOC {
+break-after: page;
+margin: 0;
+padding: 0;
+background: none;
+border: none;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC::before {
+content: "Índice";
+display: block;
+margin: 0 0 5mm;
+padding-bottom: 2.4mm;
+border-bottom: 0.8mm solid #5a2d9a;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 22pt;
+font-weight: 700;
+line-height: 1.2;
+color: #1b2838;
+}
+#TOC ul {
+list-style: none;
+margin: 0;
+padding: 0;
+}
+#TOC li {
+margin: 0;
+padding: 0;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC > ul > li > a {
+display: none;
+}
+#TOC a {
+display: flex;
+align-items: baseline;
+gap: 2.5mm;
+color: #1b2838;
+text-decoration: none;
+text-align: left;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+#TOC > ul > li > ul > li {
+padding: 1.25mm 0 1mm;
+}
+#TOC > ul > li > ul > li > a {
+font-size: 11pt;
+font-weight: 500;
+}
+#TOC ul ul ul {
+margin-top: 0.4mm;
+}
+#TOC li li li {
+padding: 0.2mm 0 0.2mm 6mm;
+}
+#TOC li li li a {
+font-size: 10pt;
+font-weight: 400;
+color: #33414f;
+}
+#TOC a::after {
+content: "";
+order: 1;
+flex: 1 1 auto;
+border-bottom: 0.25mm dotted #c5ced6;
+transform: translateY(-0.45mm);
+}
+#TOC .toc-pagina {
+order: 2;
+flex: 0 0 auto;
+font-variant-numeric: tabular-nums;
+font-weight: 500;
+font-size: 10pt;
+color: #5a2d9a;
+}
+#TOC li li li .toc-pagina {
+font-weight: 400;
+color: #5c6b78;
+}
+.toc-ancla {
+position: absolute;
+left: 0;
+top: 0;
+color: #ffffff;
+font-size: 4pt;
+line-height: 1;
+white-space: nowrap;
+}
+blockquote {
+margin-left: 0;
+padding-left: 12px;
+border-left: 3px solid #8c4fff;
+color: #33414f;
+}
+.portada {
+page: portada;
+break-after: page;
+box-sizing: border-box;
+width: 210mm;
+height: 297mm;
+margin: 0;
+background: #ffffff;
+color: #2c3338;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+.portada-banda {
+position: relative;
+flex: 1.15;
+display: flex;
+flex-direction: column;
+justify-content: center;
+box-sizing: border-box;
+padding: 22mm 18mm 12mm;
+background: #ffffff;
+color: #2c3338;
+border-bottom: 0.3mm solid #d5dbe0;
+}
+.portada-banda::before {
+content: "";
+position: absolute;
+top: 14mm;
+left: 18mm;
+width: 18mm;
+height: 0.45mm;
+background: #5f6b76;
+}
+.portada-kicker {
+margin: 0 0 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-titulo {
+margin: 0;
+font-family: Baskerville, "ITC New Baskerville", "Libre Baskerville", serif;
+font-size: 34pt;
+line-height: 1.08;
+font-weight: 700;
+letter-spacing: -0.015em;
+color: #243038;
+}
+.portada-caso {
+margin: 7mm 0 0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 12pt;
+font-weight: 500;
+color: #3e4a53;
+}
+.portada-capas {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 7mm;
+margin: 12mm 0 0;
+}
+.portada-capas p {
+margin: 0;
+padding-top: 3.5mm;
+border-top: 0.3mm solid #c5ced6;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+line-height: 1.25;
+color: #243038;
+}
+.portada-capas span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-cuerpo {
+flex: 1;
+display: flex;
+flex-direction: column;
+box-sizing: border-box;
+padding: 12mm 18mm 16mm;
+}
+.portada-autor {
+margin: 0 0 6mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 13pt;
+font-weight: 500;
+color: #243038;
+}
+.portada-autor span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8.5pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada p {
+text-align: left;
+hyphens: manual;
+}
+.portada-lead {
+margin: 0;
+max-width: 158mm;
+font-size: 11pt;
+line-height: 1.45;
+color: #3e4a53;
+}
+.portada-lista {
+list-style: none;
+margin: 8mm 0 0;
+padding: 0;
+counter-reset: pieza;
+}
+.portada-lista li {
+counter-increment: pieza;
+display: grid;
+grid-template-columns: 12mm 1fr;
+gap: 3mm;
+align-items: baseline;
+margin: 0;
+padding: 3.2mm 0;
+border-top: 0.25mm solid #d5dbe0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+color: #243038;
+}
+.portada-lista li:last-child {
+border-bottom: 0.25mm solid #d5dbe0;
+}
+.portada-lista li::before {
+content: counter(pieza, decimal-leading-zero);
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.04em;
+color: #5f6b76;
+}
+.portada-nota {
+margin: auto 0 0;
+padding-top: 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 9pt;
+color: #5c6b78;
+}
+</style>
+</head>
+<body class="doc-servicio-linux">
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#qué-es-un-servicio-en-linux" id="toc-qué-es-un-servicio-en-linux">Qué es un servicio en Linux</a>
+<ul>
+<li><a href="#qué-es-un-servicio" id="toc-qué-es-un-servicio">Qué es un
+servicio</a></li>
+<li><a href="#daemon" id="toc-daemon">Daemon</a></li>
+<li><a href="#systemd" id="toc-systemd">systemd</a></li>
+<li><a href="#la-unidad-.service" id="toc-la-unidad-.service">La unidad
+.service</a></li>
+<li><a href="#partes-de-la-unidad" id="toc-partes-de-la-unidad">Partes
+de la unidad</a></li>
+<li><a href="#cómo-se-maneja-en-el-sistema" id="toc-cómo-se-maneja-en-el-sistema">Cómo se maneja en el
+sistema</a></li>
+<li><a href="#estados-y-arranque" id="toc-estados-y-arranque">Estados y
+arranque</a></li>
+<li><a href="#dependencias" id="toc-dependencias">Dependencias</a></li>
+<li><a href="#ejemplo" id="toc-ejemplo">Ejemplo</a></li>
+<li><a href="#buenas-prácticas" id="toc-buenas-prácticas">Buenas
+prácticas</a></li>
+<li><a href="#glosario" id="toc-glosario">Glosario</a></li>
+</ul></li>
+</ul>
+</nav>
+<section class="portada">
+<div class="portada-banda">
+<p class="portada-kicker">
+Linux · systemd
+</p>
+<p class="portada-titulo">
+Qué es un servicio<br>en Linux
+</p>
+<p class="portada-caso">
+Unidades .service y systemctl
+</p>
+</div>
+<div class="portada-cuerpo">
+<p class="portada-autor">
+<span>Autor</span>Marlon Figueroa
+</p>
+<p class="portada-lead">
+Definición de un servicio en un Linux actual: el proceso de larga
+duración, la unidad que lo supervisa y los comandos para arrancarlo,
+detenerlo y dejarlo listo en el próximo arranque.
+</p>
+<ul class="portada-lista">
+<li>
+Servicio, daemon y unidad
+</li>
+<li>
+Partes de la unidad y cómo manejarla
+</li>
+<li>
+Ejemplo, estados y buenas prácticas
+</li>
+</ul>
+<p class="portada-nota">
+Documento didáctico. Los nombres de unidades de ejemplo no corresponden
+a un paquete real.
+</p>
+</div>
+</section>
+<h1 id="qué-es-un-servicio-en-linux">Qué es un servicio en Linux</h1>
+<p>Un servicio, en un Linux actual, es un programa que el sistema
+arranca, vigila y puede reiniciar sin que una persona lo lance desde una
+terminal. El estándar de facto para hacerlo es <strong>systemd</strong>:
+el primer proceso del arranque y el gestor de esas unidades.</p>
+<p>Este texto define el término, lo distingue del daemon y muestra la
+unidad <code>.service</code> mínima con la que se opera en RHEL, Debian,
+Ubuntu y distribuciones afines. No compara en detalle el init de System
+V, no trata a Kubernetes como orquestador y no sustituye el manual de
+<code>journald</code>.</p>
+<h2 id="qué-es-un-servicio">Qué es un servicio</h2>
+<p>Un servicio es trabajo que el sistema debe mantener en marcha.
+Atiende peticiones, escucha un puerto, procesa una cola o espera un
+evento. No es un comando que el operador escribe, espera y cierra.</p>
+<p>Tres rasgos lo separan de un programa interactivo:</p>
+<ul>
+<li><strong>Dura.</strong> Sigue vivo después de que quien lo arrancó
+cierra la sesión.</li>
+<li><strong>Tiene dueño de ciclo de vida.</strong> Alguien decide cuándo
+empieza, cuándo para y qué pasa si se cae. En Linux actual ese dueño es
+systemd.</li>
+<li><strong>Se puede recuperar.</strong> Si el proceso muere, la
+política de la unidad puede volver a lanzarlo. Un programa de terminal
+no hace eso solo.</li>
+</ul>
+<p>El servicio no es el archivo binario. El binario es el programa. El
+servicio es la declaración de cómo debe correr ese programa dentro del
+sistema: con qué usuario, después de qué, y si debe quedar habilitado
+para el próximo arranque.</p>
+<h2 id="daemon">Daemon</h2>
+<p>Un <strong>daemon</strong> es un proceso que trabaja en segundo
+plano. Se despega de la terminal: no lee el teclado de una sesión ni
+escribe su salida principal en esa pantalla. Los servidores web, las
+bases de datos y los agentes de monitoreo suelen ser daemons.</p>
+<p>Servicio y daemon no son sinónimos, aunque a menudo coinciden.</p>
+<ul>
+<li>El daemon es el proceso.</li>
+<li>El servicio es la unidad que lo arranca y lo supervisa.</li>
+</ul>
+<p>Hay servicios que no son un daemon clásico. Una unidad
+<code>Type=oneshot</code> ejecuta una tarea y termina: preparar un
+directorio, aplicar una regla, esperar a que la red esté lista. No se
+queda escuchando. Sigue siendo un servicio porque systemd la ordena en
+el arranque.</p>
+<p>El daemon, por su parte, puede existir sin una unidad bien hecha:
+alguien lo lanzó con <code>nohup</code> o dentro de una sesión. Entonces
+el sistema no sabe reiniciarlo, ni ordenarlo respecto de la red, ni
+apagarlo con el resto de la máquina. La unidad <code>.service</code> es
+lo que convierte ese proceso en un servicio del sistema.</p>
+<h2 id="systemd">systemd</h2>
+<p><strong>systemd</strong> es el proceso número 1. El núcleo lo arranca
+y, a partir de ahí, systemd arranca el resto. No solo lanza servicios:
+también monta sistemas de archivos, abre sockets, crea temporizadores y
+agrupa los procesos en cgroups para poder pararlos juntos.</p>
+<p>La pieza que el administrador toca a diario es la
+<strong>unidad</strong> (unit). Una unidad es un archivo de texto con un
+tipo. Los tipos más visibles son:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.service</code></td>
+<td>Arranca y supervisa un proceso o una tarea corta.</td>
+</tr>
+<tr>
+<td><code>.socket</code></td>
+<td>Abre un enchufe y puede despertar al servicio cuando llega
+tráfico.</td>
+</tr>
+<tr>
+<td><code>.timer</code></td>
+<td>Dispara un servicio en un horario, como un cron integrado.</td>
+</tr>
+<tr>
+<td><code>.target</code></td>
+<td>Agrupa otras unidades. No ejecuta un programa.
+<code>multi-user.target</code> es el punto de arranque habitual de un
+servidor.</td>
+</tr>
+</tbody>
+</table>
+<p>El comando de operación es <code>systemctl</code>. El registro de lo
+que el servicio escribe es <code>journalctl</code>. Con esos dos se
+responde casi todo: ¿está vivo?, ¿arrancará solo?, ¿por qué falló?</p>
+<p>El recorrido del arranque, reducido a este tema, es este:</p>
+<ol type="1">
+<li>El núcleo entrega el control a systemd.</li>
+<li>systemd activa el target de arranque, en un servidor casi siempre
+<code>multi-user.target</code>.</li>
+<li>Ese target arrastra las unidades que lo piden, entre ellas los
+<code>.service</code> habilitados.</li>
+<li>Cada unidad <code>.service</code> lanza su <code>ExecStart</code> y
+vigila el proceso resultante.</li>
+</ol>
+<h2 id="la-unidad-.service">La unidad .service</h2>
+<p>El archivo suele vivir en uno de estos sitios:</p>
+<ul>
+<li><code>/usr/lib/systemd/system/</code> (o
+<code>/lib/systemd/system/</code>): lo instala el paquete. No se edita a
+mano.</li>
+<li><code>/etc/systemd/system/</code>: lo pone el administrador. Aquí va
+un servicio propio y también el override de uno empaquetado.</li>
+</ul>
+<p>Si el mismo nombre existe en los dos, gana <code>/etc</code>. Un
+cambio parcial, sin copiar el archivo entero, se hace con
+<code>systemctl edit</code>: systemd guarda un fragmento en
+<code>/etc/systemd/system/nombre.service.d/</code>.</p>
+<p>Una unidad tiene hasta tres bloques.</p>
+<p><strong><code>[Unit]</code></strong> dice qué es y de qué depende. Lo
+mínimo es <code>Description</code>. Las dependencias van aquí, no en
+<code>[Service]</code>.</p>
+<p><strong><code>[Service]</code></strong> dice cómo corre. Las
+directivas que bastan para un servicio propio son:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Qué fija</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ExecStart=</code></td>
+<td>Programa y argumentos. Ruta absoluta.</td>
+</tr>
+<tr>
+<td><code>Type=</code></td>
+<td>Cómo sabe systemd que ya arrancó. <code>simple</code> vale cuando el
+proceso no se demoniza solo. <code>notify</code> vale cuando el programa
+avisa. <code>oneshot</code> vale para una tarea que termina.</td>
+</tr>
+<tr>
+<td><code>User=</code> y <code>Group=</code></td>
+<td>Con qué cuenta corre. No tiene por qué ser root.</td>
+</tr>
+<tr>
+<td><code>Restart=</code></td>
+<td>Qué hacer si sale. <code>on-failure</code> vuelve a lanzarlo cuando
+termina con error.</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>[Install]</code></strong> dice en qué target queda
+enganchado al habilitarlo. <code>WantedBy=multi-user.target</code> es lo
+habitual en un servidor: el servicio se activa al llegar al modo
+multiusuario, no en una sesión gráfica.</p>
+<p><code>Type=forking</code> es el de los daemons viejos que se duplican
+y dejan al padre morir. Si el programa no hace eso, no lo uses: systemd
+creerá que arrancó cuando en realidad perdió al proceso.</p>
+<h2 id="partes-de-la-unidad">Partes de la unidad</h2>
+<p>Cada bloque responde una pregunta distinta. <code>[Unit]</code> dice
+quién es y con quién se relaciona. <code>[Service]</code> dice cómo
+nace, cómo vive y cómo muere el proceso. <code>[Install]</code> dice
+cómo queda enganchado al arranque cuando alguien lo habilita. Lo que no
+está en el archivo no lo inventa systemd: si no hay
+<code>ExecStop=</code>, para el proceso principal con una señal.</p>
+<h3 id="bloque-unit">Bloque Unit</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Description=</code></td>
+<td>Una línea para <code>systemctl status</code> y para el índice de
+unidades. No cambia el comportamiento.</td>
+</tr>
+<tr>
+<td><code>Documentation=</code></td>
+<td>URLs o páginas de manual. <code>systemctl status</code> las muestra
+para quien tiene que leer antes de tocar.</td>
+</tr>
+<tr>
+<td><code>After=</code></td>
+<td>Orden. Esta unidad espera a que la otra haya arrancado. No la
+enciende.</td>
+</tr>
+<tr>
+<td><code>Before=</code></td>
+<td>La inversa: esta unidad arranca antes que la nombrada.</td>
+</tr>
+<tr>
+<td><code>Wants=</code></td>
+<td>Pide arrancar la otra. Si esa falla, esta sigue.</td>
+</tr>
+<tr>
+<td><code>Requires=</code></td>
+<td>También la pide. Si esa falla o se detiene, esta se detiene.</td>
+</tr>
+<tr>
+<td><code>Conflicts=</code></td>
+<td>No pueden estar activas a la vez. Activar una detiene la otra.</td>
+</tr>
+</tbody>
+</table>
+<p><code>Description=</code> es el nombre humano. El nombre de archivo
+(<code>ejemplo-api.service</code>) es el nombre con el que se opera.
+Conviene que coincidan en el sentido, no hace falta que sean la misma
+frase.</p>
+<h3 id="bloque-service">Bloque Service</h3>
+<p>Aquí está el proceso.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Type=</code></td>
+<td>Cómo entiende systemd que el arranque terminó.</td>
+</tr>
+<tr>
+<td><code>ExecStartPre=</code></td>
+<td>Comando previo. Si falla, no se llega a <code>ExecStart=</code>.
+Sirve para crear un directorio o comprobar un archivo.</td>
+</tr>
+<tr>
+<td><code>ExecStart=</code></td>
+<td>El programa principal. Ruta absoluta. Puede repetirse en
+<code>oneshot</code>; en <code>simple</code> hay uno.</td>
+</tr>
+<tr>
+<td><code>ExecReload=</code></td>
+<td>Qué correr cuando llega <code>systemctl reload</code>. Si no existe,
+el reload no tiene efecto útil.</td>
+</tr>
+<tr>
+<td><code>ExecStop=</code></td>
+<td>Cómo parar con orden. Si se omite, systemd envía
+<code>SIGTERM</code> al proceso principal y, pasado un tiempo,
+<code>SIGKILL</code>.</td>
+</tr>
+<tr>
+<td><code>User=</code> y <code>Group=</code></td>
+<td>Cuenta del proceso. El root solo hace falta cuando el programa lo
+exige.</td>
+</tr>
+<tr>
+<td><code>WorkingDirectory=</code></td>
+<td>Directorio de trabajo. Los caminos relativos del programa salen de
+aquí.</td>
+</tr>
+<tr>
+<td><code>Environment=</code></td>
+<td>Una variable. Se puede repetir.</td>
+</tr>
+<tr>
+<td><code>EnvironmentFile=</code></td>
+<td>Archivo de variables. Un secreto no va en la unidad que se versiona;
+va en este archivo, con permisos estrechos.</td>
+</tr>
+<tr>
+<td><code>Restart=</code></td>
+<td>Política si el proceso sale.</td>
+</tr>
+<tr>
+<td><code>RestartSec=</code></td>
+<td>Espera antes de volver a lanzarlo.</td>
+</tr>
+</tbody>
+</table>
+<p><code>Type=</code> cambia el significado de “ya arrancó”:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Valor</th>
+<th>Cuándo usarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>simple</code></td>
+<td>El proceso de <code>ExecStart=</code> es el servicio y no se
+demoniza. Es el caso común.</td>
+</tr>
+<tr>
+<td><code>exec</code></td>
+<td>Igual, pero systemd espera a que <code>exec</code> haya sustituido
+al proceso. Evita marcar activo si el binario ni siquiera existe.</td>
+</tr>
+<tr>
+<td><code>notify</code></td>
+<td>El programa avisa a systemd con <code>sd_notify</code> cuando ya
+atiende. Hasta ese aviso sigue en <code>activating</code>.</td>
+</tr>
+<tr>
+<td><code>forking</code></td>
+<td>El programa hace <code>fork</code>, el padre termina y el hijo
+queda. Hace falta <code>PIDFile=</code> para saber cuál es el hijo.</td>
+</tr>
+<tr>
+<td><code>oneshot</code></td>
+<td>Una tarea que termina. Puede quedar <code>active (exited)</code> si
+<code>RemainAfterExit=yes</code>.</td>
+</tr>
+<tr>
+<td><code>idle</code></td>
+<td>Como <code>simple</code>, pero espera a que se vacíe la cola de
+arranque. Útil para no competir con el boot.</td>
+</tr>
+</tbody>
+</table>
+<p><code>Restart=</code> no es un reinicio del sistema. Es la reacción
+al código de salida del proceso:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Valor</th>
+<th>Cuándo relanza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>no</code></td>
+<td>Nunca. Es el valor por defecto.</td>
+</tr>
+<tr>
+<td><code>on-failure</code></td>
+<td>Si sale con error, por señal, o por tiempo de espera agotado.</td>
+</tr>
+<tr>
+<td><code>on-abnormal</code></td>
+<td>Señal, tiempo agotado o watchdog. Un código de salida distinto de
+cero no basta.</td>
+</tr>
+<tr>
+<td><code>on-success</code></td>
+<td>Solo si sale con código cero.</td>
+</tr>
+<tr>
+<td><code>always</code></td>
+<td>Siempre que el proceso termine, también con éxito.</td>
+</tr>
+<tr>
+<td><code>on-watchdog</code></td>
+<td>Solo si falló el aviso periódico del watchdog.</td>
+</tr>
+</tbody>
+</table>
+<p><code>StartLimitIntervalSec=</code> y <code>StartLimitBurst=</code>
+cortan un bucle: si el proceso muere cinco veces en diez segundos,
+systemd deja de reintentar y marca la unidad <code>failed</code>. Sin
+ese tope, <code>Restart=</code> puede quemar CPU toda la noche.</p>
+<h3 id="bloque-install">Bloque Install</h3>
+<p>Este bloque no arranca nada por sí solo.
+<code>systemctl enable</code> lo lee y crea enlaces.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WantedBy=</code></td>
+<td>Al habilitar, se crea un enlace en <code>nombre.target.wants/</code>
+hacia esta unidad. <code>multi-user.target</code> es el de un
+servidor.</td>
+</tr>
+<tr>
+<td><code>RequiredBy=</code></td>
+<td>Igual, pero el enlace queda en <code>.requires/</code>. El target
+pasa a depender de esta unidad.</td>
+</tr>
+<tr>
+<td><code>Alias=</code></td>
+<td>Otro nombre para la misma unidad. <code>enable</code> también crea
+ese alias.</td>
+</tr>
+<tr>
+<td><code>Also=</code></td>
+<td>Al habilitar o deshabilitar esta, hacer lo mismo con las unidades
+nombradas.</td>
+</tr>
+</tbody>
+</table>
+<p>El enlace no es una copia del archivo. Es un puntero. Borrarlo a mano
+equivale a <code>disable</code>, pero el comando deja el estado
+coherente y es el que hay que usar.</p>
+<h2 id="cómo-se-maneja-en-el-sistema">Cómo se maneja en el sistema</h2>
+<p>El sistema operativo no “abre” el servicio como un programa de
+escritorio. Lo nombra, lee su unidad, lo activa o lo para, y deja rastro
+en el journal. El administrador entra por <code>systemctl</code>. El
+proceso, si llega a existir, es hijo de systemd y vive en el cgroup de
+esa unidad.</p>
+<p>Hay dos ámbitos. El <strong>sistema</strong> (<code>systemctl</code>
+sin más, con privilegios) arranca servicios de la máquina: red, base de
+datos, la API de este ejemplo. El <strong>usuario</strong>
+(<code>systemctl --user</code>) arranca servicios de una sesión, cuando
+ese usuario tiene una instancia de systemd propia. Un servidor casi
+siempre usa el ámbito de sistema. Los comandos de abajo son de ese
+ámbito.</p>
+<h3 id="encontrarlo-y-leerlo">Encontrarlo y leerlo</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> list-units <span class="at">--type</span><span class="op">=</span>service <span class="at">--all</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> list-unit-files <span class="at">--type</span><span class="op">=</span>service</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> cat ejemplo-api.service</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> status ejemplo-api.service</span></code></pre></div>
+<p><code>list-units</code> muestra lo que está cargado en memoria, con
+su estado de ahora. <code>list-unit-files</code> muestra los archivos
+instalados y si están habilitados, aunque no corran. <code>cat</code>
+imprime la unidad ya mezclada: el archivo del paquete más los drop-in de
+<code>/etc</code>. Esa es la definición que systemd usa.
+<code>status</code> añade el PID, el cgroup y las últimas líneas del
+registro.</p>
+<p><code>systemctl show ejemplo-api.service -p User -p ExecStart -p FragmentPath</code>
+sirve cuando hace falta un solo dato, sin la prosa de
+<code>status</code>. <code>FragmentPath</code> dice qué archivo
+manda.</p>
+<h3 id="arrancarlo-pararlo-y-recargar">Arrancarlo, pararlo y
+recargar</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Comando</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Poner en marcha</td>
+<td><code>sudo systemctl start ejemplo-api.service</code></td>
+<td>Ejecuta <code>ExecStart=</code>. No toca el próximo boot.</td>
+</tr>
+<tr>
+<td>Parar</td>
+<td><code>sudo systemctl stop ejemplo-api.service</code></td>
+<td>Ejecuta <code>ExecStop=</code> o mata el proceso. Sigue habilitado
+si lo estaba.</td>
+</tr>
+<tr>
+<td>Reiniciar</td>
+<td><code>sudo systemctl restart ejemplo-api.service</code></td>
+<td>Para y vuelve a arrancar. Corta las conexiones en curso.</td>
+</tr>
+<tr>
+<td>Recargar</td>
+<td><code>sudo systemctl reload ejemplo-api.service</code></td>
+<td>Pide al proceso que relea su configuración, si hay
+<code>ExecReload=</code>. No mata el PID.</td>
+</tr>
+<tr>
+<td>Recargar o reiniciar</td>
+<td><code>sudo systemctl reload-or-restart ejemplo-api.service</code></td>
+<td>Reload si la unidad lo define; si no, restart.</td>
+</tr>
+<tr>
+<td>Reiniciar solo si corre</td>
+<td><code>sudo systemctl try-restart ejemplo-api.service</code></td>
+<td>No lo arranca si estaba parado.</td>
+</tr>
+</tbody>
+</table>
+<p><code>reload</code> y <code>restart</code> no son intercambiables. El
+primero conserva el proceso cuando el programa sabe reabrir su
+configuración. El segundo siempre lo sustituye. Si la unidad no tiene
+<code>ExecReload=</code>, <code>reload</code> falla: no hay que inventar
+un reinicio silencioso.</p>
+<p>Después de editar el archivo de la unidad hace falta
+<code>sudo systemctl daemon-reload</code> antes del
+<code>restart</code>. Sin eso, systemd sigue usando la definición
+anterior, la que ya tenía cargada.</p>
+<h3 id="dejarlo-en-el-arranque">Dejarlo en el arranque</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Comando</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Habilitar</td>
+<td><code>sudo systemctl enable ejemplo-api.service</code></td>
+<td>Crea el enlace del <code>[Install]</code>. No lo arranca ahora.</td>
+</tr>
+<tr>
+<td>Habilitar y arrancar</td>
+<td><code>sudo systemctl enable --now ejemplo-api.service</code></td>
+<td>Las dos cosas.</td>
+</tr>
+<tr>
+<td>Deshabilitar</td>
+<td><code>sudo systemctl disable ejemplo-api.service</code></td>
+<td>Quita el enlace. Si estaba corriendo, sigue hasta un
+<code>stop</code> o un reinicio de la máquina.</td>
+</tr>
+<tr>
+<td>Deshabilitar y parar</td>
+<td><code>sudo systemctl disable --now ejemplo-api.service</code></td>
+<td>Quita el enlace y lo para.</td>
+</tr>
+<tr>
+<td>Enmascarar</td>
+<td><code>sudo systemctl mask ejemplo-api.service</code></td>
+<td>Apunta el nombre a <code>/dev/null</code>. Ni el boot ni un
+<code>start</code> manual pueden levantarlo.</td>
+</tr>
+<tr>
+<td>Desenmascarar</td>
+<td><code>sudo systemctl unmask ejemplo-api.service</code></td>
+<td>Devuelve el archivo real.</td>
+</tr>
+</tbody>
+</table>
+<p><code>disable</code> es “no lo pidas al arrancar”. <code>mask</code>
+es “ni lo intentes”. Hace falta cuando otra unidad lo arrastra con
+<code>Wants=</code> o <code>Requires=</code> y un <code>disable</code>
+no basta, porque ese arrastre no mira el enlace de
+<code>[Install]</code>.</p>
+<p>Al apagar la máquina, systemd para los servicios en el orden inverso
+al arranque. Una unidad con <code>After=red</code> se detiene antes que
+la red. Por eso un <code>ExecStop=</code> corto importa: el apagado
+espera, pero no espera para siempre.</p>
+<h3 id="saber-si-está-bien">Saber si está bien</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> is-active ejemplo-api.service</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> is-enabled ejemplo-api.service</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> is-failed ejemplo-api.service</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> <span class="at">--failed</span> <span class="at">--type</span><span class="op">=</span>service</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">journalctl</span> <span class="at">-u</span> ejemplo-api.service <span class="at">-b</span> <span class="at">--no-pager</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">journalctl</span> <span class="at">-u</span> ejemplo-api.service <span class="at">-p</span> err <span class="at">-n</span> 20 <span class="at">--no-pager</span></span></code></pre></div>
+<p><code>is-active</code> responde <code>active</code>,
+<code>inactive</code>, <code>failed</code> o <code>activating</code>, y
+nada más. Sirve para un script. <code>is-enabled</code> responde
+<code>enabled</code>, <code>disabled</code>, <code>static</code> o
+<code>masked</code>. <code>--failed</code> lista los que hay que mirar
+en toda la máquina, no uno solo.</p>
+<p>El journal es el cuaderno del servicio. <code>-u</code> lo filtra por
+unidad. <code>-b</code> limita al arranque actual. <code>-p err</code>
+deja solo lo grave. <code>-f</code> sigue el registro en vivo, como
+<code>tail -f</code>, hasta que se interrumpe. Con
+<code>Type=simple</code>, la salida estándar y la de error del proceso
+caen ahí aunque el programa no abra un archivo de log.</p>
+<p>Si quedó <code>failed</code>, el ciclo de recuperación es: leer
+<code>status</code> y el journal, corregir la causa, y entonces
+<code>sudo systemctl reset-failed ejemplo-api.service</code> antes de un
+<code>start</code> nuevo. <code>reset-failed</code> limpia el estado de
+fallo; no arregla el programa.</p>
+<h2 id="estados-y-arranque">Estados y arranque</h2>
+<p>Hay dos preguntas distintas y systemd las responde con dos ejes.</p>
+<p><strong>¿Está corriendo ahora?</strong> Es el estado de
+actividad.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>active</code></td>
+<td>La unidad está en marcha. En un <code>simple</code>, el proceso
+principal vive.</td>
+</tr>
+<tr>
+<td><code>inactive</code></td>
+<td>Está parada.</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>Intentó arrancar o el proceso murió de un modo que la política trata
+como fallo.</td>
+</tr>
+<tr>
+<td><code>activating</code></td>
+<td>Todavía está arrancando.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>¿Arrancará solo en el próximo boot?</strong> Es el estado de
+instalación.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>Hay un enlace desde el target hacia esta unidad. Al arrancar,
+systemd la incluye.</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td>No hay ese enlace. Se puede arrancar a mano, pero el boot no la
+pide.</td>
+</tr>
+<tr>
+<td><code>static</code></td>
+<td>La unidad existe pero no tiene <code>[Install]</code>. Otra unidad
+puede arrastrarla; <code>enable</code> no tiene a qué engancharla.</td>
+</tr>
+</tbody>
+</table>
+<p>Un servicio puede estar <code>enabled</code> y, en este momento,
+<code>inactive</code>: está previsto para el próximo arranque, pero
+nadie lo ha iniciado todavía. También puede estar <code>active</code> y
+<code>disabled</code>: corre porque alguien hizo <code>start</code>, y
+un reinicio de la máquina no lo devolverá.</p>
+<p>Los comandos siguen esa separación:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> status ejemplo-api.service</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl start ejemplo-api.service</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl stop ejemplo-api.service</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl restart ejemplo-api.service</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable ejemplo-api.service</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl disable ejemplo-api.service</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable <span class="at">--now</span> ejemplo-api.service</span></code></pre></div>
+<p><code>enable</code> solo prepara el próximo arranque.
+<code>start</code> solo afecta la sesión actual.
+<code>enable --now</code> hace las dos cosas. <code>status</code>
+muestra el estado, el PID, las últimas líneas del registro y si la
+unidad está habilitada.</p>
+<h2 id="dependencias">Dependencias</h2>
+<p>El orden y la necesidad no son lo mismo.</p>
+<ul>
+<li><code>After=</code> fija el orden: esta unidad espera a que la otra
+haya arrancado (o haya terminado, si es <code>oneshot</code>). No la
+arranca.</li>
+<li><code>Wants=</code> pide que la otra arranque, pero si esa falla,
+esta sigue.</li>
+<li><code>Requires=</code> también la pide, y si esa falla o se detiene,
+esta se detiene.</li>
+</ul>
+<p>Para un servicio que abre un puerto, el patrón habitual es esperar a
+que la red esté configurada, sin convertir un fallo de red en una caída
+en cadena:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[Unit]</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="dt">After</span><span class="ot">=</span><span class="st">network-online.target</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">Wants</span><span class="ot">=</span><span class="st">network-online.target</span></span></code></pre></div>
+<p><code>After=network.target</code> solo promete que el subsistema de
+red ya está arriba, no que haya una ruta usable. Por eso el target de
+“red en línea” es el que corresponde cuando el programa necesita salir o
+escuchar de verdad.</p>
+<p>Una cadena corta se lee así: el target multiusuario quiere la red en
+línea; la red en línea quiere este servicio; este servicio arranca su
+proceso solo después de esa red. Si se usa <code>Wants=</code> y no
+<code>Requires=</code>, un problema de red no apaga el resto de la
+máquina.</p>
+<h2 id="ejemplo">Ejemplo</h2>
+<p>La unidad siguiente no pertenece a una distribución. Describe una API
+ficticia cuyo binario ya está instalado en
+<code>/usr/local/bin/ejemplo-api</code> y cuya cuenta
+<code>ejemplo</code> ya existe.</p>
+<p>Archivo <code>/etc/systemd/system/ejemplo-api.service</code>:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[Unit]</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="dt">Description</span><span class="ot">=</span><span class="st">API de ejemplo</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="dt">After</span><span class="ot">=</span><span class="st">network-online.target</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="dt">Wants</span><span class="ot">=</span><span class="st">network-online.target</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">[Service]</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="dt">Type</span><span class="ot">=</span><span class="st">simple</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="dt">User</span><span class="ot">=</span><span class="st">ejemplo</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="dt">Group</span><span class="ot">=</span><span class="st">ejemplo</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="dt">WorkingDirectory</span><span class="ot">=</span><span class="st">/var/lib/ejemplo-api</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="dt">EnvironmentFile</span><span class="ot">=</span><span class="st">/etc/ejemplo-api.env</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="dt">ExecStartPre</span><span class="ot">=</span><span class="st">/usr/bin/install -d -o ejemplo -g ejemplo /var/lib/ejemplo-api</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="dt">ExecStart</span><span class="ot">=</span><span class="st">/usr/local/bin/ejemplo-api</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="dt">ExecReload</span><span class="ot">=</span><span class="st">/bin/kill -HUP $MAINPID</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="dt">Restart</span><span class="ot">=</span><span class="st">on-failure</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="dt">RestartSec</span><span class="ot">=</span><span class="dv">5</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="dt">StartLimitIntervalSec</span><span class="ot">=</span><span class="dv">30</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="dt">StartLimitBurst</span><span class="ot">=</span><span class="dv">5</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="kw">[Install]</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="dt">WantedBy</span><span class="ot">=</span><span class="st">multi-user.target</span></span></code></pre></div>
+<p>Después de crear o editar el archivo, systemd no lo relee solo. La
+secuencia es:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl daemon-reload</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable <span class="at">--now</span> ejemplo-api.service</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> status ejemplo-api.service</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ex">journalctl</span> <span class="at">-u</span> ejemplo-api.service <span class="at">-n</span> 50 <span class="at">--no-pager</span></span></code></pre></div>
+<p><code>daemon-reload</code> vuelve a leer las unidades.
+<code>enable --now</code> crea el enlace en el target y arranca el
+proceso. <code>status</code> confirma <code>active (running)</code> y
+<code>enabled</code>. <code>journalctl -u</code> muestra lo que el
+proceso escribió en la salida estándar y en la salida de error: con
+<code>Type=simple</code>, esas salidas van al journal, no a una
+terminal. <code>ExecStartPre=</code> prepara el directorio de datos.
+<code>EnvironmentFile=</code> inyecta la configuración.
+<code>ExecReload=</code> hace que <code>systemctl reload</code> envíe
+<code>SIGHUP</code> al PID principal, que systemd guarda en
+<code>$MAINPID</code>. Si el proceso muere cinco veces en treinta
+segundos, <code>StartLimitBurst=</code> lo deja en <code>failed</code>
+en lugar de reintentar sin fin.</p>
+<p>Para pararlo sin quitarlo del próximo arranque basta
+<code>sudo systemctl stop ejemplo-api.service</code>. Para que además no
+vuelva en el boot,
+<code>sudo systemctl disable --now ejemplo-api.service</code>.</p>
+<h2 id="buenas-prácticas">Buenas prácticas</h2>
+<p><strong>No correr como root si el programa no lo necesita.</strong>
+<code>User=</code> y <code>Group=</code> limitan el daño si el proceso
+se compromete. Los puertos por debajo de 1024 pueden exigirlo; el resto,
+no.</p>
+<p><strong>Reiniciar solo el fallo, no el éxito.</strong>
+<code>Restart=on-failure</code> cubre caídas.
+<code>Restart=always</code> también relanza un proceso que terminó a
+propósito con código cero, y eso suele esconder un diseño que ya no
+quiere seguir vivo. <code>RestartSec=</code> evita un bucle apretado
+cuando el programa muere al instante.</p>
+<p><strong>No editar la unidad del paquete.</strong> Una actualización
+la pisa. El cambio local va en <code>/etc/systemd/system/</code> o en un
+drop-in de <code>systemctl edit</code>. Después, siempre
+<code>daemon-reload</code>.</p>
+<p><strong>Comprobar la unidad antes de habilitarla.</strong>
+<code>systemd-analyze verify ejemplo-api.service</code> señala
+directivas dudosas. <code>systemd-analyze blame</code> enseña qué
+unidades retrasan el arranque cuando el boot se alarga.</p>
+<p><strong>Un proceso principal, claro.</strong>
+<code>Type=simple</code> y una ruta absoluta en <code>ExecStart=</code>
+evitan adivinar cuál es el PID. Si el programa escribe un archivo PID y
+se demoniza, hay que declararlo; si no lo hace, no finjas
+<code>forking</code>.</p>
+<h2 id="glosario">Glosario</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Término</th>
+<th>En este documento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servicio</td>
+<td>Unidad que el sistema arranca y supervisa. No es el binario
+suelto.</td>
+</tr>
+<tr>
+<td>Daemon</td>
+<td>Proceso en segundo plano, despegado de una terminal.</td>
+</tr>
+<tr>
+<td>Unidad</td>
+<td>Archivo de systemd que describe un recurso: servicio, socket, timer
+o target.</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>Agrupación de unidades. <code>multi-user.target</code> es el
+arranque normal de un servidor.</td>
+</tr>
+<tr>
+<td>Habilitar</td>
+<td><code>enable</code>: dejar la unidad enganchada al target para el
+próximo boot.</td>
+</tr>
+<tr>
+<td>Activar</td>
+<td><code>start</code>: ponerla en marcha ahora.</td>
+</tr>
+<tr>
+<td>Activación por socket</td>
+<td>systemd abre el enchufe y arranca el servicio cuando llega la
+primera conexión.</td>
+</tr>
+<tr>
+<td>cgroup</td>
+<td>Grupo de procesos de la unidad. Al pararla, systemd puede cerrar
+todo lo que ella creó.</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

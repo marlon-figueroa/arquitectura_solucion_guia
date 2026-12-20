@@ -1,0 +1,16 @@
+{
+  "name": "arquitectura-solucion-guia",
+  "private": true,
+  "description": "Guía didáctica de arquitectura de solución para banca digital.",
+  "scripts": {
+    "pdf": "bash scripts/build-pdf.sh",
+    "pdf:servicio-linux": "bash scripts/build-servicio-linux-pdf.sh",
+    "pdf:nginx-linux": "bash scripts/build-nginx-linux-pdf.sh",
+    "pdf:migracion-medallon": "bash scripts/build-migracion-medallon-pdf.sh",
+    "pdf:modelado-datos": "bash scripts/build-modelado-datos-pdf.sh",
+    "pdf:ollama-vscode": "bash scripts/build-ollama-vscode-pdf.sh"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.15.0"
+  }
+}

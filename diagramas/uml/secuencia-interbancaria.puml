@@ -1,0 +1,48 @@
+@startuml secuencia-interbancaria
+!include estilo.puml
+title Pago interbancario
+autonumber
+
+actor "Cliente" as cliente
+participant "Transferencias" as svc
+participant "Core" as core
+database "Outbox" as out
+queue "Cola" as cola
+queue "Mensajes agotados" as dlq
+participant "Adaptador" as ad
+participant "Cámara" as cam
+
+== Aceptación ==
+cliente -> svc : POST /pagos-interbancarios\ncon clave de idempotencia
+svc -> svc : valida cuenta, monto,\nlímite y beneficiario
+svc -> core : reserva fondos
+core --> svc : reserva aceptada
+svc -> out : registra el envío pendiente
+svc --> cliente : 202 aceptada
+
+== Envío ==
+out -> cola : publica el pendiente
+cola -> ad : entrega el mensaje
+ad -> cam : envía la orden\ncon la misma clave
+alt hay acuse
+  cam --> ad : acuse
+  ad -> core : marca la reserva como enviada
+  ad -> cola : borra el mensaje
+  ad -> out : marca el envío hecho
+else no hay acuse y quedan intentos
+  cola -> ad : el mensaje vuelve\ny el adaptador reintenta
+else se agotaron los intentos
+  cola -> dlq : aparta el mensaje
+  ad -> svc : en revisión,\nla reserva sigue
+end
+
+== Resultado ==
+cam -> ad : informa el resultado
+alt la cámara liquida
+  ad -> core : confirma el débito
+  ad -> svc : estado liquidada
+else la cámara rechaza
+  ad -> core : libera la reserva
+  ad -> svc : estado rechazada
+end
+@enduml

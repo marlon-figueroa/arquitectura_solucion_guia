@@ -1,0 +1,56 @@
+@startuml multiagente
+!include estilo.puml
+skinparam componentStyle uml2
+title Capa multiagente sobre el canal
+top to bottom direction
+skinparam nodesep 30
+skinparam ranksep 26
+
+actor "Cliente\nya autenticado" as cliente
+
+package "Experiencia" {
+  component "Agente\norquestador" as ORQ
+  component "Agente de\nintención" as INT
+  component "Agente\nde saldo" as SAL
+  component "Agente\nde pagos" as PAG
+  component "Agente de\npolíticas" as POL
+  database "Memoria de\nla conversación" as MEM
+}
+
+package "Herramientas del canal" {
+  component "API de saldo" as API_S
+  component "API de órdenes" as API_O
+}
+
+package "Negocio y datos" {
+  component "Core bancario\nCurrent Account\nPosition Keeping" as CORE
+}
+
+cliente -down-> ORQ : pedido
+ORQ -down-> INT : clasifica
+ORQ -down-> SAL
+ORQ -down-> PAG
+ORQ -down-> POL
+ORQ -right-> MEM : contexto\ndel recorrido
+
+INT -[hidden]right- SAL
+SAL -[hidden]right- PAG
+PAG -[hidden]right- POL
+
+SAL -down-> API_S : solo lectura
+PAG -down-> API_O : una clave,\ntras confirmar
+API_S -down-> CORE : lectura
+API_O -down-> CORE : reserva\no asiento
+
+note right of MEM
+  Recuerda la conversación.
+  No autoriza un débito.
+end note
+
+note bottom of API_O
+  Payment Order del canal.
+  Payment Execution sigue
+  en el core y en la cámara.
+  El agente no escribe el libro.
+end note
+@enduml

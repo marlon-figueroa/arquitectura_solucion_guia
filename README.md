@@ -1,0 +1,93 @@
+# Arquitectura de solución para banca digital
+
+Guía didáctica de un canal de banca retail híbrido. El caso es **Banco Horizonte**, un banco ficticio: el cliente inicia sesión, consulta el saldo, hace una transferencia interna y ordena un pago interbancario. El canal corre en AWS. El core y el libro mayor siguen en el centro de datos y son el sistema de registro.
+
+## Qué incluye
+
+- [Guía en Markdown](docs/guia-arquitectura-banca-digital.md), con la descripción de la solución, ventajas y desventajas, prácticas de la industria y la lectura de cada diagrama.
+- [El mismo contenido en PDF](docs/guia-arquitectura-banca-digital.pdf).
+- Diagramas UML 2.5 en [diagramas/uml](diagramas/uml): contexto, casos de uso, componentes, bajo nivel del servicio de transferencias, clases, despliegue, dos secuencias, estados y la capa multiagente.
+- Topología de red en [diagramas/drawio/topologia-red-hibrida.drawio](diagramas/drawio/topologia-red-hibrida.drawio), con iconos AWS4 y de red. El PNG exportado está en [diagramas/export](diagramas/export).
+
+La vista de contexto es un diagrama de bloques. La topología no es UML. El resto de las figuras usa un subconjunto de UML 2.5, explicado en la guía.
+
+## Abrir la topología
+
+Abre `diagramas/drawio/topologia-red-hibrida.drawio` con [diagrams.net](https://app.diagrams.net) o con la aplicación draw.io. Esa es la fuente editable. El PNG de `diagramas/export` es la copia que incrusta la guía.
+
+## Regenerar el PDF
+
+Hacen falta Java, Graphviz (`dot`), Pandoc y Google Chrome. La primera vez el script descarga PlantUML en `tools/` e instala `puppeteer-core`.
+
+```bash
+bash scripts/build-pdf.sh
+```
+
+El PDF queda en `docs/guia-arquitectura-banca-digital.pdf`.
+
+## Servicio en Linux
+
+Hay un segundo documento, aparte del caso bancario: qué es un servicio en Linux con systemd, las unidades `.service` y `systemctl`.
+
+- Fuente: [docs/servicio-linux.md](docs/servicio-linux.md)
+- PDF: [docs/servicio-linux.pdf](docs/servicio-linux.pdf)
+
+```bash
+bash scripts/build-servicio-linux-pdf.sh
+```
+
+Hacen falta Pandoc, Google Chrome y `puppeteer-core`. No hace falta Java ni Graphviz.
+
+## NGINX en Linux
+
+Guía de uso, configuración, mantenimiento, monitoreo y buenas prácticas de NGINX open source en Linux con systemd.
+
+- Fuente: [docs/nginx-linux.md](docs/nginx-linux.md)
+- PDF: [docs/nginx-linux.pdf](docs/nginx-linux.pdf)
+
+```bash
+bash scripts/build-nginx-linux-pdf.sh
+```
+
+Mismos requisitos que el PDF de servicios en Linux (Pandoc, Chrome, `puppeteer-core`).
+
+## Migración medallón (ADF y Elastic Pool)
+
+Guía de migración de datos por archivo desde un Storage Account de landing, capas Bronze y Silver en ADLS Gen2, y Gold en un elastic pool de Azure SQL Database, orquestado con Azure Data Factory.
+
+- Fuente: [docs/migracion-datos-medallon-adf.md](docs/migracion-datos-medallon-adf.md)
+- PDF: [docs/migracion-datos-medallon-adf.pdf](docs/migracion-datos-medallon-adf.pdf)
+- Diagrama: [diagramas/export/medallon-adf-sql.svg](diagramas/export/medallon-adf-sql.svg)
+
+```bash
+bash scripts/build-migracion-medallon-pdf.sh
+```
+
+Mismos requisitos que el PDF de servicios en Linux (Pandoc, Chrome, `puppeteer-core`).
+
+## Modelado de datos (ER y normalización)
+
+Guía de diagrama entidad–relación, modelos conceptual, lógico y físico, normalización 1ª–5ª con ejemplos, e índices con SQL genérico y notas para PostgreSQL y SQL Server.
+
+- Fuente: [docs/modelado-datos-er-normalizacion.md](docs/modelado-datos-er-normalizacion.md)
+- PDF: [docs/modelado-datos-er-normalizacion.pdf](docs/modelado-datos-er-normalizacion.pdf)
+- Diagramas: [diagramas/export/er-pedidos-conceptual.svg](diagramas/export/er-pedidos-conceptual.svg), [diagramas/export/er-pedidos-logico.svg](diagramas/export/er-pedidos-logico.svg)
+
+```bash
+bash scripts/build-modelado-datos-pdf.sh
+```
+
+El script regenera los SVG de los diagramas ER y luego el PDF. Hacen falta Java, Graphviz (`dot`), Pandoc, Google Chrome y `puppeteer-core`.
+
+## Ollama para VS Code
+
+Guía para dejar el daemon de Ollama en marcha y los modelos disponibles en disco y en memoria, de modo que Visual Studio Code los consuma en local por el puerto 11434. Incluye el servicio con systemd en Linux, la aplicación de bandeja en Windows 11 y una comparativa de RAM y VRAM para modelos Qwen de ejemplo.
+
+- Fuente: [docs/ollama-vscode.md](docs/ollama-vscode.md)
+- PDF: [docs/ollama-vscode.pdf](docs/ollama-vscode.pdf)
+
+```bash
+bash scripts/build-ollama-vscode-pdf.sh
+```
+
+Mismos requisitos que el PDF de servicios en Linux (Pandoc, Chrome, `puppeteer-core`).

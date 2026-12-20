@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>modelado-datos-er-normalizacion</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">@page {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+@page portada {
+size: A4 portrait;
+margin: 0;
+@bottom-left { content: none; }
+@bottom-right { content: none; }
+}
+@page servicio-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Servicio en Linux · systemd";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-servicio-linux {
+page: servicio-linux;
+}
+@page nginx-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "NGINX en Linux";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-nginx-linux {
+page: nginx-linux;
+}
+@page migracion-medallon {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon {
+page: migracion-medallon;
+}
+@page modelado-datos {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos {
+page: modelado-datos;
+}
+@page modelado-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos figure.apaisada {
+page: modelado-apaisada;
+}
+@page migracion-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon figure.apaisada {
+page: migracion-apaisada;
+}
+@page apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+html {
+font-size: 10pt;
+}
+body {
+font-family: "ITC New Baskerville", Baskerville, "Libre Baskerville", serif;
+color: #232f3e;
+line-height: 1.45;
+margin: 0;
+hyphens: auto;
+-webkit-hyphens: auto;
+}
+h1, h2, h3, h4 {
+position: relative;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 700;
+line-height: 1.25;
+color: #1b2838;
+page-break-after: avoid;
+}
+h1 {
+font-size: 22pt;
+margin-bottom: 0.2em;
+}
+h2 {
+font-size: 16pt;
+margin-top: 1.3em;
+border-bottom: 1px solid #d5dde5;
+padding-bottom: 0.15em;
+}
+h3, h4 {
+font-weight: 500;
+font-size: 13pt;
+margin-top: 1.1em;
+}
+p, li {
+orphans: 3;
+widows: 3;
+}
+p {
+text-align: justify;
+}
+a {
+color: #1f4e79;
+text-decoration: none;
+}
+figure {
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+break-inside: avoid;
+}
+figure img {
+display: block;
+max-width: 100%;
+max-height: 220mm;
+width: auto;
+height: auto;
+margin: 0 auto;
+object-fit: contain;
+}
+figure.apaisada {
+page: apaisada;
+break-before: page;
+break-after: page;
+}
+figure.apaisada img {
+max-height: 155mm;
+width: 100%;
+}
+figcaption {
+font-style: italic;
+font-size: 10pt;
+margin-top: 0.35em;
+}
+table {
+border-collapse: collapse;
+width: 100%;
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+font-size: 10pt;
+}
+th, td {
+border: 1px solid #c5ced6;
+padding: 6px 8px;
+vertical-align: top;
+text-align: left;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+th {
+background: #f4f7fa;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 500;
+}
+code {
+font-family: Courier, "Courier New", monospace;
+font-size: 0.92em;
+}
+code b,
+code strong,
+b code,
+strong code {
+font-family: Courier, "Courier New", monospace;
+font-weight: 700;
+}
+@media print {
+.fuera-del-pdf {
+display: none;
+}
+}
+#TOC {
+break-after: page;
+margin: 0;
+padding: 0;
+background: none;
+border: none;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC::before {
+content: "Índice";
+display: block;
+margin: 0 0 5mm;
+padding-bottom: 2.4mm;
+border-bottom: 0.8mm solid #5a2d9a;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 22pt;
+font-weight: 700;
+line-height: 1.2;
+color: #1b2838;
+}
+#TOC ul {
+list-style: none;
+margin: 0;
+padding: 0;
+}
+#TOC li {
+margin: 0;
+padding: 0;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC > ul > li > a {
+display: none;
+}
+#TOC a {
+display: flex;
+align-items: baseline;
+gap: 2.5mm;
+color: #1b2838;
+text-decoration: none;
+text-align: left;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+#TOC > ul > li > ul > li {
+padding: 1.25mm 0 1mm;
+}
+#TOC > ul > li > ul > li > a {
+font-size: 11pt;
+font-weight: 500;
+}
+#TOC ul ul ul {
+margin-top: 0.4mm;
+}
+#TOC li li li {
+padding: 0.2mm 0 0.2mm 6mm;
+}
+#TOC li li li a {
+font-size: 10pt;
+font-weight: 400;
+color: #33414f;
+}
+#TOC a::after {
+content: "";
+order: 1;
+flex: 1 1 auto;
+border-bottom: 0.25mm dotted #c5ced6;
+transform: translateY(-0.45mm);
+}
+#TOC .toc-pagina {
+order: 2;
+flex: 0 0 auto;
+font-variant-numeric: tabular-nums;
+font-weight: 500;
+font-size: 10pt;
+color: #5a2d9a;
+}
+#TOC li li li .toc-pagina {
+font-weight: 400;
+color: #5c6b78;
+}
+.toc-ancla {
+position: absolute;
+left: 0;
+top: 0;
+color: #ffffff;
+font-size: 4pt;
+line-height: 1;
+white-space: nowrap;
+}
+blockquote {
+margin-left: 0;
+padding-left: 12px;
+border-left: 3px solid #8c4fff;
+color: #33414f;
+}
+.portada {
+page: portada;
+break-after: page;
+box-sizing: border-box;
+width: 210mm;
+height: 297mm;
+margin: 0;
+background: #ffffff;
+color: #2c3338;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+.portada-banda {
+position: relative;
+flex: 1.15;
+display: flex;
+flex-direction: column;
+justify-content: center;
+box-sizing: border-box;
+padding: 22mm 18mm 12mm;
+background: #ffffff;
+color: #2c3338;
+border-bottom: 0.3mm solid #d5dbe0;
+}
+.portada-banda::before {
+content: "";
+position: absolute;
+top: 14mm;
+left: 18mm;
+width: 18mm;
+height: 0.45mm;
+background: #5f6b76;
+}
+.portada-kicker {
+margin: 0 0 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-titulo {
+margin: 0;
+font-family: Baskerville, "ITC New Baskerville", "Libre Baskerville", serif;
+font-size: 34pt;
+line-height: 1.08;
+font-weight: 700;
+letter-spacing: -0.015em;
+color: #243038;
+}
+.portada-caso {
+margin: 7mm 0 0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 12pt;
+font-weight: 500;
+color: #3e4a53;
+}
+.portada-capas {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 7mm;
+margin: 12mm 0 0;
+}
+.portada-capas p {
+margin: 0;
+padding-top: 3.5mm;
+border-top: 0.3mm solid #c5ced6;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+line-height: 1.25;
+color: #243038;
+}
+.portada-capas span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-cuerpo {
+flex: 1;
+display: flex;
+flex-direction: column;
+box-sizing: border-box;
+padding: 12mm 18mm 16mm;
+}
+.portada-autor {
+margin: 0 0 6mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 13pt;
+font-weight: 500;
+color: #243038;
+}
+.portada-autor span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8.5pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada p {
+text-align: left;
+hyphens: manual;
+}
+.portada-lead {
+margin: 0;
+max-width: 158mm;
+font-size: 11pt;
+line-height: 1.45;
+color: #3e4a53;
+}
+.portada-lista {
+list-style: none;
+margin: 8mm 0 0;
+padding: 0;
+counter-reset: pieza;
+}
+.portada-lista li {
+counter-increment: pieza;
+display: grid;
+grid-template-columns: 12mm 1fr;
+gap: 3mm;
+align-items: baseline;
+margin: 0;
+padding: 3.2mm 0;
+border-top: 0.25mm solid #d5dbe0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+color: #243038;
+}
+.portada-lista li:last-child {
+border-bottom: 0.25mm solid #d5dbe0;
+}
+.portada-lista li::before {
+content: counter(pieza, decimal-leading-zero);
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.04em;
+color: #5f6b76;
+}
+.portada-nota {
+margin: auto 0 0;
+padding-top: 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 9pt;
+color: #5c6b78;
+}
+</style>
+</head>
+<body class="doc-modelado-datos">
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#modelado-entidadrelación-normalización-e-índices" id="toc-modelado-entidadrelación-normalización-e-índices">Modelado
+entidad–relación, normalización e índices</a>
+<ul>
+<li><a href="#cómo-usar-esta-guía" id="toc-cómo-usar-esta-guía">Cómo
+usar esta guía</a></li>
+<li><a href="#modelo-de-datos-esquema-y-motor" id="toc-modelo-de-datos-esquema-y-motor">Modelo de datos, esquema y
+motor</a></li>
+<li><a href="#tres-niveles-conceptual-lógico-y-físico" id="toc-tres-niveles-conceptual-lógico-y-físico">Tres niveles:
+conceptual, lógico y físico</a></li>
+<li><a href="#diagrama-entidadrelación-elementos-y-reglas" id="toc-diagrama-entidadrelación-elementos-y-reglas">Diagrama
+entidad–relación: elementos y reglas</a></li>
+<li><a href="#cómo-elaborar-cada-diagrama" id="toc-cómo-elaborar-cada-diagrama">Cómo elaborar cada
+diagrama</a></li>
+<li><a href="#normalización" id="toc-normalización">Normalización</a></li>
+<li><a href="#índices" id="toc-índices">Índices</a></li>
+<li><a href="#checklist-antes-de-producción" id="toc-checklist-antes-de-producción">Checklist antes de
+producción</a></li>
+<li><a href="#antipatrones-frecuentes" id="toc-antipatrones-frecuentes">Antipatrones frecuentes</a></li>
+<li><a href="#contraste-breve-con-modelado-dimensional" id="toc-contraste-breve-con-modelado-dimensional">Contraste breve con
+modelado dimensional</a></li>
+<li><a href="#referencias-de-herramientas" id="toc-referencias-de-herramientas">Referencias de
+herramientas</a></li>
+</ul></li>
+</ul>
+</nav>
+<section class="portada">
+<div class="portada-banda">
+<p class="portada-kicker">
+Datos · modelo relacional
+</p>
+<p class="portada-titulo">
+Modelado ER,<br>normalización<br>e índices
+</p>
+<p class="portada-caso">
+Conceptual · Lógico · Físico
+</p>
+<div class="portada-capas">
+<p>
+<span>Entender</span>Diagramas y cardinalidad
+</p>
+<p>
+<span>Diseñar</span>Tablas y restricciones
+</p>
+<p>
+<span>Desplegar</span>DDL e índices
+</p>
+</div>
+</div>
+<div class="portada-cuerpo">
+<p class="portada-autor">
+<span>Autor</span>Marlon Figueroa
+</p>
+<p class="portada-lead">
+Guía para pasar del lenguaje de negocio a un esquema relacional
+normalizado: diagrama entidad–relación, niveles conceptual, lógico y
+físico, formas normales 1ª a 5ª con ejemplos, e índices con SQL genérico
+y notas para PostgreSQL y SQL Server.
+</p>
+<ul class="portada-lista">
+<li>
+Un mismo caso: sistema de pedidos
+</li>
+<li>
+Metodología paso a paso para cada diagrama
+</li>
+<li>
+Normalización con tablas antes y después
+</li>
+<li>
+Índices alineados a consultas reales
+</li>
+</ul>
+<p class="portada-nota">
+Ejemplo didáctico. Nombres de tablas y datos son ficticios.
+</p>
+</div>
+</section>
+<h1 id="modelado-entidadrelación-normalización-e-índices">Modelado
+entidad–relación, normalización e índices</h1>
+<p>Esta guía explica cómo <strong>modelar datos en tres niveles</strong>
+(conceptual, lógico y físico), cómo <strong>normalizar</strong> un
+diseño hasta la quinta forma normal cuando hace falta, y cómo
+<strong>elegir índices</strong> sin duplicar el modelo de negocio en el
+disco.</p>
+<p>El hilo conductor es un <strong>sistema de pedidos</strong> de una
+tienda en línea: clientes, productos, pedidos y líneas. Las mismas
+reglas de negocio reaparecen en cada sección para que veas el viaje
+completo, no piezas sueltas.</p>
+<h2 id="cómo-usar-esta-guía">Cómo usar esta guía</h2>
+<p>Orden recomendado:</p>
+<ol type="1">
+<li>Los tres niveles de modelado y para quién sirve cada uno.</li>
+<li>Notación del diagrama entidad–relación (ER).</li>
+<li>Metodología para elaborar cada diagrama.</li>
+<li>Normalización de 1NF a 5NF sobre el ejemplo.</li>
+<li>Índices físicos y comparativa breve PostgreSQL / SQL Server.</li>
+<li>Checklist y antipatrones.</li>
+</ol>
+<p>No sustituye el tuning de un motor concreto ni el gobierno de datos
+del banco; sirve como <strong>marco de trabajo</strong> antes de abrir
+un diseñador gráfico o escribir DDL.</p>
+<h2 id="modelo-de-datos-esquema-y-motor">Modelo de datos, esquema y
+motor</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Qué es</th>
+<th>Ejemplo en esta guía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modelo de datos</strong></td>
+<td>Reglas y vocabulario: qué existe y cómo se relaciona</td>
+<td>“Un pedido pertenece a un cliente y tiene muchas líneas”</td>
+</tr>
+<tr>
+<td><strong>Esquema lógico/físico</strong></td>
+<td>Tablas, columnas, tipos, claves, índices en un SGBD</td>
+<td>Tabla <code>pedido</code> con <code>id_cliente</code> FK</td>
+</tr>
+<tr>
+<td><strong>Motor (SGBD)</strong></td>
+<td>Software que almacena, valida y ejecuta SQL</td>
+<td>PostgreSQL, SQL Server, etc.</td>
+</tr>
+</tbody>
+</table>
+<p>El <strong>diagrama ER</strong> suele vivir en conceptual y lógico.
+El <strong>DDL</strong> (<code>CREATE TABLE</code>, índices) es el
+artefacto físico. Cambiar de motor no debería reescribir el modelo de
+negocio; sí puede cambiar tipos, índices clustered y opciones de
+almacenamiento.</p>
+<h2 id="tres-niveles-conceptual-lógico-y-físico">Tres niveles:
+conceptual, lógico y físico</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Audiencia</th>
+<th>Contenido típico</th>
+<th>Omitir a propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Conceptual</strong></td>
+<td>Negocio, analistas, arquitectos</td>
+<td>Entidades, relaciones, cardinalidades, reglas en lenguaje
+natural</td>
+<td>Tipos <code>VARCHAR(32)</code>, motores, índices</td>
+</tr>
+<tr>
+<td><strong>Lógico</strong></td>
+<td>Diseñadores de datos, desarrolladores</td>
+<td>Tablas, PK/FK, atributos, UNIQUE, CHECK</td>
+<td>Filegroups, particiones, compresión</td>
+</tr>
+<tr>
+<td><strong>Físico</strong></td>
+<td>DBAs, equipos de plataforma</td>
+<td>DDL, tipos concretos, índices, políticas de borrado,
+estadísticas</td>
+<td>Detalle de pantallas o APIs</td>
+</tr>
+</tbody>
+</table>
+<p>Los tres son <strong>refinamientos del mismo modelo</strong>, no tres
+problemas distintos. Un error conceptual (tratar un atributo
+multivaluado como columna repetida) se paga caro en el físico aunque el
+DDL compile.</p>
+<h3 id="modelo-conceptual">Modelo conceptual</h3>
+<p>El conceptual responde: <strong>¿qué cosas del mundo real importan y
+cómo se enlazan?</strong></p>
+<p>Entidades de nuestro caso:</p>
+<ul>
+<li><strong>Cliente</strong>: quien compra.</li>
+<li><strong>Pedido</strong>: una orden en una fecha y estado.</li>
+<li><strong>Producto</strong>: artículo del catálogo.</li>
+<li><strong>Línea de pedido</strong>: asociación entre un pedido y un
+producto con cantidad y precio acordado en esa venta (relación
+<strong>asociativa</strong>; resuelve el N:M entre Pedido y
+Producto).</li>
+</ul>
+<p>Cardinalidades clave:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Relación</th>
+<th>Cardinalidad</th>
+<th>Pregunta que la fija</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cliente – Pedido</td>
+<td>1 : N</td>
+<td>Un cliente tiene muchos pedidos; un pedido es de un solo
+cliente</td>
+</tr>
+<tr>
+<td>Pedido – Línea</td>
+<td>1 : N</td>
+<td>Un pedido tiene al menos una línea en la práctica</td>
+</tr>
+<tr>
+<td>Producto – Línea</td>
+<td>1 : N</td>
+<td>Un producto puede aparecer en muchas líneas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notación.</strong> Las figuras usan una lectura tipo
+<strong>Crow’s Foot</strong> (pie de cuervo): <code>1</code>,
+<code>0..*</code>, <code>1..*</code>. En notación <strong>Chen</strong>
+las entidades son rectángulos y las relaciones rombos; la semántica es
+la misma, solo cambia el dibujo.</p>
+<figure class="apaisada">
+<img role="img" aria-label="Modelo conceptual de pedidos en notación de pata de cuervo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyIgaGVpZ2h0PSI2NTUuNDE2N3B4IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBzdHlsZT0id2lkdGg6Njg2cHg7aGVpZ2h0OjY1NXB4O2JhY2tncm91bmQ6I0ZGRkZGRjsiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDY4NiA2NTUiIHdpZHRoPSI2ODYuNTYyNXB4IiB6b29tQW5kUGFuPSJtYWduaWZ5Ij48dGl0bGU+TW9kZWxvIGNvbmNlcHR1YWwgJiMxODM7IHBlZGlkb3M8L3RpdGxlPjxkZWZzLz48Zz48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjEuNjY2NyIgZm9udC13ZWlnaHQ9ImJvbGQiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMjk4LjUzMDMiIHg9IjE4NC44ODc3IiB5PSI0Ny40MDY0Ij5Nb2RlbG8gY29uY2VwdHVhbCAmIzE4MzsgcGVkaWRvczwvdGV4dD48IS0tY2xhc3MgQ2xpZW50ZS0tPjxnIGlkPSJlbGVtX0NsaWVudGUiPjxyZWN0IGNvZGVMaW5lPSIxOSIgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIxNzcuMTg3NiIgaWQ9IkNsaWVudGUiIHJ4PSI1LjQxNjciIHJ5PSI1LjQxNjciIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC42NzcxOyIgd2lkdGg9IjEwMy4wMjI1IiB4PSI5LjQ3OTIiIHk9Ijg5LjkxNDYiLz48cmVjdCBmaWxsPSIjRjRGN0ZBIiBoZWlnaHQ9IjYwLjg2ODEiIHJ4PSI1LjQxNjciIHJ5PSI1LjQxNjciIHN0eWxlPSJzdHJva2U6I0Y0RjdGQTtzdHJva2Utd2lkdGg6MC42NzcxOyIgd2lkdGg9IjEwMy4wMjI1IiB4PSI5LjQ3OTIiIHk9Ijg5LjkxNDYiLz48cmVjdCBmaWxsPSIjRjRGN0ZBIiBoZWlnaHQ9IjUuNDE2NyIgc3R5bGU9InN0cm9rZTojRjRGN0ZBO3N0cm9rZS13aWR0aDowLjY3NzE7IiB3aWR0aD0iMTAzLjAyMjUiIHg9IjkuNDc5MiIgeT0iMTQ1LjM2NiIvPjxyZWN0IGNvZGVMaW5lPSIxOSIgZmlsbD0ibm9uZSIgaGVpZ2h0PSIxNzcuMTg3NiIgaWQ9IkNsaWVudGUiIHJ4PSI1LjQxNjciIHJ5PSI1LjQxNjciIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC42NzcxOyIgd2lkdGg9IjEwMy4wMjI1IiB4PSI5LjQ3OTIiIHk9Ijg5LjkxNDYiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1NC43OTgxIiB4PSIzMy41OTEzIiB5PSIxMjYuNzM5NiI+Q2xpZW50ZTwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNjc3MTsiIHgxPSIxMC44MzMzIiB4Mj0iMTExLjE0NzUiIHkxPSIxNTAuNzgyNiIgeTI9IjE1MC43ODI2Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNTkuNjg5MSIgeD0iMzEuMTQ1OCIgeT0iMTg2LjI1MzUiPm5vbWJyZTwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHgxPSIxMC44MzMzIiB4Mj0iMTExLjE0NzUiIHkxPSIyMDguOTQyNCIgeTI9IjIwOC45NDI0Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNDkuODk4NSIgeD0iMzEuMTQ1OCIgeT0iMjQ0LjQxMzIiPmNvcnJlbzwvdGV4dD48L2c+PCEtLWNsYXNzIFBlZGlkby0tPjxnIGlkPSJlbGVtX1BlZGlkbyI+PHJlY3QgY29kZUxpbmU9IjI1IiBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjE3Ny4xODc2IiBpZD0iUGVkaWRvIiByeD0iNS40MTY3IiByeT0iNS40MTY3IiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNjc3MTsiIHdpZHRoPSI5Ni4xODg4IiB4PSIyNjIuMjYxNSIgeT0iODkuOTE0NiIvPjxyZWN0IGZpbGw9IiNGNEY3RkEiIGhlaWdodD0iNjAuODY4MSIgcng9IjUuNDE2NyIgcnk9IjUuNDE2NyIgc3R5bGU9InN0cm9rZTojRjRGN0ZBO3N0cm9rZS13aWR0aDowLjY3NzE7IiB3aWR0aD0iOTYuMTg4OCIgeD0iMjYyLjI2MTUiIHk9Ijg5LjkxNDYiLz48cmVjdCBmaWxsPSIjRjRGN0ZBIiBoZWlnaHQ9IjUuNDE2NyIgc3R5bGU9InN0cm9rZTojRjRGN0ZBO3N0cm9rZS13aWR0aDowLjY3NzE7IiB3aWR0aD0iOTYuMTg4OCIgeD0iMjYyLjI2MTUiIHk9IjE0NS4zNjYiLz48cmVjdCBjb2RlTGluZT0iMjUiIGZpbGw9Im5vbmUiIGhlaWdodD0iMTc3LjE4NzYiIGlkPSJQZWRpZG8iIHJ4PSI1LjQxNjciIHJ5PSI1LjQxNjciIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC42NzcxOyIgd2lkdGg9Ijk2LjE4ODgiIHg9IjI2Mi4yNjE1IiB5PSI4OS45MTQ2Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNTQuODE1MyIgeD0iMjgyLjk0ODIiIHk9IjEyNi43Mzk2Ij5QZWRpZG88L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjY3NzE7IiB4MT0iMjYzLjYxNTYiIHgyPSIzNTcuMDk2MSIgeTE9IjE1MC43ODI2IiB5Mj0iMTUwLjc4MjYiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI0My4wNjQ5IiB4PSIyODMuOTI4MSIgeT0iMTg2LjI1MzUiPmZlY2hhPC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIgeDE9IjI2My42MTU2IiB4Mj0iMzU3LjA5NjEiIHkxPSIyMDguOTQyNCIgeTI9IjIwOC45NDI0Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNTIuODU1NSIgeD0iMjgzLjkyODEiIHk9IjI0NC40MTMyIj5lc3RhZG88L3RleHQ+PC9nPjwhLS1jbGFzcyBQcm9kdWN0by0tPjxnIGlkPSJlbGVtX1Byb2R1Y3RvIj48cmVjdCBjb2RlTGluZT0iMzEiIGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iMTc3LjE4NzYiIGlkPSJQcm9kdWN0byIgcng9IjUuNDE2NyIgcnk9IjUuNDE2NyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjY3NzE7IiB3aWR0aD0iMTUxLjk0OTciIHg9IjIzNC4zNzkyIiB5PSIzMjEuNDc3MSIvPjxyZWN0IGZpbGw9IiNGNEY3RkEiIGhlaWdodD0iNjAuODY4MSIgcng9IjUuNDE2NyIgcnk9IjUuNDE2NyIgc3R5bGU9InN0cm9rZTojRjRGN0ZBO3N0cm9rZS13aWR0aDowLjY3NzE7IiB3aWR0aD0iMTUxLjk0OTciIHg9IjIzNC4zNzkyIiB5PSIzMjEuNDc3MSIvPjxyZWN0IGZpbGw9IiNGNEY3RkEiIGhlaWdodD0iNS40MTY3IiBzdHlsZT0ic3Ryb2tlOiNGNEY3RkE7c3Ryb2tlLXdpZHRoOjAuNjc3MTsiIHdpZHRoPSIxNTEuOTQ5NyIgeD0iMjM0LjM3OTIiIHk9IjM3Ni45Mjg1Ii8+PHJlY3QgY29kZUxpbmU9IjMxIiBmaWxsPSJub25lIiBoZWlnaHQ9IjE3Ny4xODc2IiBpZD0iUHJvZHVjdG8iIHJ4PSI1LjQxNjciIHJ5PSI1LjQxNjciIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC42NzcxOyIgd2lkdGg9IjE1MS45NDk3IiB4PSIyMzQuMzc5MiIgeT0iMzIxLjQ3NzEiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI3MC40NTk2IiB4PSIyNzUuMTI0MiIgeT0iMzU4LjMwMjEiPlByb2R1Y3RvPC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC42NzcxOyIgeDE9IjIzNS43MzMzIiB4Mj0iMzg0Ljk3NDciIHkxPSIzODIuMzQ1MSIgeTI9IjM4Mi4zNDUxIi8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iODkuMDQzNyIgeD0iMjU2LjA0NTgiIHk9IjQxNy44MTYiPmRlc2NyaXBjaSYjMjQzO248L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7IiB4MT0iMjM1LjczMzMiIHgyPSIzODQuOTc0NyIgeTE9IjQ0MC41MDQ5IiB5Mj0iNDQwLjUwNDkiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMDguNjE2MyIgeD0iMjU2LjA0NTgiIHk9IjQ3NS45NzU3Ij5wcmVjaW8gZGUgbGlzdGE8L3RleHQ+PC9nPjwhLS1jbGFzcyBMaW5lYS0tPjxnIGlkPSJlbGVtX0xpbmVhIj48cmVjdCBjb2RlTGluZT0iMzciIGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iMTc3LjE4NzYiIGlkPSJMaW5lYSIgcng9IjUuNDE2NyIgcnk9IjUuNDE2NyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjY3NzE7IiB3aWR0aD0iMTY5LjU3OTYiIHg9IjUwOC4yMDUyIiB5PSIyMDYuMzcyOSIvPjxyZWN0IGZpbGw9IiNGNEY3RkEiIGhlaWdodD0iNjAuODY4MSIgcng9IjUuNDE2NyIgcnk9IjUuNDE2NyIgc3R5bGU9InN0cm9rZTojRjRGN0ZBO3N0cm9rZS13aWR0aDowLjY3NzE7IiB3aWR0aD0iMTY5LjU3OTYiIHg9IjUwOC4yMDUyIiB5PSIyMDYuMzcyOSIvPjxyZWN0IGZpbGw9IiNGNEY3RkEiIGhlaWdodD0iNS40MTY3IiBzdHlsZT0ic3Ryb2tlOiNGNEY3RkE7c3Ryb2tlLXdpZHRoOjAuNjc3MTsiIHdpZHRoPSIxNjkuNTc5NiIgeD0iNTA4LjIwNTIiIHk9IjI2MS44MjQzIi8+PHJlY3QgY29kZUxpbmU9IjM3IiBmaWxsPSJub25lIiBoZWlnaHQ9IjE3Ny4xODc2IiBpZD0iTGluZWEiIHJ4PSI1LjQxNjciIHJ5PSI1LjQxNjciIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC42NzcxOyIgd2lkdGg9IjE2OS41Nzk2IiB4PSI1MDguMjA1MiIgeT0iMjA2LjM3MjkiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMjYuMjgwNyIgeD0iNTI5Ljg1NDciIHk9IjI0My4xOTc5Ij5MJiMyMzc7bmVhIGRlIHBlZGlkbzwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNjc3MTsiIHgxPSI1MDkuNTU5NCIgeDI9IjY3Ni40MzA3IiB5MT0iMjY3LjI0MSIgeTI9IjI2Ny4yNDEiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI2Ni41NTcyIiB4PSI1MjkuODcxOSIgeT0iMzAyLjcxMTgiPmNhbnRpZGFkPC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIgeDE9IjUwOS41NTk0IiB4Mj0iNjc2LjQzMDciIHkxPSIzMjUuNDAwNyIgeTI9IjMyNS40MDA3Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTI2LjI0NjMiIHg9IjUyOS44NzE5IiB5PSIzNjAuODcxNSI+cHJlY2lvIGFjb3JkYWRvPC90ZXh0PjwvZz48IS0tbGluayBDbGllbnRlIHRvIFBlZGlkby0tPjxnIGlkPSJsaW5rX0NsaWVudGVfUGVkaWRvIj48cGF0aCBjb2RlTGluZT0iNDMiIGQ9Ik0xMjMuNDg2NSwxNzguNTE3NyBDMTY3LjI4MDIsMTc4LjUxNzcgMTk0LjQzMTMsMTc4LjUxNzcgMjM3LjM0NDgsMTc4LjUxNzcgIiBmaWxsPSJub25lIiBpZD0iQ2xpZW50ZS1QZWRpZG8iIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIgeDE9IjExOC4wNjk4IiB4Mj0iMTE4LjA2OTgiIHkxPSIxODMuOTM0MyIgeTI9IjE3My4xMDEiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHgxPSIxMjIuMTMyMyIgeDI9IjEyMi4xMzIzIiB5MT0iMTgzLjkzNDMiIHkyPSIxNzMuMTAxIi8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7IiB4MT0iMTIzLjQ4NjUiIHgyPSIxMTIuNjUzMSIgeTE9IjE3OC41MTc3IiB5Mj0iMTc4LjUxNzciLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHgxPSIyNTAuODg2NSIgeDI9IjI2MS43MTk4IiB5MT0iMTc4LjUxNzciIHkyPSIxNzAuMzkyNyIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIgeDE9IjI1MC44ODY1IiB4Mj0iMjYxLjcxOTgiIHkxPSIxNzguNTE3NyIgeTI9IjE4Ni42NDI3Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7IiB4MT0iMjUwLjg4NjUiIHgyPSIyNjEuNzE5OCIgeTE9IjE3OC41MTc3IiB5Mj0iMTc4LjUxNzciLz48ZWxsaXBzZSBjeD0iMjQyLjc2MTUiIGN5PSIxNzguNTE3NyIgZmlsbD0ibm9uZSIgcng9IjUuNDE2NyIgcnk9IjUuNDE2NyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7Ii8+PC9nPjwhLS1saW5rIFBlZGlkbyB0byBMaW5lYS0tPjxnIGlkPSJsaW5rX1BlZGlkb19MaW5lYSI+PHBhdGggY29kZUxpbmU9IjQ0IiBkPSJNMzY5Ljc2ODgsMjM2Ljc0NjggQzQxMC42NTEsMjM2Ljc0NjggNDQ4LjM5MTcsMjM2Ljc0NjggNDk3LjEyODEsMjM2Ljc0NjggIiBmaWxsPSJub25lIiBpZD0iUGVkaWRvLUxpbmVhIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHgxPSIzNjQuMzUyMSIgeDI9IjM2NC4zNTIxIiB5MT0iMjQyLjE2MzUiIHkyPSIyMzEuMzMwMiIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIgeDE9IjM2OC40MTQ2IiB4Mj0iMzY4LjQxNDYiIHkxPSIyNDIuMTYzNSIgeTI9IjIzMS4zMzAyIi8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7IiB4MT0iMzY5Ljc2ODgiIHgyPSIzNTguOTM1NCIgeTE9IjIzNi43NDY4IiB5Mj0iMjM2Ljc0NjgiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHgxPSI0OTcuMTI4MSIgeDI9IjUwNy45NjE1IiB5MT0iMjM2Ljc0NjgiIHkyPSIyMjguNjIxOCIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIgeDE9IjQ5Ny4xMjgxIiB4Mj0iNTA3Ljk2MTUiIHkxPSIyMzYuNzQ2OCIgeTI9IjI0NC44NzE4Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7IiB4MT0iNDk3LjEyODEiIHgyPSI1MDcuOTYxNSIgeTE9IjIzNi43NDY4IiB5Mj0iMjM2Ljc0NjgiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHgxPSI0OTQuNDE5OCIgeDI9IjQ5NC40MTk4IiB5MT0iMjMxLjMzMDIiIHkyPSIyNDIuMTYzNSIvPjwvZz48IS0tbGluayBQcm9kdWN0byB0byBMaW5lYS0tPjxnIGlkPSJsaW5rX1Byb2R1Y3RvX0xpbmVhIj48cGF0aCBjb2RlTGluZT0iNDUiIGQ9Ik0zOTcuNjY0NiwzNTIuNTI4MSBDNDM1LjEwNzMsMzUyLjUyODEgNDQ1LjA4NzUsMzUyLjUyODEgNDgzLjYxMzUsMzUyLjUyODEgIiBmaWxsPSJub25lIiBpZD0iUHJvZHVjdG8tTGluZWEiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIgeDE9IjM5Mi4yNDc5IiB4Mj0iMzkyLjI0NzkiIHkxPSIzNTcuOTQ0OCIgeTI9IjM0Ny4xMTE0Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7IiB4MT0iMzk2LjMxMDQiIHgyPSIzOTYuMzEwNCIgeTE9IjM1Ny45NDQ4IiB5Mj0iMzQ3LjExMTQiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHgxPSIzOTcuNjY0NiIgeDI9IjM4Ni44MzEzIiB5MT0iMzUyLjUyODEiIHkyPSIzNTIuNTI4MSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIgeDE9IjQ5Ny4xNTUyIiB4Mj0iNTA3Ljk4ODUiIHkxPSIzNTIuNTI4MSIgeTI9IjM0NC40MDMxIi8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7IiB4MT0iNDk3LjE1NTIiIHgyPSI1MDcuOTg4NSIgeTE9IjM1Mi41MjgxIiB5Mj0iMzYwLjY1MzEiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHgxPSI0OTcuMTU1MiIgeDI9IjUwNy45ODg1IiB5MT0iMzUyLjUyODEiIHkyPSIzNTIuNTI4MSIvPjxlbGxpcHNlIGN4PSI0ODkuMDMwMiIgY3k9IjM1Mi41MjgxIiBmaWxsPSJub25lIiByeD0iNS40MTY3IiByeT0iNS40MTY3IiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiLz48L2c+PHJlY3QgZmlsbD0ibm9uZSIgaGVpZ2h0PSIxMDYuMDI1NyIgaWQ9Il9sZWdlbmQiIHJ4PSI1LjQxNjciIHJ5PSI1LjQxNjciIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS4zNTQyOyIgd2lkdGg9IjM2Ny4zNjkzIiB4PSIxNTAuNDY4MiIgeT0iNTIzLjAzOTYiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1OS4wMTM0IiB4PSIxNzAuNzgwNyIgeT0iNTYxLjEzNDgiPkNsaWVudGU8L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjU5LjAyMjYiIHg9IjIzNS4wNjEzIiB5PSI1NjEuMTM0OCI+cmVhbGl6YTwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI2NC4yOTkxIiB4PSIyOTkuMzUxMSIgeT0iNTYxLjEzNDgiPlBlZGlkby48L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNTkuMDMxOSIgeD0iMTcwLjc4MDciIHk9IjU4Mi45MzUiPlBlZGlkbzwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgZm9udC13ZWlnaHQ9ImJvbGQiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNzcuOTUzMiIgeD0iMjM1LjA3OTgiIHk9IjU4Mi45MzUiPmNvbnRpZW5lPC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjE0MS4yNjE4IiB4PSIzMTguMzAwMiIgeT0iNTgyLjkzNSI+TCYjMjM3O25lYSBkZSBwZWRpZG8uPC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9Ijc1Ljg3OTYiIHg9IjE3MC43ODA3IiB5PSI2MDQuNzM1MyI+UHJvZHVjdG88L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9Ijk5LjA2ODQiIHg9IjI1MS45Mjc1IiB5PSI2MDQuNzM1MyI+YXBhcmVjZSBlbjwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxNDEuMjYxOCIgeD0iMzU2LjI2MzIiIHk9IjYwNC43MzUzIj5MJiMyMzc7bmVhIGRlIHBlZGlkby48L3RleHQ+PCEtLVNSQz1bUkxCMUpZQ24zQnRkQW1ueDZ3YzhLV3ZtMVQ0SkFvN2o1dUo0ajVQSkVfOWEzajNrOXQ3WW0xci0zQ3lxMG1EWTNZRmRGUnpkRV80SFNLWFRIQzJzSzlBSnQ2c0pBckdJbWItOWMwSTJTQzFTRWZfV3hIS29IZWhJa2VHRjFPZzBxY2ZUODk5WUEySmlyY0hVV0pHYVRFczZFN2xyTXFaNE0xdXBXY1hQb3VJOGNNMi1FOXFXUjVMUnA3MC0xVE5wZldTbGx1N0lTUm1NUExJdWNFMXRGYVJZNVNuRnRHSDVqZ2FVT1VTMGhkcE9oQWV3WVNBVnZWM3JaNlg0aFVaUHVjb3ZrMzVxQUxuLW1feEg0eUJ5dEZydGhoZVZOb1VvNDhfMWpyM1plSUpCemJ4SFdqZENWYTVLS1FRd2stNVExemFYNzVHRjZEUC01RGEzLVZYVGYxQXhLQWdpN1dRWE5NNUdvZTdVTnRaS1B0aVk0Z0ZpRFNuZ1FkSnhfaXBlVW9mX3pONUJGVFF4MU16dnFTU1ZKang2WUJNYlNUUnpWWlFKTlB0MXJMNXdTQnl4NkJoRkZjbGcwUkx6TVk1N2s5VElQNmlySGlFY0tWSTlkZHBKTERTSk93am5xelhvNWFqNE90eUVDVUlEblBoNnNuZldpM3RkTnRFai1BNDV6bTQwXS0tPjwvZz48L3N2Zz4=" alt="Modelo conceptual de pedidos en notación de pata de cuervo">
+<figcaption>
+Figura 1. Modelo conceptual en notación de pata de cuervo. La leyenda
+nombra cada relación. Fuente editable:
+<code>diagramas/uml/er-pedidos-conceptual.puml</code>.
+</figcaption>
+</figure>
+<h3 id="modelo-lógico">Modelo lógico</h3>
+<p>El lógico traduce entidades a <strong>relaciones (tablas)</strong> y
+fija identificadores.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Clave primaria</th>
+<th>Claves foráneas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cliente</code></td>
+<td><code>id_cliente</code></td>
+<td><code>id_ciudad</code> → <code>ciudad</code></td>
+</tr>
+<tr>
+<td><code>ciudad</code></td>
+<td><code>id_ciudad</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>producto</code></td>
+<td><code>id_producto</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>pedido</code></td>
+<td><code>id_pedido</code></td>
+<td><code>id_cliente</code> → <code>cliente</code></td>
+</tr>
+<tr>
+<td><code>linea_pedido</code></td>
+<td><code>(id_pedido, num_linea)</code></td>
+<td><code>id_pedido</code> → <code>pedido</code>,
+<code>id_producto</code> → <code>producto</code></td>
+</tr>
+</tbody>
+</table>
+<p>Decisiones lógicas frecuentes:</p>
+<ul>
+<li><strong>Clave sustituta</strong> (<code>id_*</code> numérico) frente
+a <strong>natural</strong> (<code>sku</code>, <code>email</code>): las
+surrogate simplifican FKs; las naturales exigen reglas de unicidad
+estrictas.</li>
+<li><strong>Precio en la línea</strong>: el precio de lista vive en
+<code>producto</code>; el precio cobrado en la venta vive en
+<code>linea_pedido</code> (el histórico no debe cambiar si sube el
+catálogo).</li>
+</ul>
+<figure class="apaisada">
+<img role="img" aria-label="Modelo lógico relacional de pedidos en notación de pata de cuervo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyIgaGVpZ2h0PSI3MjVweCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSIgc3R5bGU9IndpZHRoOjEwNzhweDtoZWlnaHQ6NzI1cHg7YmFja2dyb3VuZDojRkZGRkZGOyIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIwIDAgMTA3OCA3MjUiIHdpZHRoPSIxMDc4Ljc1cHgiIHpvb21BbmRQYW49Im1hZ25pZnkiPjx0aXRsZT5Nb2RlbG8gbCYjMjQzO2dpY28gJiMxODM7IHBlZGlkb3M8L3RpdGxlPjxkZWZzLz48Zz48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjIyOC44NzciIHg9IjQxNi40MzM2IiB5PSI0MS4yNTk4Ij5Nb2RlbG8gbCYjMjQzO2dpY28gJiMxODM7IHBlZGlkb3M8L3RleHQ+PCEtLWNsYXNzIGNpdWRhZC0tPjxnIGlkPSJlbGVtX2NpdWRhZCI+PHJlY3QgY29kZUxpbmU9IjE5IiBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjE4Ny4yNDM3IiBpZD0iY2l1ZGFkIiByeD0iNSIgcnk9IjUiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC42MjU7IiB3aWR0aD0iMTY1LjA4NzMiIHg9IjguNzUiIHk9Ijk3LjMzNTUiLz48cmVjdCBmaWxsPSIjRjRGN0ZBIiBoZWlnaHQ9IjUxLjE4NTkiIHJ4PSI1IiByeT0iNSIgc3R5bGU9InN0cm9rZTojRjRGN0ZBO3N0cm9rZS13aWR0aDowLjYyNTsiIHdpZHRoPSIxNjUuMDg3MyIgeD0iOC43NSIgeT0iOTcuMzM1NSIvPjxyZWN0IGZpbGw9IiNGNEY3RkEiIGhlaWdodD0iNSIgc3R5bGU9InN0cm9rZTojRjRGN0ZBO3N0cm9rZS13aWR0aDowLjYyNTsiIHdpZHRoPSIxNjUuMDg3MyIgeD0iOC43NSIgeT0iMTQzLjUyMTUiLz48cmVjdCBjb2RlTGluZT0iMTkiIGZpbGw9Im5vbmUiIGhlaWdodD0iMTg3LjI0MzciIGlkPSJjaXVkYWQiIHJ4PSI1IiByeT0iNSIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjYyNTsiIHdpZHRoPSIxNjUuMDg3MyIgeD0iOC43NSIgeT0iOTcuMzM1NSIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNi4yNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI0Ny44ODUxIiB4PSI2Ny4zNTExIiB5PSIxMjguODI3OSI+Y2l1ZGFkPC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC42MjU7IiB4MT0iMTAiIHgyPSIxNzIuNTg3MyIgeTE9IjE0OC41MjE1IiB5Mj0iMTQ4LjUyMTUiLz48ZWxsaXBzZSBjeD0iMjIuNSIgY3k9IjE3NC43Mzk0IiBmaWxsPSIjMDAwMDAwIiByeD0iMy43NSIgcnk9IjMuNzUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS4yNTsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYuMjUiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTEzLjgzNzMiIHg9IjQyLjUiIHk9IjE3OC43NjM4Ij5pZF9jaXVkYWQgJiMxNzE7UEsmIzE4Nzs8L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIgeDE9IjEwIiB4Mj0iMTcyLjU4NzMiIHkxPSIxOTcuMjA3NCIgeTI9IjE5Ny4yMDc0Ii8+PGVsbGlwc2UgY3g9IjIyLjUiIGN5PSIyMjMuNDI1MyIgZmlsbD0iIzAwMDAwMCIgcng9IjMuNzUiIHJ5PSIzLjc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuMjU7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2LjI1IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjU1LjA5NzciIHg9IjQyLjUiIHk9IjIyNy40NDk3Ij5ub21icmU8L3RleHQ+PGVsbGlwc2UgY3g9IjIyLjUiIGN5PSIyNjIuMTExMiIgZmlsbD0iIzAwMDAwMCIgcng9IjMuNzUiIHJ5PSIzLjc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuMjU7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2LjI1IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjgzLjEyMjYiIHg9IjQyLjUiIHk9IjI2Ni4xMzU2Ij56b25hX2VudmlvPC90ZXh0PjwvZz48IS0tY2xhc3MgY2xpZW50ZS0tPjxnIGlkPSJlbGVtX2NsaWVudGUiPjxyZWN0IGNvZGVMaW5lPSIyNiIgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIyMjUuOTI5NiIgaWQ9ImNsaWVudGUiIHJ4PSI1IiByeT0iNSIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjYyNTsiIHdpZHRoPSIxNjQuMTc0OCIgeD0iMjkyLjU4NzUiIHk9Ijc3Ljk5OCIvPjxyZWN0IGZpbGw9IiNGNEY3RkEiIGhlaWdodD0iNTEuMTg1OSIgcng9IjUiIHJ5PSI1IiBzdHlsZT0ic3Ryb2tlOiNGNEY3RkE7c3Ryb2tlLXdpZHRoOjAuNjI1OyIgd2lkdGg9IjE2NC4xNzQ4IiB4PSIyOTIuNTg3NSIgeT0iNzcuOTk4Ii8+PHJlY3QgZmlsbD0iI0Y0RjdGQSIgaGVpZ2h0PSI1IiBzdHlsZT0ic3Ryb2tlOiNGNEY3RkE7c3Ryb2tlLXdpZHRoOjAuNjI1OyIgd2lkdGg9IjE2NC4xNzQ4IiB4PSIyOTIuNTg3NSIgeT0iMTI0LjE4NCIvPjxyZWN0IGNvZGVMaW5lPSIyNiIgZmlsbD0ibm9uZSIgaGVpZ2h0PSIyMjUuOTI5NiIgaWQ9ImNsaWVudGUiIHJ4PSI1IiByeT0iNSIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjYyNTsiIHdpZHRoPSIxNjQuMTc0OCIgeD0iMjkyLjU4NzUiIHk9Ijc3Ljk5OCIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNi4yNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI0Ni45NzI3IiB4PSIzNTEuMTg4NiIgeT0iMTA5LjQ5MDQiPmNsaWVudGU8L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjYyNTsiIHgxPSIyOTMuODM3NSIgeDI9IjQ1NS41MTIzIiB5MT0iMTI5LjE4NCIgeTI9IjEyOS4xODQiLz48ZWxsaXBzZSBjeD0iMzA2LjMzNzUiIGN5PSIxNTUuNDAxOSIgZmlsbD0iIzAwMDAwMCIgcng9IjMuNzUiIHJ5PSIzLjc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuMjU7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2LjI1IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjExMi45MjQ4IiB4PSIzMjYuMzM3NSIgeT0iMTU5LjQyNjMiPmlkX2NsaWVudGUgJiMxNzE7UEsmIzE4Nzs8L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIgeDE9IjI5My44Mzc1IiB4Mj0iNDU1LjUxMjMiIHkxPSIxNzcuODY5OSIgeTI9IjE3Ny44Njk5Ii8+PGVsbGlwc2UgY3g9IjMwNi4zMzc1IiBjeT0iMjA0LjA4NzgiIGZpbGw9IiMwMDAwMDAiIHJ4PSIzLjc1IiByeT0iMy43NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjI1OyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNi4yNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1NS4wOTc3IiB4PSIzMjYuMzM3NSIgeT0iMjA4LjExMjIiPm5vbWJyZTwvdGV4dD48ZWxsaXBzZSBjeD0iMzA2LjMzNzUiIGN5PSIyNDIuNzczNyIgZmlsbD0iIzAwMDAwMCIgcng9IjMuNzUiIHJ5PSIzLjc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuMjU7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2LjI1IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9Ijg1Ljc5NjUiIHg9IjMyNi4zMzc1IiB5PSIyNDYuNzk4MSI+ZW1haWwgJiMxNzE7VVEmIzE4Nzs8L3RleHQ+PGVsbGlwc2UgY3g9IjMwNi4zMzc1IiBjeT0iMjgxLjQ1OTciIGZpbGw9IiMwMDAwMDAiIHJ4PSIzLjc1IiByeT0iMy43NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjI1OyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNi4yNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMTIuOTI0OCIgeD0iMzI2LjMzNzUiIHk9IjI4NS40ODQiPmlkX2NpdWRhZCAmIzE3MTtGSyYjMTg3OzwvdGV4dD48L2c+PCEtLWNsYXNzIHBlZGlkby0tPjxnIGlkPSJlbGVtX3BlZGlkbyI+PHJlY3QgY29kZUxpbmU9IjM0IiBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjIyNS45Mjk2IiBpZD0icGVkaWRvIiByeD0iNSIgcnk9IjUiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC42MjU7IiB3aWR0aD0iMTY1Ljk5OTgiIHg9IjU4Mi43Mzc1IiB5PSI3Ny45OTgiLz48cmVjdCBmaWxsPSIjRjRGN0ZBIiBoZWlnaHQ9IjUxLjE4NTkiIHJ4PSI1IiByeT0iNSIgc3R5bGU9InN0cm9rZTojRjRGN0ZBO3N0cm9rZS13aWR0aDowLjYyNTsiIHdpZHRoPSIxNjUuOTk5OCIgeD0iNTgyLjczNzUiIHk9Ijc3Ljk5OCIvPjxyZWN0IGZpbGw9IiNGNEY3RkEiIGhlaWdodD0iNSIgc3R5bGU9InN0cm9rZTojRjRGN0ZBO3N0cm9rZS13aWR0aDowLjYyNTsiIHdpZHRoPSIxNjUuOTk5OCIgeD0iNTgyLjczNzUiIHk9IjEyNC4xODQiLz48cmVjdCBjb2RlTGluZT0iMzQiIGZpbGw9Im5vbmUiIGhlaWdodD0iMjI1LjkyOTYiIGlkPSJwZWRpZG8iIHJ4PSI1IiByeT0iNSIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjYyNTsiIHdpZHRoPSIxNjUuOTk5OCIgeD0iNTgyLjczNzUiIHk9Ijc3Ljk5OCIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNi4yNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI0OC43OTc2IiB4PSI2NDEuMzM4NiIgeT0iMTA5LjQ5MDQiPnBlZGlkbzwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNjI1OyIgeDE9IjU4My45ODc1IiB4Mj0iNzQ3LjQ4NzMiIHkxPSIxMjkuMTg0IiB5Mj0iMTI5LjE4NCIvPjxlbGxpcHNlIGN4PSI1OTYuNDg3NSIgY3k9IjE1NS40MDE5IiBmaWxsPSIjMDAwMDAwIiByeD0iMy43NSIgcnk9IjMuNzUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS4yNTsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYuMjUiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTE0Ljc0OTgiIHg9IjYxNi40ODc1IiB5PSIxNTkuNDI2MyI+aWRfcGVkaWRvICYjMTcxO1BLJiMxODc7PC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4yNTsiIHgxPSI1ODMuOTg3NSIgeDI9Ijc0Ny40ODczIiB5MT0iMTc3Ljg2OTkiIHkyPSIxNzcuODY5OSIvPjxlbGxpcHNlIGN4PSI1OTYuNDg3NSIgY3k9IjIwNC4wODc4IiBmaWxsPSIjMDAwMDAwIiByeD0iMy43NSIgcnk9IjMuNzUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS4yNTsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYuMjUiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTEyLjAxMjMiIHg9IjYxNi40ODc1IiB5PSIyMDguMTEyMiI+aWRfY2xpZW50ZSAmIzE3MTtGSyYjMTg3OzwvdGV4dD48ZWxsaXBzZSBjeD0iNTk2LjQ4NzUiIGN5PSIyNDIuNzczNyIgZmlsbD0iIzAwMDAwMCIgcng9IjMuNzUiIHJ5PSIzLjc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuMjU7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2LjI1IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9Ijk3LjU4NzMiIHg9IjYxNi40ODc1IiB5PSIyNDYuNzk4MSI+ZmVjaGFfcGVkaWRvPC90ZXh0PjxlbGxpcHNlIGN4PSI1OTYuNDg3NSIgY3k9IjI4MS40NTk3IiBmaWxsPSIjMDAwMDAwIiByeD0iMy43NSIgcnk9IjMuNzUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS4yNTsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYuMjUiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNDguNzg5NyIgeD0iNjE2LjQ4NzUiIHk9IjI4NS40ODQiPmVzdGFkbzwvdGV4dD48L2c+PCEtLWNsYXNzIHByb2R1Y3RvLS0+PGcgaWQ9ImVsZW1fcHJvZHVjdG8iPjxyZWN0IGNvZGVMaW5lPSI0MiIgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIyMjUuOTI5NiIgaWQ9InByb2R1Y3RvIiByeD0iNSIgcnk9IjUiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC42MjU7IiB3aWR0aD0iMTgwLjQ0MDciIHg9IjU3NS41MTI1IiB5PSIzMzkuMjQ4Ii8+PHJlY3QgZmlsbD0iI0Y0RjdGQSIgaGVpZ2h0PSI1MS4xODU5IiByeD0iNSIgcnk9IjUiIHN0eWxlPSJzdHJva2U6I0Y0RjdGQTtzdHJva2Utd2lkdGg6MC42MjU7IiB3aWR0aD0iMTgwLjQ0MDciIHg9IjU3NS41MTI1IiB5PSIzMzkuMjQ4Ii8+PHJlY3QgZmlsbD0iI0Y0RjdGQSIgaGVpZ2h0PSI1IiBzdHlsZT0ic3Ryb2tlOiNGNEY3RkE7c3Ryb2tlLXdpZHRoOjAuNjI1OyIgd2lkdGg9IjE4MC40NDA3IiB4PSI1NzUuNTEyNSIgeT0iMzg1LjQzNCIvPjxyZWN0IGNvZGVMaW5lPSI0MiIgZmlsbD0ibm9uZSIgaGVpZ2h0PSIyMjUuOTI5NiIgaWQ9InByb2R1Y3RvIiByeD0iNSIgcnk9IjUiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC42MjU7IiB3aWR0aD0iMTgwLjQ0MDciIHg9IjU3NS41MTI1IiB5PSIzMzkuMjQ4Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2LjI1IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjYzLjIzODUiIHg9IjYzNC4xMTM2IiB5PSIzNzAuNzQwNCI+cHJvZHVjdG88L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjYyNTsiIHgxPSI1NzYuNzYyNSIgeDI9Ijc1NC43MDMyIiB5MT0iMzkwLjQzNCIgeTI9IjM5MC40MzQiLz48ZWxsaXBzZSBjeD0iNTg5LjI2MjUiIGN5PSI0MTYuNjUxOSIgZmlsbD0iIzAwMDAwMCIgcng9IjMuNzUiIHJ5PSIzLjc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuMjU7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2LjI1IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjEyOS4xOTA3IiB4PSI2MDkuMjYyNSIgeT0iNDIwLjY3NjMiPmlkX3Byb2R1Y3RvICYjMTcxO1BLJiMxODc7PC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4yNTsiIHgxPSI1NzYuNzYyNSIgeDI9Ijc1NC43MDMyIiB5MT0iNDM5LjExOTkiIHkyPSI0MzkuMTE5OSIvPjxlbGxpcHNlIGN4PSI1ODkuMjYyNSIgY3k9IjQ2NS4zMzc4IiBmaWxsPSIjMDAwMDAwIiByeD0iMy43NSIgcnk9IjMuNzUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS4yNTsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYuMjUiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNzIuMjUyMiIgeD0iNjA5LjI2MjUiIHk9IjQ2OS4zNjIyIj5za3UgJiMxNzE7VVEmIzE4Nzs8L3RleHQ+PGVsbGlwc2UgY3g9IjU4OS4yNjI1IiBjeT0iNTA0LjAyMzciIGZpbGw9IiMwMDAwMDAiIHJ4PSIzLjc1IiByeT0iMy43NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjI1OyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNi4yNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI4Mi4xOTQyIiB4PSI2MDkuMjYyNSIgeT0iNTA4LjA0ODEiPmRlc2NyaXBjaW9uPC90ZXh0PjxlbGxpcHNlIGN4PSI1ODkuMjYyNSIgY3k9IjU0Mi43MDk3IiBmaWxsPSIjMDAwMDAwIiByeD0iMy43NSIgcnk9IjMuNzUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS4yNTsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYuMjUiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iODIuMTk0MiIgeD0iNjA5LjI2MjUiIHk9IjU0Ni43MzQiPnByZWNpb19saXN0YTwvdGV4dD48L2c+PCEtLWNsYXNzIGxpbmVhLS0+PGcgaWQ9ImVsZW1fbGluZWEiPjxyZWN0IGNvZGVMaW5lPSI1MCIgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIyNjQuNjE1NSIgaWQ9ImxpbmVhIiByeD0iNSIgcnk9IjUiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC42MjU7IiB3aWR0aD0iMTk1Ljc5NDEiIHg9Ijg3NC43IiB5PSIxODkuODk4Ii8+PHJlY3QgZmlsbD0iI0Y0RjdGQSIgaGVpZ2h0PSI1MS4xODU5IiByeD0iNSIgcnk9IjUiIHN0eWxlPSJzdHJva2U6I0Y0RjdGQTtzdHJva2Utd2lkdGg6MC42MjU7IiB3aWR0aD0iMTk1Ljc5NDEiIHg9Ijg3NC43IiB5PSIxODkuODk4Ii8+PHJlY3QgZmlsbD0iI0Y0RjdGQSIgaGVpZ2h0PSI1IiBzdHlsZT0ic3Ryb2tlOiNGNEY3RkE7c3Ryb2tlLXdpZHRoOjAuNjI1OyIgd2lkdGg9IjE5NS43OTQxIiB4PSI4NzQuNyIgeT0iMjM2LjA4NCIvPjxyZWN0IGNvZGVMaW5lPSI1MCIgZmlsbD0ibm9uZSIgaGVpZ2h0PSIyNjQuNjE1NSIgaWQ9ImxpbmVhIiByeD0iNSIgcnk9IjUiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC42MjU7IiB3aWR0aD0iMTk1Ljc5NDEiIHg9Ijg3NC43IiB5PSIxODkuODk4Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2LjI1IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjkyLjE2OCIgeD0iOTI2LjUxMyIgeT0iMjIxLjM5MDQiPmxpbmVhX3BlZGlkbzwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNjI1OyIgeDE9Ijg3NS45NSIgeDI9IjEwNjkuMjQ0MSIgeTE9IjI0MS4wODQiIHkyPSIyNDEuMDg0Ii8+PGVsbGlwc2UgY3g9Ijg4OC40NSIgY3k9IjI2Ny4zMDE5IiBmaWxsPSIjMDAwMDAwIiByeD0iMy43NSIgcnk9IjMuNzUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS4yNTsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYuMjUiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTQ0LjU0NDEiIHg9IjkwOC40NSIgeT0iMjcxLjMyNjMiPmlkX3BlZGlkbyAmIzE3MTtQSywgRksmIzE4Nzs8L3RleHQ+PGVsbGlwc2UgY3g9Ijg4OC40NSIgY3k9IjMwNS45ODc4IiBmaWxsPSIjMDAwMDAwIiByeD0iMy43NSIgcnk9IjMuNzUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS4yNTsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYuMjUiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTE5LjI0ODciIHg9IjkwOC40NSIgeT0iMzEwLjAxMjIiPm51bV9saW5lYSAmIzE3MTtQSyYjMTg3OzwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMjU7IiB4MT0iODc1Ljk1IiB4Mj0iMTA2OS4yNDQxIiB5MT0iMzI4LjQ1NTgiIHkyPSIzMjguNDU1OCIvPjxlbGxpcHNlIGN4PSI4ODguNDUiIGN5PSIzNTQuNjczNyIgZmlsbD0iIzAwMDAwMCIgcng9IjMuNzUiIHJ5PSIzLjc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuMjU7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2LjI1IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjEyOC4yNzgyIiB4PSI5MDguNDUiIHk9IjM1OC42OTgxIj5pZF9wcm9kdWN0byAmIzE3MTtGSyYjMTg3OzwvdGV4dD48ZWxsaXBzZSBjeD0iODg4LjQ1IiBjeT0iMzkzLjM1OTciIGZpbGw9IiMwMDAwMDAiIHJ4PSIzLjc1IiByeT0iMy43NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjI1OyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNi4yNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI2MS40Mzc0IiB4PSI5MDguNDUiIHk9IjM5Ny4zODQiPmNhbnRpZGFkPC90ZXh0PjxlbGxpcHNlIGN4PSI4ODguNDUiIGN5PSI0MzIuMDQ1NiIgZmlsbD0iIzAwMDAwMCIgcng9IjMuNzUiIHJ5PSIzLjc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuMjU7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2LjI1IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjEwNi41OTMiIHg9IjkwOC40NSIgeT0iNDM2LjA2OTkiPnByZWNpb191bml0YXJpbzwvdGV4dD48L2c+PCEtLWxpbmsgY2l1ZGFkIHRvIGNsaWVudGUtLT48ZyBpZD0ibGlua19jaXVkYWRfY2xpZW50ZSI+PHBhdGggY29kZUxpbmU9IjU5IiBkPSJNMTg0LjQsMTkwLjk2MDUgQzIyMS40NzUsMTkwLjk2MDUgMjMyLjUzNzUsMTkwLjk2MDUgMjY5LjU2MjUsMTkwLjk2MDUgIiBmaWxsPSJub25lIiBpZD0iY2l1ZGFkLWNsaWVudGUiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4yNTsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMjU7IiB4MT0iMTc5LjQiIHgyPSIxNzkuNCIgeTE9IjE5NS45NjA1IiB5Mj0iMTg1Ljk2MDUiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMjU7IiB4MT0iMTgzLjE1IiB4Mj0iMTgzLjE1IiB5MT0iMTk1Ljk2MDUiIHkyPSIxODUuOTYwNSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4yNTsiIHgxPSIxODQuNCIgeDI9IjE3NC40IiB5MT0iMTkwLjk2MDUiIHkyPSIxOTAuOTYwNSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4yNTsiIHgxPSIyODIuMDYyNSIgeDI9IjI5Mi4wNjI1IiB5MT0iMTkwLjk2MDUiIHkyPSIxODMuNDYwNSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4yNTsiIHgxPSIyODIuMDYyNSIgeDI9IjI5Mi4wNjI1IiB5MT0iMTkwLjk2MDUiIHkyPSIxOTguNDYwNSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4yNTsiIHgxPSIyODIuMDYyNSIgeDI9IjI5Mi4wNjI1IiB5MT0iMTkwLjk2MDUiIHkyPSIxOTAuOTYwNSIvPjxlbGxpcHNlIGN4PSIyNzQuNTYyNSIgY3k9IjE5MC45NjA1IiBmaWxsPSJub25lIiByeD0iNSIgcnk9IjUiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4yNTsiLz48L2c+PCEtLWxpbmsgY2xpZW50ZSB0byBwZWRpZG8tLT48ZyBpZD0ibGlua19jbGllbnRlX3BlZGlkbyI+PHBhdGggY29kZUxpbmU9IjYwIiBkPSJNNDY3LjMsMTkwLjk2MDUgQzUwNi40NjI1LDE5MC45NjA1IDUyMC42NSwxOTAuOTYwNSA1NTkuOSwxOTAuOTYwNSAiIGZpbGw9Im5vbmUiIGlkPSJjbGllbnRlLXBlZGlkbyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4yNTsiIHgxPSI0NjIuMyIgeDI9IjQ2Mi4zIiB5MT0iMTk1Ljk2MDUiIHkyPSIxODUuOTYwNSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4yNTsiIHgxPSI0NjYuMDUiIHgyPSI0NjYuMDUiIHkxPSIxOTUuOTYwNSIgeTI9IjE4NS45NjA1Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIgeDE9IjQ2Ny4zIiB4Mj0iNDU3LjMiIHkxPSIxOTAuOTYwNSIgeTI9IjE5MC45NjA1Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIgeDE9IjU3Mi40IiB4Mj0iNTgyLjQiIHkxPSIxOTAuOTYwNSIgeTI9IjE4My40NjA1Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIgeDE9IjU3Mi40IiB4Mj0iNTgyLjQiIHkxPSIxOTAuOTYwNSIgeTI9IjE5OC40NjA1Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIgeDE9IjU3Mi40IiB4Mj0iNTgyLjQiIHkxPSIxOTAuOTYwNSIgeTI9IjE5MC45NjA1Ii8+PGVsbGlwc2UgY3g9IjU2NC45IiBjeT0iMTkwLjk2MDUiIGZpbGw9Im5vbmUiIHJ4PSI1IiByeT0iNSIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIvPjwvZz48IS0tbGluayBwZWRpZG8gdG8gbGluZWEtLT48ZyBpZD0ibGlua19wZWRpZG9fbGluZWEiPjxwYXRoIGNvZGVMaW5lPSI2MSIgZD0iTTc1OS4xNzUsMjQ2LjkxMDUgQzc5Ny44NzUsMjQ2LjkxMDUgODI0LjExMjUsMjQ2LjkxMDUgODY0LjQ3NSwyNDYuOTEwNSAiIGZpbGw9Im5vbmUiIGlkPSJwZWRpZG8tbGluZWEiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4yNTsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMjU7IiB4MT0iNzU0LjE3NSIgeDI9Ijc1NC4xNzUiIHkxPSIyNTEuOTEwNSIgeTI9IjI0MS45MTA1Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIgeDE9Ijc1Ny45MjUiIHgyPSI3NTcuOTI1IiB5MT0iMjUxLjkxMDUiIHkyPSIyNDEuOTEwNSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4yNTsiIHgxPSI3NTkuMTc1IiB4Mj0iNzQ5LjE3NSIgeTE9IjI0Ni45MTA1IiB5Mj0iMjQ2LjkxMDUiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMjU7IiB4MT0iODY0LjQ3NSIgeDI9Ijg3NC40NzUiIHkxPSIyNDYuOTEwNSIgeTI9IjIzOS40MTA1Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIgeDE9Ijg2NC40NzUiIHgyPSI4NzQuNDc1IiB5MT0iMjQ2LjkxMDUiIHkyPSIyNTQuNDEwNSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4yNTsiIHgxPSI4NjQuNDc1IiB4Mj0iODc0LjQ3NSIgeTE9IjI0Ni45MTA1IiB5Mj0iMjQ2LjkxMDUiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMjU7IiB4MT0iODYxLjk3NSIgeDI9Ijg2MS45NzUiIHkxPSIyNDEuOTEwNSIgeTI9IjI1MS45MTA1Ii8+PC9nPjwhLS1saW5rIHByb2R1Y3RvIHRvIGxpbmVhLS0+PGcgaWQ9ImxpbmtfcHJvZHVjdG9fbGluZWEiPjxwYXRoIGNvZGVMaW5lPSI2MiIgZD0iTTc2Ni41NjI1LDM5Ni44ODU1IEM4MDMuNjc1LDM5Ni44ODU1IDgxNC4xODc1LDM5Ni44ODU1IDg1Mi4wMTI1LDM5Ni44ODU1ICIgZmlsbD0ibm9uZSIgaWQ9InByb2R1Y3RvLWxpbmVhIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMjU7Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIgeDE9Ijc2MS41NjI1IiB4Mj0iNzYxLjU2MjUiIHkxPSI0MDEuODg1NSIgeTI9IjM5MS44ODU1Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIgeDE9Ijc2NS4zMTI1IiB4Mj0iNzY1LjMxMjUiIHkxPSI0MDEuODg1NSIgeTI9IjM5MS44ODU1Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIgeDE9Ijc2Ni41NjI1IiB4Mj0iNzU2LjU2MjUiIHkxPSIzOTYuODg1NSIgeTI9IjM5Ni44ODU1Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIgeDE9Ijg2NC41MTI1IiB4Mj0iODc0LjUxMjUiIHkxPSIzOTYuODg1NSIgeTI9IjM4OS4zODU1Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIgeDE9Ijg2NC41MTI1IiB4Mj0iODc0LjUxMjUiIHkxPSIzOTYuODg1NSIgeTI9IjQwNC4zODU1Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIgeDE9Ijg2NC41MTI1IiB4Mj0iODc0LjUxMjUiIHkxPSIzOTYuODg1NSIgeTI9IjM5Ni44ODU1Ii8+PGVsbGlwc2UgY3g9Ijg1Ny4wMTI1IiBjeT0iMzk2Ljg4NTUiIGZpbGw9Im5vbmUiIHJ4PSI1IiByeT0iNSIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjI1OyIvPjwvZz48cmVjdCBmaWxsPSJub25lIiBoZWlnaHQ9IjExMi45OTMyIiBpZD0iX2xlZ2VuZCIgcng9IjUiIHJ5PSI1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuMjU7IiB3aWR0aD0iMzI4LjI1NjgiIHg9IjM2Ni43NDM2IiB5PSI1ODcuNjc3NiIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy41IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjEzNC4yNDA3IiB4PSIzODIuOTkzNiIgeT0iNjIwLjM0MjQiPmNpdWRhZCAmIzgyMTI7IGNsaWVudGU6PC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy41IiBmb250LXdlaWdodD0iYm9sZCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1OS4zNDQ1IiB4PSI1MjIuMDk2NCIgeT0iNjIwLjM0MjQiPnZpdmUgZW48L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjUiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTM1LjIyMzQiIHg9IjM4Mi45OTM2IiB5PSI2NDAuNDY1NyI+Y2xpZW50ZSAmIzgyMTI7IHBlZGlkbzo8L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjUiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjU0LjQ4MjQiIHg9IjUyMy4wNzkxIiB5PSI2NDAuNDY1NyI+cmVhbGl6YTwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxODMuODk1MyIgeD0iMzgyLjk5MzYiIHk9IjY2MC41ODkiPnBlZGlkbyAmIzgyMTI7IGxpbmVhX3BlZGlkbzo8L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjUiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjcxLjk1NjgiIHg9IjU3MS43NTA5IiB5PSI2NjAuNTg5Ij5jb250aWVuZTwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxOTkuNDQ3IiB4PSIzODIuOTkzNiIgeT0iNjgwLjcxMjMiPnByb2R1Y3RvICYjODIxMjsgbGluZWFfcGVkaWRvOjwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iOTEuNDQ3OCIgeD0iNTg3LjMwMjciIHk9IjY4MC43MTIzIj5hcGFyZWNlIGVuPC90ZXh0PjwhLS1TUkM9W1ZQRjFSWENuNDhSbFZlZ1h0MkEyUTI4YVlnZVVHRUhJOEhLWHBmNWhKdkRIbDl3THJua2ZJUDF1MkR3NDB0VHU0dnc0eVRlUmQyZllKX1JsdF9Gek90a1ZhSlVram1aT0hOQnlpa3FSZm85NVhfMkhCSmU2el9sN1lXcDNodl9HZVlOQmROQnU0MjRvMTVnajhyV0FRMkFuTHNrSUdlUTJTUVl3M1ZiTTF6czA4dV9uaUtOVzREVFNCVFlNdTdCc2diQXk4M2ppT1ZRYzRlRnNjb0hVbFF2NXhocnpweTVaV0RmeWZ3cWJsbkFqNGo1Qkh1LW1MbTNsakRjaW9jUjcwUHVsWFktalNCME9ZWmdScG5ScDN3OGtzQ1Rwc2NWUThMcEVyTFViSWxLQkd4dEx6VzlxMXRhdTAyVDBUYmRjcnpUdGpwU3Q4YXdkbXVoZHZaeFdDRG9ucnFscU0tQUphZXZhWUJiYzdiVDVZXzJWZ2pYZVNjQnV5Y2FtZDZQUGY1cUxCRF9rbUNoM1Z3V29WcWV3MlI2dUJPbTdENmpUamtHS05USnNmQXlzaUVyREJCMG9nTjJaeVhKT1JWZ3c2dGFpOWIxaHFqakJ5ck9VOGw3SWFHMWhON2cxT3c4MUVHWGRzdGkxbnB2eXRvb3B5S3BWTFNKWjFnRTU5c1RSUC1hekhIdG9oUFFKRm5vY0t6d0Z6d2Q2NG9ub0VSU0lBT2M3VlN3aFppbllwUWh5WklscTVrdXZIY3c0TkoxX2xkcVY2TXpYQ2pkSUxkdm9GdmFhSHE0Y0ltT2JIcTNqUUFTN0h5NGRHdHJ1b01SYXpTanNwQnVucVpjZGJoeUZKUTVBbjFuS19HSzBdLS0+PC9nPjwvc3ZnPg==" alt="Modelo lógico relacional de pedidos en notación de pata de cuervo">
+<figcaption>
+Figura 2. Modelo lógico. La clave va sobre la línea; PK, FK y UQ marcan
+el rol. La leyenda nombra cada relación. Fuente editable:
+<code>diagramas/uml/er-pedidos-logico.puml</code>.
+</figcaption>
+</figure>
+<h3 id="modelo-físico">Modelo físico</h3>
+<p>El físico es <strong>implementable</strong>: tipos, restricciones
+nombradas, acciones referenciales e índices iniciales.</p>
+<p>Decisiones que el lógico no obliga:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Opciones</th>
+<th>Criterio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Borrado de cliente</td>
+<td><code>ON DELETE RESTRICT</code> vs <code>SET NULL</code> en
+histórico</td>
+<td>Ley y auditoría: a menudo no se borra, se anonimiza</td>
+</tr>
+<tr>
+<td>Fechas</td>
+<td><code>TIMESTAMPTZ</code> (PostgreSQL) / <code>DATETIME2</code> (SQL
+Server)</td>
+<td>Siempre en UTC en servidor</td>
+</tr>
+<tr>
+<td>Dinero</td>
+<td><code>DECIMAL(12,2)</code></td>
+<td>Evitar <code>FLOAT</code> para importes</td>
+</tr>
+<tr>
+<td>Esquemas</td>
+<td><code>ventas.cliente</code></td>
+<td>Separación por dominio o tenant</td>
+</tr>
+</tbody>
+</table>
+<p>Fragmento DDL representativo (SQL estándar con pequeñas variaciones
+por motor):</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> ciudad (</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  id_ciudad     <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  nombre          <span class="dt">VARCHAR</span>(<span class="dv">80</span>)  <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  zona_envio      <span class="dt">VARCHAR</span>(<span class="dv">40</span>)  <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> cliente (</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  id_cliente    BIGINT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  nombre          <span class="dt">VARCHAR</span>(<span class="dv">120</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  email           <span class="dt">VARCHAR</span>(<span class="dv">254</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  id_ciudad       <span class="dt">INT</span>          <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">CONSTRAINT</span> uq_cliente_email <span class="kw">UNIQUE</span> (email),</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="kw">CONSTRAINT</span> fk_cliente_ciudad</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (id_ciudad) <span class="kw">REFERENCES</span> ciudad (id_ciudad)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> producto (</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  id_producto   BIGINT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  sku             <span class="dt">VARCHAR</span>(<span class="dv">32</span>)  <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  descripcion     <span class="dt">VARCHAR</span>(<span class="dv">200</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  precio_lista    <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="kw">CONSTRAINT</span> uq_producto_sku <span class="kw">UNIQUE</span> (sku)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> pedido (</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  id_pedido     BIGINT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  id_cliente      BIGINT       <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  fecha_pedido    <span class="dt">TIMESTAMP</span>    <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  estado          <span class="dt">VARCHAR</span>(<span class="dv">20</span>)  <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="kw">CONSTRAINT</span> fk_pedido_cliente</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (id_cliente) <span class="kw">REFERENCES</span> cliente (id_cliente)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> linea_pedido (</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  id_pedido       BIGINT       <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  num_linea       <span class="dt">SMALLINT</span>     <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  id_producto     BIGINT       <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  cantidad        <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">3</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  precio_unitario <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (id_pedido, num_linea),</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="kw">CONSTRAINT</span> fk_linea_pedido</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (id_pedido) <span class="kw">REFERENCES</span> pedido (id_pedido),</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="kw">CONSTRAINT</span> fk_linea_producto</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (id_producto) <span class="kw">REFERENCES</span> producto (id_producto),</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="kw">CONSTRAINT</span> chk_cantidad_pos <span class="kw">CHECK</span> (cantidad <span class="op">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="kw">CONSTRAINT</span> chk_precio_pos <span class="kw">CHECK</span> (precio_unitario <span class="op">&gt;=</span> <span class="dv">0</span>)</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<p>Los <strong>índices</strong> adicionales al PK se tratan en la
+sección final; la física empieza siempre por las consultas que más
+pesan.</p>
+<h2 id="diagrama-entidadrelación-elementos-y-reglas">Diagrama
+entidad–relación: elementos y reglas</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Símbolo / idea</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entidad</td>
+<td>Conjunto de instancias con identidad propia (Cliente, Pedido)</td>
+</tr>
+<tr>
+<td>Atributo</td>
+<td>Propiedad de una entidad (email del cliente)</td>
+</tr>
+<tr>
+<td>Relación</td>
+<td>Vínculo con cardinalidad mínima y máxima</td>
+</tr>
+<tr>
+<td>Identificador</td>
+<td>Atributo(s) que distinguen instancias (PK)</td>
+</tr>
+<tr>
+<td>Entidad débil</td>
+<td>Depende de otra para su identidad (poco usada; línea con PK
+compuesta es el patrón habitual)</td>
+</tr>
+<tr>
+<td>Relación N:M</td>
+<td>Casi siempre se descompone en dos 1:N más una tabla asociativa</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reglas prácticas al dibujar:</strong></p>
+<ol type="1">
+<li>Si un sustantivo tiene identidad propia y atributos, candidato a
+entidad.</li>
+<li>Si un verbo conecta dos entidades, es relación; fija cardinalidad
+con escenarios (“¿puede existir pedido sin líneas?”).</li>
+<li>Si un atributo se repite (<code>telefono1</code>,
+<code>telefono2</code>), no es atributo simple: es otra entidad o tabla
+hija (1NF).</li>
+<li>Documenta reglas que el dibujo no muestra: “estado del pedido solo
+avanza en el orden pagado → enviado”.</li>
+</ol>
+<h2 id="cómo-elaborar-cada-diagrama">Cómo elaborar cada diagrama</h2>
+<p>Metodología reutilizable:</p>
+<ol type="1">
+<li><strong>Recolectar</strong> sustantivos y verbos de historias de
+usuario o procesos.</li>
+<li><strong>Conceptual</strong>: entidades, relaciones, cardinalidades;
+validar con negocio en frases cortas.</li>
+<li><strong>Lógico</strong>: una tabla por entidad fuerte; N:M → tabla
+puente; PK y FK; unicidad de negocio (<code>email</code>,
+<code>sku</code>).</li>
+<li><strong>Físico</strong>: tipos, <code>NOT NULL</code>, CHECK, FK con
+acción de borrado; listar <strong>consultas críticas</strong> y volumen
+esperado.</li>
+<li><strong>Revisar</strong> con datos de prueba: inserciones
+imposibles, duplicados, reportes típicos.</li>
+</ol>
+<h3 id="mini-ejercicio-tabla-desnormalizada">Mini-ejercicio: tabla
+desnormalizada</h3>
+<p>Antes de normalizar, una única hoja “de Excel en base de datos”
+mezcla todo:</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr>
+<th>id_linea</th>
+<th>cliente</th>
+<th>email</th>
+<th>ciudad</th>
+<th>zona_envio</th>
+<th>id_pedido</th>
+<th>fecha</th>
+<th>sku</th>
+<th>producto</th>
+<th>cantidad</th>
+<th>precio_lista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ana Ruiz</td>
+<td>ana@ej.com</td>
+<td>Monterrey</td>
+<td>Norte</td>
+<td>9001</td>
+<td>2026-03-01</td>
+<td>A12</td>
+<td>Teclado</td>
+<td>2</td>
+<td>450.00</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ana Ruiz</td>
+<td>ana@ej.com</td>
+<td>Monterrey</td>
+<td>Norte</td>
+<td>9001</td>
+<td>2026-03-01</td>
+<td>B07</td>
+<td>Mouse</td>
+<td>1</td>
+<td>199.00</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Luis Díaz</td>
+<td>luis@ej.com</td>
+<td>CDMX</td>
+<td>Centro</td>
+<td>9002</td>
+<td>2026-03-02</td>
+<td>A12</td>
+<td>Teclado</td>
+<td>1</td>
+<td>450.00</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Problemas visibles:</strong></p>
+<ul>
+<li><strong>Inserción</strong>: no puedes registrar un producto nuevo
+hasta que alguien lo compre.</li>
+<li><strong>Actualización</strong>: si <code>zona_envio</code> cambia
+para Monterrey, hay que tocar muchas filas.</li>
+<li><strong>Borrado</strong>: borrar la última línea de un pedido puede
+borrar indirectamente datos del cliente en la misma fila.</li>
+</ul>
+<p>El resto de la guía descompone esta tabla hasta un diseño estable y
+explica cuándo hace falta 4NF y 5NF.</p>
+<h2 id="normalización">Normalización</h2>
+<p>La normalización <strong>reduce redundancia</strong> y
+<strong>protege la integridad</strong> mediante descomposición en
+tablas. Cada forma normal añade una regla sobre dependencias entre
+atributos.</p>
+<p>Convención: <strong>1NF ⊂ 2NF ⊂ 3NF</strong> en la práctica diaria.
+La <strong>4NF</strong> y <strong>5NF</strong> atienden casos donde las
+dependencias no son solo funcionales.</p>
+<h3 id="primera-forma-normal-1nf">Primera forma normal (1NF)</h3>
+<p><strong>Definición.</strong> Todos los atributos contienen
+<strong>valores atómicos</strong> (un solo valor por celda) y no hay
+grupos repetidos en la misma fila.</p>
+<p><strong>Problema que evita.</strong> Listas embebidas y columnas
+duplicadas que impiden consultas simples y fuerzan actualizaciones
+masivas.</p>
+<p><strong>Antes</strong> (cliente con dos teléfonos en columnas):</p>
+<table>
+<thead>
+<tr>
+<th>id_cliente</th>
+<th>nombre</th>
+<th>telefono1</th>
+<th>telefono2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Ana Ruiz</td>
+<td>8115550101</td>
+<td>8115550199</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Después</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>id_cliente</th>
+<th>nombre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Ana Ruiz</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>id_cliente</th>
+<th>telefono</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>8115550101</td>
+</tr>
+<tr>
+<td>10</td>
+<td>8115550199</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regla práctica.</strong> Si nombras columnas con sufijos
+numéricos (<code>_1</code>, <code>_2</code>), casi seguro falta una
+tabla hija.</p>
+<h3 id="segunda-forma-normal-2nf">Segunda forma normal (2NF)</h3>
+<p><strong>Definición.</strong> Está en 1NF y <strong>ningún atributo no
+clave depende de una parte de una clave primaria compuesta</strong> (no
+hay dependencias parciales respecto a la PK).</p>
+<p><strong>Problema que evita.</strong> Datos duplicados cuando la misma
+clave parcial se repite en varias filas.</p>
+<p><strong>Antes</strong> (<code>linea_pedido</code> con descripción del
+producto redundante; PK <code>(id_pedido, num_linea)</code> pero
+<code>descripcion_producto</code> solo depende de
+<code>id_producto</code> si lo mezclas en la misma tabla ancha):</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>id_pedido</th>
+<th>num_linea</th>
+<th>id_producto</th>
+<th>descripcion_producto</th>
+<th>cantidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9001</td>
+<td>1</td>
+<td>501</td>
+<td>Teclado</td>
+<td>2</td>
+</tr>
+<tr>
+<td>9002</td>
+<td>1</td>
+<td>501</td>
+<td>Teclado</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><code>descripcion_producto</code> depende de
+<code>id_producto</code>, no de la PK completa de la línea.</p>
+<p><strong>Después</strong>.
+<code>producto(id_producto, descripcion, ...)</code> y en
+<code>linea_pedido</code> solo <code>id_producto</code> + atributos que
+dependen de la línea completa (<code>cantidad</code>,
+<code>precio_unitario</code>).</p>
+<p><strong>Regla práctica.</strong> Con PK compuesta, revisa cada
+columna no clave: ¿de qué subconjunto de la PK depende?</p>
+<h3 id="tercera-forma-normal-3nf">Tercera forma normal (3NF)</h3>
+<p><strong>Definición.</strong> Está en 2NF y <strong>ningún atributo no
+clave depende de otro atributo no clave</strong> (no hay dependencias
+transitivas respecto a la PK).</p>
+<p><strong>Problema que evita.</strong> Anomalías al cambiar datos
+derivados (zona de envío derivada de ciudad guardada en la fila del
+cliente mezclada con pedido).</p>
+<p><strong>Antes</strong> (<code>cliente</code> con ciudad y zona
+duplicando regla de negocio transitiva):</p>
+<table>
+<thead>
+<tr>
+<th>id_cliente</th>
+<th>nombre</th>
+<th>ciudad</th>
+<th>zona_envio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Ana Ruiz</td>
+<td>Monterrey</td>
+<td>Norte</td>
+</tr>
+</tbody>
+</table>
+<p>Aquí <code>zona_envio</code> depende de <code>ciudad</code>, no
+directamente de <code>id_cliente</code>.</p>
+<p><strong>Después</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>id_ciudad</th>
+<th>nombre</th>
+<th>zona_envio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Monterrey</td>
+<td>Norte</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>id_cliente</th>
+<th>nombre</th>
+<th>id_ciudad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Ana Ruiz</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regla práctica.</strong> En OLTP, <strong>3NF es el objetivo
+habitual</strong> para tablas de transacción. Parar aquí es razonable si
+no hay dependencias multivaluadas ni ternarias problemáticas.</p>
+<h3 id="nota-forma-normal-de-boycecodd-bcnf">Nota: forma normal de
+Boyce–Codd (BCNF)</h3>
+<p><strong>Idea breve.</strong> Toda dependencia funcional determinante
+es una <strong>clave candidata</strong>. Cubre casos donde 3NF permite
+determinantes que no son PK.</p>
+<p><strong>Ejemplo esquemático.</strong> Profesor–Asignatura–Aula: cada
+profesor solo dicta una asignatura, cada asignatura tiene una sola aula
+fija, pero un profesor puede compartir aula con otro en otra asignatura.
+La dependencia <code>asignatura → aula</code> hace que la PK candidata
+original no sea la única determinante. La descomposición en BCNF separa
+<code>asignatura(aula)</code> de la inscripción.</p>
+<p>No sustituye 4NF/5NF; cierra huecos de dependencias funcionales antes
+de abordar dependencias multivaluadas.</p>
+<h3 id="cuarta-forma-normal-4nf">Cuarta forma normal (4NF)</h3>
+<p><strong>Definición.</strong> Está en BCNF y <strong>no hay
+dependencias multivaluadas independientes</strong> (MVD) en la misma
+tabla que no sean consecuencia de la clave.</p>
+<p><strong>Problema que evita.</strong> Combinaciones falsas al mezclar
+dos listas independientes en un solo producto cartesiano.</p>
+<p><strong>Antes</strong> (<code>cliente</code> con teléfonos e
+intereses en una tabla con filas que multiplican combinaciones):</p>
+<table>
+<thead>
+<tr>
+<th>id_cliente</th>
+<th>telefono</th>
+<th>categoria_interes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>811…</td>
+<td>Electrónica</td>
+</tr>
+<tr>
+<td>10</td>
+<td>811…</td>
+<td>Deportes</td>
+</tr>
+<tr>
+<td>10</td>
+<td>844…</td>
+<td>Electrónica</td>
+</tr>
+<tr>
+<td>10</td>
+<td>844…</td>
+<td>Deportes</td>
+</tr>
+</tbody>
+</table>
+<p>Teléfono e interés no dependen uno del otro; juntos generan <strong>4
+filas</strong> para 2 teléfonos y 2 intereses.</p>
+<p><strong>Después</strong>:</p>
+<ul>
+<li><code>cliente_telefono(id_cliente, telefono)</code></li>
+<li><code>cliente_interes(id_cliente, categoria_interes)</code></li>
+</ul>
+<p><strong>Regla práctica.</strong> Si dos listas “multi valor” viven en
+la misma tabla y cada cambio en una lista obliga a tocar muchas filas de
+la otra, separa en 4NF.</p>
+<h3 id="quinta-forma-normal-5nf">Quinta forma normal (5NF)</h3>
+<p><strong>Definición.</strong> Está en 4NF y <strong>no puede
+descomponerse</strong> en tablas más pequeñas sin <strong>pérdida de
+información</strong> ni generar <strong>tuples espurios</strong> al
+recomponer solo con joins en pares. Relacionado con <strong>dependencias
+de reunión</strong> (join dependencies).</p>
+<p><strong>Problema que evita.</strong> Reconstruir una relación
+ternaria válida a partir de proyecciones en pares que admiten
+combinaciones que el negocio <strong>nunca vendió</strong>.</p>
+<p><strong>Ejemplo</strong> (suministro por región): un proveedor solo
+suministra ciertos productos y opera en ciertas regiones, pero
+<strong>no todo producto en toda región</strong> ni <strong>todo par
+proveedor–producto en toda región</strong>.</p>
+<p>Relación ternaria legal
+<code>suministro(id_proveedor, id_producto, id_region)</code>:</p>
+<table>
+<thead>
+<tr>
+<th>id_proveedor</th>
+<th>id_producto</th>
+<th>id_region</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>PR1</td>
+<td>Norte</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>PR2</td>
+<td>Norte</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>PR1</td>
+<td>Sur</td>
+</tr>
+</tbody>
+</table>
+<p>Si divides solo en pares <code>proveedor_producto</code>,
+<code>proveedor_region</code>, <code>producto_region</code> y haces join
+natural, aparecen tríos como <code>(P2, PR2, Norte)</code> que
+<strong>no existían</strong> en la terna original.</p>
+<p><strong>Después</strong>. Mantener la tabla ternaria (o una
+descomposición que respete la join dependency demostrada). En la
+práctica, 5NF aparece en catálogos de restricciones y reglas de
+compatibilidad, no en cada CRUD.</p>
+<p><strong>Regla práctica.</strong> Considera 5NF cuando el negocio
+define <strong>reglas de compatibilidad de tres o más
+dimensiones</strong> que no se deducen de pares.</p>
+<h3 id="resumen-de-formas-normales">Resumen de formas normales</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>FN</th>
+<th>Regla en una frase</th>
+<th>Síntoma si falla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1NF</td>
+<td>Valores atómicos, sin listas en columnas</td>
+<td><code>telefono1</code>, <code>telefono2</code></td>
+</tr>
+<tr>
+<td>2NF</td>
+<td>Sin dependencia parcial de PK compuesta</td>
+<td>Datos de producto en cada línea duplicados</td>
+</tr>
+<tr>
+<td>3NF</td>
+<td>Sin dependencia transitiva entre no claves</td>
+<td><code>zona_envio</code> repetida por cliente sin
+<code>ciudad</code></td>
+</tr>
+<tr>
+<td>4NF</td>
+<td>Sin MVD independientes mezcladas</td>
+<td>Explosión de filas teléfono × interés</td>
+</tr>
+<tr>
+<td>5NF</td>
+<td>Join sin espurios en reglas ternarias</td>
+<td>Join de pares inventa combinaciones ilegales</td>
+</tr>
+</tbody>
+</table>
+<h2 id="índices">Índices</h2>
+<p>Un <strong>índice</strong> es una estructura auxiliar (habitualmente
+<strong>B-árbol</strong> en PostgreSQL y SQL Server) que acelera
+búsqueda por clave a costa de <strong>espacio</strong> y
+<strong>mantenimiento en escrituras</strong>.</p>
+<h3 id="idea-general">Idea general</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sin índice adecuado</th>
+<th>Con índice adecuado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escaneo secuencial de muchas filas</td>
+<td>Búsqueda por clave + lectura de heap/cluster</td>
+</tr>
+<tr>
+<td>JOIN costosos</td>
+<td>Nested loop o merge con pocas filas</td>
+</tr>
+</tbody>
+</table>
+<p>La PK casi siempre crea índice. El resto se diseña con
+<strong>consultas reales</strong> (<code>EXPLAIN</code>, planes de
+ejecución, cargas de trabajo).</p>
+<h3 id="pk-clustered-y-heap">PK, clustered y heap</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Motor</th>
+<th>Comportamiento típico de la PK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SQL Server</strong></td>
+<td>La PK suele ser <strong>clustered</strong> (datos ordenados por esa
+clave salvo que indiques lo contrario)</td>
+</tr>
+<tr>
+<td><strong>PostgreSQL</strong></td>
+<td>Tabla <strong>heap</strong>; la PK crea índice
+<strong>B-tree</strong> aparte; no hay clustered por defecto (índices
+CLUSTER opcionales)</td>
+</tr>
+</tbody>
+</table>
+<p>No confundas “índice clustered” con “índice primario”: en SQL Server
+son decisiones ligadas por defecto; en PostgreSQL son conceptos
+separados.</p>
+<h3 id="tipos-útiles">Tipos útiles</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Secundario / nonclustered</strong></td>
+<td>Acelerar filtros y JOINs que no son la PK</td>
+</tr>
+<tr>
+<td><strong>Compuesto</strong></td>
+<td>Consultas con varias columnas en <code>WHERE</code> /
+<code>ORDER BY</code>; <strong>orden importa</strong> (más selectiva
+primero, o columna de igualdad antes de rango)</td>
+</tr>
+<tr>
+<td><strong>Único</strong></td>
+<td>Garantizar unicidad (<code>email</code>, <code>sku</code>) además de
+PK</td>
+</tr>
+<tr>
+<td><strong>Parcial / filtrado</strong></td>
+<td>Índice solo en subconjunto
+(<code>WHERE estado = &#39;ABIERTO&#39;</code>)</td>
+</tr>
+<tr>
+<td><strong>Covering</strong></td>
+<td>Incluir columnas extra para evitar ir a la tabla (SQL Server
+<code>INCLUDE</code>; PostgreSQL puede usar <strong>index-only
+scan</strong> si el índice cubre columnas)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cuándo-indexar-fks">Cuándo indexar FKs</h3>
+<p>Indexa la columna FK del <strong>lado hijo</strong> si:</p>
+<ul>
+<li>Haces JOIN frecuente padre ← hijo.</li>
+<li>El padre se borra o actualiza y el motor debe validar hijos.</li>
+<li>Generas reportes por <code>id_cliente</code>,
+<code>id_pedido</code>, etc.</li>
+</ul>
+<p>La FK <strong>no crea índice automáticamente</strong> en PostgreSQL
+ni en SQL Server (salvo casos especiales en SQL Server con ciertas PK);
+conviene crearlo explícitamente.</p>
+<h3 id="cuándo-no-indexar">Cuándo no indexar</h3>
+<ul>
+<li>Tablas muy pequeñas donde el planificador prefiere secuencial.</li>
+<li>Columnas de <strong>baja selectividad</strong> (<code>estado</code>
+con dos valores) sin predicado combinado.</li>
+<li>Demasiados índices en tablas <strong>muy actualizadas</strong> (cada
+<code>INSERT</code>/<code>UPDATE</code> mantiene todos los
+índices).</li>
+<li>Índices <strong>duplicados</strong> o casi iguales
+(<code>(a,b)</code> hace redundante uno solo en <code>(a)</code> para
+muchas consultas).</li>
+</ul>
+<h3 id="ejemplos-alineados-al-modelo-de-pedidos">Ejemplos alineados al
+modelo de pedidos</h3>
+<p><strong>Búsqueda de cliente por email</strong> (único):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">UNIQUE</span> <span class="kw">INDEX</span> ix_cliente_email <span class="kw">ON</span> cliente (email);</span></code></pre></div>
+<p><strong>Listado de pedidos de un cliente por fecha</strong>:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> ix_pedido_cliente_fecha <span class="kw">ON</span> pedido (id_cliente, fecha_pedido <span class="kw">DESC</span>);</span></code></pre></div>
+<p><strong>Líneas de un pedido</strong> (FK <code>id_pedido</code>; la
+PK compuesta ya indexa por <code>(id_pedido, num_linea)</code> en la
+mayoría de motores):</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Solo si consultas solo por producto sin pedido:</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> ix_linea_producto <span class="kw">ON</span> linea_pedido (id_producto);</span></code></pre></div>
+<p><strong>En PostgreSQL</strong> — índice parcial en pedidos
+abiertos:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> ix_pedido_abierto_cliente</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> pedido (id_cliente, fecha_pedido)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">WHERE</span> estado <span class="kw">IN</span> (<span class="st">&#39;BORRADOR&#39;</span>, <span class="st">&#39;PAGADO&#39;</span>);</span></code></pre></div>
+<p><strong>En SQL Server</strong> — índice covering para un listado de
+líneas con precio:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> ix_linea_pedido_cover</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> linea_pedido (id_pedido, num_linea)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  INCLUDE (id_producto, cantidad, precio_unitario);</span></code></pre></div>
+<p>Valida siempre con el plan de ejecución y estadísticas actualizadas;
+un índice mal elegido puede empeorar cargas batch.</p>
+<h2 id="checklist-antes-de-producción">Checklist antes de
+producción</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Diagrama conceptual validado con
+negocio (entidades y cardinalidades).</label></li>
+<li><label><input type="checkbox"></input>Modelo lógico en al menos 3NF salvo
+decisión documentada de desnormalizar.</label></li>
+<li><label><input type="checkbox"></input>PK y unicidad de negocio
+(<code>UNIQUE</code>) definidas.</label></li>
+<li><label><input type="checkbox"></input>FKs con acción de borrado coherente
+con auditoría y RGPD/retención.</label></li>
+<li><label><input type="checkbox"></input>CHECK y <code>NOT NULL</code> donde
+el dominio lo exige.</label></li>
+<li><label><input type="checkbox"></input>Índices derivados de consultas y
+SLAs, no “por si acaso”.</label></li>
+<li><label><input type="checkbox"></input>Nombres consistentes
+(<code>snake_case</code> o convención del equipo).</label></li>
+<li><label><input type="checkbox"></input>Script de migración versionado y
+reversible en staging.</label></li>
+<li><label><input type="checkbox"></input>Datos de prueba que cubran
+inserción, borrado y reportes críticos.</label></li>
+</ul>
+<h2 id="antipatrones-frecuentes">Antipatrones frecuentes</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Antipatrón</th>
+<th>Por qué duele</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tabla única</strong> para todo el dominio</td>
+<td>Anomalías y reportes frágiles</td>
+<td>Normalizar hasta 3NF; 4NF/5NF si aplica</td>
+</tr>
+<tr>
+<td><strong>Clave “numérica” sin unicidad real</strong></td>
+<td>Duplicados lógicos</td>
+<td><code>UNIQUE</code> en claves naturales de negocio</td>
+</tr>
+<tr>
+<td><strong>Guardar CSV en una columna</strong></td>
+<td>Rompe 1NF y consultas</td>
+<td>Tabla hija o tipo JSON solo si el motor y el acceso lo
+justifican</td>
+</tr>
+<tr>
+<td><strong>Sobre-normalizar</strong> sin carga de lectura</td>
+<td>Muchos JOIN en reporting</td>
+<td>Vistas materializadas o capa analítica aparte (OLTP vs OLAP)</td>
+</tr>
+<tr>
+<td><strong>Índice en cada columna</strong></td>
+<td>Escrituras lentas y mantenimiento</td>
+<td>Medir; un índice compuesto bien ordenado suele bastar</td>
+</tr>
+<tr>
+<td><strong>Ignorar histórico</strong></td>
+<td>Precios y estados cambian</td>
+<td>Atributos de momento en línea o tabla de auditoría</td>
+</tr>
+</tbody>
+</table>
+<h2 id="contraste-breve-con-modelado-dimensional">Contraste breve con
+modelado dimensional</h2>
+<p>El modelo <strong>relacional normalizado</strong> de esta guía sirve
+para <strong>transacciones</strong> (pedidos, pagos, inventario
+operativo). El modelo <strong>dimensional</strong> (estrella, Kimball)
+sirve para <strong>analítica</strong> y BI: hechos y dimensiones
+desnormalizados a propósito. No mezcles ambos en la misma capa sin una
+estrategia medallón o ETL que derive un mart de negocio desde el OLTP
+normalizado.</p>
+<h2 id="referencias-de-herramientas">Referencias de herramientas</h2>
+<p>Puedes dibujar ER con draw.io, dbdiagram.io, Data Modeler del vendor
+o extensiones de IDE; la notación importa menos que <strong>acordar
+cardinalidades y nombres</strong> con el equipo. Las fuentes PlantUML de
+las figuras viven en <a href="../diagramas/uml/">diagramas/uml</a> y se
+pueden regenerar con el JAR de PlantUML del repositorio
+(<code>tools/plantuml.jar</code>), igual que la guía de arquitectura
+bancaria.</p>
+</body>
+</html>

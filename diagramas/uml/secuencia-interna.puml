@@ -1,0 +1,29 @@
+@startuml secuencia-interna
+!include estilo.puml
+title Transferencia interna
+legend bottom
+  Recorrido síncrono. Si el cliente reintenta, repite la misma clave.
+  Esta orden no entra en la cola.
+endlegend
+autonumber
+
+actor "Cliente" as cliente
+participant "API Gateway" as gw
+participant "Transferencias" as svc
+database "Órdenes" as db
+participant "Core" as core
+
+cliente -> gw : POST /transferencias\ncon clave de idempotencia
+gw -> svc : solicitud autenticada
+svc -> db : busca la clave
+alt la clave ya existe
+  db --> svc : respuesta guardada
+  svc --> cliente : repite esa respuesta
+else la clave es nueva
+  svc -> svc : valida cuenta, monto y límite
+  svc -> core : pide el débito y el crédito\ncon la misma clave de negocio
+  core --> svc : asiento contabilizado o rechazo
+  svc -> db : guarda estado y respuesta
+  svc --> cliente : liquidada o rechazada
+end
+@enduml

@@ -1,0 +1,42 @@
+@startuml componentes
+!include estilo.puml
+skinparam componentStyle uml2
+title Componentes del canal
+skinparam nodesep 46
+skinparam ranksep 36
+
+package "Entrega" {
+  component "Pipeline" as PIPE
+  component "Registro\nde imágenes" as REG
+}
+
+package "Canal de banca digital" {
+  component "BFF móvil" as BFF
+  component "Consulta de saldo\nlectura de\nCurrent Account" as SALDO
+  component "Servicio de\ntransferencias\nPayment Order" as TR
+  database "Caché de saldo" as CACHE
+  database "Órdenes\nMulti-AZ" as ORD
+  queue "Cola de envío" as COLA
+  queue "Mensajes\nagotados" as DLQ
+}
+
+package "Sistemas externos" {
+  component "IdP del banco" as IDP
+  component "Core bancario\nCurrent Account\nPosition Keeping" as CORE
+  component "Cámara" as CAM
+}
+
+PIPE --> REG : prueba y publica
+REG ..> BFF : despliega el canal
+
+BFF --> SALDO
+BFF --> TR
+BFF --> IDP : OIDC
+SALDO --> CACHE : lectura breve
+SALDO --> CORE : saldo contable
+TR --> ORD : estado e\nidempotencia
+TR --> CORE : síncrono\nreserva y asiento
+TR --> COLA : publica el outbox
+COLA --> CAM : entrega y reintenta
+COLA --> DLQ : intentos agotados
+@enduml

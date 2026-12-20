@@ -1,0 +1,54 @@
+@startuml er-pedidos-conceptual
+!include estilo.puml
+title Modelo conceptual · pedidos
+left to right direction
+hide circle
+skinparam linetype ortho
+skinparam dpi 130
+skinparam nodesep 40
+skinparam ranksep 90
+skinparam roundCorner 8
+skinparam Padding 10
+
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #232F3E
+  FontColor #232F3E
+  FontSize 14
+}
+
+entity "Cliente" as Cliente {
+  nombre
+  --
+  correo
+}
+
+entity "Pedido" as Pedido {
+  fecha
+  --
+  estado
+}
+
+entity "Producto" as Producto {
+  descripción
+  --
+  precio de lista
+}
+
+entity "Línea de pedido" as Linea {
+  cantidad
+  --
+  precio acordado
+}
+
+Cliente ||--o{ Pedido
+Pedido ||--|{ Linea
+Producto ||--o{ Linea
+
+legend bottom
+  Cliente **realiza** Pedido.
+  Pedido **contiene** Línea de pedido.
+  Producto **aparece en** Línea de pedido.
+endlegend
+
+@enduml

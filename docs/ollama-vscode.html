@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ollama-vscode</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">@page {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+@page portada {
+size: A4 portrait;
+margin: 0;
+@bottom-left { content: none; }
+@bottom-right { content: none; }
+}
+@page servicio-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Servicio en Linux · systemd";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-servicio-linux {
+page: servicio-linux;
+}
+@page nginx-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "NGINX en Linux";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-nginx-linux {
+page: nginx-linux;
+}
+@page ollama-vscode {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Ollama · modelos locales · VS Code";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-ollama-vscode {
+page: ollama-vscode;
+}
+body.doc-ollama-vscode pre,
+body.doc-ollama-vscode pre code,
+body.doc-ollama-vscode pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-ollama-vscode div.sourceCode,
+body.doc-ollama-vscode pre.text {
+margin: 0.4em 0 0.7em;
+}
+body.doc-ollama-vscode table {
+width: calc(100% - 1pt);
+border-right: 1pt solid #5c6b78;
+}
+body.doc-ollama-vscode th,
+body.doc-ollama-vscode td {
+border: 1pt solid #5c6b78;
+}
+@page migracion-medallon {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon {
+page: migracion-medallon;
+}
+@page modelado-datos {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos {
+page: modelado-datos;
+}
+@page modelado-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos figure.apaisada {
+page: modelado-apaisada;
+}
+@page migracion-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon figure.apaisada {
+page: migracion-apaisada;
+}
+@page apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+html {
+font-size: 10pt;
+}
+body {
+font-family: "ITC New Baskerville", Baskerville, "Libre Baskerville", serif;
+color: #232f3e;
+line-height: 1.45;
+margin: 0;
+hyphens: auto;
+-webkit-hyphens: auto;
+}
+h1, h2, h3, h4 {
+position: relative;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 700;
+line-height: 1.25;
+color: #1b2838;
+page-break-after: avoid;
+}
+h1 {
+font-size: 22pt;
+margin-bottom: 0.2em;
+}
+h2 {
+font-size: 16pt;
+margin-top: 1.3em;
+border-bottom: 1px solid #d5dde5;
+padding-bottom: 0.15em;
+}
+h3, h4 {
+font-weight: 500;
+font-size: 13pt;
+margin-top: 1.1em;
+}
+p, li {
+orphans: 3;
+widows: 3;
+}
+p {
+text-align: justify;
+}
+a {
+color: #1f4e79;
+text-decoration: none;
+}
+figure {
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+break-inside: avoid;
+}
+figure img {
+display: block;
+max-width: 100%;
+max-height: 220mm;
+width: auto;
+height: auto;
+margin: 0 auto;
+object-fit: contain;
+}
+figure.apaisada {
+page: apaisada;
+break-before: page;
+break-after: page;
+}
+figure.apaisada img {
+max-height: 155mm;
+width: 100%;
+}
+figcaption {
+font-style: italic;
+font-size: 10pt;
+margin-top: 0.35em;
+}
+table {
+border-collapse: collapse;
+width: 100%;
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+font-size: 10pt;
+}
+th, td {
+border: 1px solid #c5ced6;
+padding: 6px 8px;
+vertical-align: top;
+text-align: left;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+th {
+background: #f4f7fa;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 500;
+}
+code {
+font-family: Courier, "Courier New", monospace;
+font-size: 0.92em;
+}
+code b,
+code strong,
+b code,
+strong code {
+font-family: Courier, "Courier New", monospace;
+font-weight: 700;
+}
+@media print {
+.fuera-del-pdf {
+display: none;
+}
+}
+#TOC {
+break-after: page;
+margin: 0;
+padding: 0;
+background: none;
+border: none;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC::before {
+content: "Índice";
+display: block;
+margin: 0 0 5mm;
+padding-bottom: 2.4mm;
+border-bottom: 0.8mm solid #5a2d9a;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 22pt;
+font-weight: 700;
+line-height: 1.2;
+color: #1b2838;
+}
+#TOC ul {
+list-style: none;
+margin: 0;
+padding: 0;
+}
+#TOC li {
+margin: 0;
+padding: 0;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC > ul > li > a {
+display: none;
+}
+#TOC a {
+display: flex;
+align-items: baseline;
+gap: 2.5mm;
+color: #1b2838;
+text-decoration: none;
+text-align: left;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+#TOC > ul > li > ul > li {
+padding: 1.25mm 0 1mm;
+}
+#TOC > ul > li > ul > li > a {
+font-size: 11pt;
+font-weight: 500;
+}
+#TOC ul ul ul {
+margin-top: 0.4mm;
+}
+#TOC li li li {
+padding: 0.2mm 0 0.2mm 6mm;
+}
+#TOC li li li a {
+font-size: 10pt;
+font-weight: 400;
+color: #33414f;
+}
+#TOC a::after {
+content: "";
+order: 1;
+flex: 1 1 auto;
+border-bottom: 0.25mm dotted #c5ced6;
+transform: translateY(-0.45mm);
+}
+#TOC .toc-pagina {
+order: 2;
+flex: 0 0 auto;
+font-variant-numeric: tabular-nums;
+font-weight: 500;
+font-size: 10pt;
+color: #5a2d9a;
+}
+#TOC li li li .toc-pagina {
+font-weight: 400;
+color: #5c6b78;
+}
+.toc-ancla {
+position: absolute;
+left: 0;
+top: 0;
+color: #ffffff;
+font-size: 4pt;
+line-height: 1;
+white-space: nowrap;
+}
+blockquote {
+margin-left: 0;
+padding-left: 12px;
+border-left: 3px solid #8c4fff;
+color: #33414f;
+}
+.portada {
+page: portada;
+break-after: page;
+box-sizing: border-box;
+width: 210mm;
+height: 297mm;
+margin: 0;
+background: #ffffff;
+color: #2c3338;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+.portada-banda {
+position: relative;
+flex: 1.15;
+display: flex;
+flex-direction: column;
+justify-content: center;
+box-sizing: border-box;
+padding: 22mm 18mm 12mm;
+background: #ffffff;
+color: #2c3338;
+border-bottom: 0.3mm solid #d5dbe0;
+}
+.portada-banda::before {
+content: "";
+position: absolute;
+top: 14mm;
+left: 18mm;
+width: 18mm;
+height: 0.45mm;
+background: #5f6b76;
+}
+.portada-kicker {
+margin: 0 0 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-titulo {
+margin: 0;
+font-family: Baskerville, "ITC New Baskerville", "Libre Baskerville", serif;
+font-size: 34pt;
+line-height: 1.08;
+font-weight: 700;
+letter-spacing: -0.015em;
+color: #243038;
+}
+.portada-caso {
+margin: 7mm 0 0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 12pt;
+font-weight: 500;
+color: #3e4a53;
+}
+.portada-capas {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 7mm;
+margin: 12mm 0 0;
+}
+.portada-capas p {
+margin: 0;
+padding-top: 3.5mm;
+border-top: 0.3mm solid #c5ced6;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+line-height: 1.25;
+color: #243038;
+}
+.portada-capas span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-cuerpo {
+flex: 1;
+display: flex;
+flex-direction: column;
+box-sizing: border-box;
+padding: 12mm 18mm 16mm;
+}
+.portada-autor {
+margin: 0 0 6mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 13pt;
+font-weight: 500;
+color: #243038;
+}
+.portada-autor span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8.5pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada p {
+text-align: left;
+hyphens: manual;
+}
+.portada-lead {
+margin: 0;
+max-width: 158mm;
+font-size: 11pt;
+line-height: 1.45;
+color: #3e4a53;
+}
+.portada-lista {
+list-style: none;
+margin: 8mm 0 0;
+padding: 0;
+counter-reset: pieza;
+}
+.portada-lista li {
+counter-increment: pieza;
+display: grid;
+grid-template-columns: 12mm 1fr;
+gap: 3mm;
+align-items: baseline;
+margin: 0;
+padding: 3.2mm 0;
+border-top: 0.25mm solid #d5dbe0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+color: #243038;
+}
+.portada-lista li:last-child {
+border-bottom: 0.25mm solid #d5dbe0;
+}
+.portada-lista li::before {
+content: counter(pieza, decimal-leading-zero);
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.04em;
+color: #5f6b76;
+}
+.portada-nota {
+margin: auto 0 0;
+padding-top: 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 9pt;
+color: #5c6b78;
+}
+</style>
+</head>
+<body class="doc-ollama-vscode">
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#ollama-para-vs-code" id="toc-ollama-para-vs-code">Ollama
+para VS Code</a>
+<ul>
+<li><a href="#qué-es-ollama" id="toc-qué-es-ollama">Qué es
+Ollama</a></li>
+<li><a href="#instalación-y-servicio-en-linux" id="toc-instalación-y-servicio-en-linux">Instalación y servicio en
+Linux</a></li>
+<li><a href="#macos" id="toc-macos">macOS</a></li>
+<li><a href="#windows-11" id="toc-windows-11">Windows 11</a></li>
+<li><a href="#dónde-viven-los-modelos" id="toc-dónde-viven-los-modelos">Dónde viven los modelos</a></li>
+<li><a href="#ciclo-de-vida-del-modelo" id="toc-ciclo-de-vida-del-modelo">Ciclo de vida del modelo</a></li>
+<li><a href="#ram-vram-y-modelos-qwen-de-ejemplo" id="toc-ram-vram-y-modelos-qwen-de-ejemplo">RAM, VRAM y modelos Qwen de
+ejemplo</a></li>
+<li><a href="#cuánto-tiempo-permanece-cargado" id="toc-cuánto-tiempo-permanece-cargado">Cuánto tiempo permanece
+cargado</a></li>
+<li><a href="#alias-estable-y-contexto" id="toc-alias-estable-y-contexto">Alias estable y contexto</a></li>
+<li><a href="#dejarlos-listos-al-arranque" id="toc-dejarlos-listos-al-arranque">Dejarlos listos al
+arranque</a></li>
+<li><a href="#contrato-que-ve-vs-code" id="toc-contrato-que-ve-vs-code">Contrato que ve VS Code</a></li>
+<li><a href="#extensión-ollama-en-el-editor" id="toc-extensión-ollama-en-el-editor">Extensión Ollama en el
+editor</a></li>
+<li><a href="#continue-y-otros-clientes" id="toc-continue-y-otros-clientes">Continue y otros clientes</a></li>
+<li><a href="#red-y-exposición" id="toc-red-y-exposición">Red y
+exposición</a></li>
+<li><a href="#cuando-no-responde" id="toc-cuando-no-responde">Cuando no
+responde</a></li>
+<li><a href="#ejemplo-reunido" id="toc-ejemplo-reunido">Ejemplo
+reunido</a></li>
+<li><a href="#glosario" id="toc-glosario">Glosario</a></li>
+</ul></li>
+</ul>
+</nav>
+<section class="portada">
+<div class="portada-banda">
+<p class="portada-kicker">
+Ollama · VS Code
+</p>
+<p class="portada-titulo">
+Ollama para<br>VS Code
+</p>
+<p class="portada-caso">
+Modelos locales en el editor
+</p>
+<div class="portada-capas">
+<p>
+<span>Disco</span>Modelos descargados
+</p>
+<p>
+<span>Memoria</span>Modelos cargados
+</p>
+<p>
+<span>Editor</span>Chat en localhost
+</p>
+</div>
+</div>
+<div class="portada-cuerpo">
+<p class="portada-autor">
+<span>Autor</span>Marlon Figueroa
+</p>
+<p class="portada-lead">
+Cómo dejar el daemon de Ollama en marcha y los modelos disponibles para
+que Visual Studio Code los consuma en la misma máquina, por el puerto
+11434.
+</p>
+<ul class="portada-lista">
+<li>
+Linux, macOS y Windows 11
+</li>
+<li>
+Alias, precarga y contexto
+</li>
+<li>
+Extensión de VS Code y la API
+</li>
+</ul>
+<p class="portada-nota">
+Documento didáctico. Los nombres de modelo son de ejemplo; el tag tiene
+que existir en la biblioteca en el momento del pull.
+</p>
+</div>
+</section>
+<h1 id="ollama-para-vs-code">Ollama para VS Code</h1>
+<p><strong>Ollama</strong> descarga un modelo, lo guarda en disco y lo
+sirve por HTTP en la propia máquina. Visual Studio Code habla con ese
+proceso. El editor carga el modelo cuando el daemon ya lo tiene.</p>
+<p>Este texto cubre el daemon local, el ciclo del modelo en disco y en
+memoria, y el consumo desde VS Code en la misma máquina. El servicio se
+explica en Linux con systemd y en Windows 11 con la aplicación de
+bandeja. macOS queda en un apartado más corto. La API y el editor son
+los mismos en los tres. Quedan fuera el catálogo de modelos, el
+entrenamiento, un clúster y las pantallas concretas de cada extensión,
+que siguen su propia documentación. Los ejemplos usan el tag
+<code>qwen3.6</code> y el alias <code>codigo</code>. Sustituye el tag
+por el que vayas a descargar.</p>
+<h2 id="qué-es-ollama">Qué es Ollama</h2>
+<p>Hay tres piezas, y conviene no mezclarlas:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLI <code>ollama</code></td>
+<td>El comando con el que descargas, listas y paras modelos. Habla con
+el daemon por HTTP.</td>
+</tr>
+<tr>
+<td>Daemon</td>
+<td>El proceso de larga duración. Escucha en
+<code>127.0.0.1:11434</code> y es quien carga el modelo en memoria.</td>
+</tr>
+<tr>
+<td>Modelo</td>
+<td>Archivos en disco (el peso) y, cuando alguien lo pide, una copia
+cargada en RAM o en la GPU.</td>
+</tr>
+</tbody>
+</table>
+<p>Un modelo <strong>disponible</strong> para el editor cumple las dos
+primeras condiciones. La tercera acelera la primera respuesta:</p>
+<ol type="1">
+<li>El daemon está en marcha y acepta conexiones en el puerto
+11434.</li>
+<li>El modelo está en disco y aparece en <code>ollama list</code> (la
+API lo publica en <code>/api/tags</code>).</li>
+<li>Opcional: el modelo ya está cargado en memoria, así la primera
+petición del editor no espera la carga.</li>
+</ol>
+<p><code>ollama pull</code> deja el modelo en disco.
+<code>ollama run</code> abre un chat en la terminal. Para VS Code bastan
+el pull y el daemon: el chat del editor habla con ese proceso por
+HTTP.</p>
+<h2 id="instalación-y-servicio-en-linux">Instalación y servicio en
+Linux</h2>
+<p>El camino habitual es el <a href="https://ollama.com/install.sh">instalador publicado por el
+proyecto</a>. Crea el usuario de sistema <code>ollama</code>, instala el
+binario y registra la unidad <code>ollama.service</code>. Conviene leer
+el script antes de ejecutarlo. La <a href="https://docs.ollama.com/linux">instalación manual</a> está
+documentada aparte, por si prefieres bajar el paquete y escribir la
+unidad a mano.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://ollama.com/install.sh <span class="kw">|</span> <span class="fu">sh</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> status ollama.service</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> <span class="at">--version</span></span></code></pre></div>
+<p>La unidad que deja el instalador arranca <code>ollama serve</code>
+con el usuario <code>ollama</code>, reinicia el proceso si muere y queda
+habilitada en el arranque. El día a día es <code>systemctl</code>:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>systemctl status ollama</code></td>
+<td>Muestra si el daemon está activo y las últimas líneas de log.</td>
+</tr>
+<tr>
+<td><code>sudo systemctl start ollama</code></td>
+<td>Arranca el daemon si estaba parado.</td>
+</tr>
+<tr>
+<td><code>sudo systemctl stop ollama</code></td>
+<td>Para el daemon. Los modelos cargados salen de la memoria.</td>
+</tr>
+<tr>
+<td><code>sudo systemctl restart ollama</code></td>
+<td>Para y vuelve a arrancar. Hace falta tras cambiar variables de
+entorno.</td>
+</tr>
+<tr>
+<td><code>sudo systemctl enable ollama</code></td>
+<td>Deja la unidad en el arranque del sistema. El instalador ya lo
+hace.</td>
+</tr>
+<tr>
+<td><code>journalctl -u ollama -e</code></td>
+<td>Sigue el log del servicio. Ahí aparecen fallos de memoria, de GPU y
+de descarga.</td>
+</tr>
+</tbody>
+</table>
+<p>Comprueba que escucha solo en localhost:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ss</span> <span class="at">-tln</span> <span class="kw">|</span> <span class="fu">grep</span> 11434</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sf</span> http://127.0.0.1:11434/api/tags</span></code></pre></div>
+<p>La primera línea debe mostrar <code>127.0.0.1:11434</code>. La
+segunda responde JSON. Una lista vacía es normal hasta el primer
+<code>ollama pull</code>: el daemon está bien; todavía no hay
+modelos.</p>
+<p>Para actualizar en Linux se vuelve a ejecutar el mismo instalador.
+Los archivos de modelos no se borran con esa actualización.</p>
+<p>Las variables del daemon no van en el perfil del usuario que abre la
+terminal. El proceso es de systemd y corre como <code>ollama</code>, así
+que se declaran en un drop-in:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl edit ollama.service</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[Service]</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="dt">Environment</span><span class="ot">=</span><span class="st">&quot;OLLAMA_KEEP_ALIVE=24h&quot;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">Environment</span><span class="ot">=</span><span class="st">&quot;OLLAMA_MAX_LOADED_MODELS=1&quot;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="dt">Environment</span><span class="ot">=</span><span class="st">&quot;OLLAMA_CONTEXT_LENGTH=8192&quot;</span></span></code></pre></div>
+<p>Guarda, recarga y reinicia:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl daemon-reload</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl restart ollama</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> show ollama <span class="at">-p</span> Environment</span></code></pre></div>
+<p><code>systemctl show</code> confirma que el proceso recibió las
+variables. Un <code>export</code> en la shell solo llega a un
+<code>ollama serve</code> lanzado a mano en esa terminal. El servicio
+sigue con el entorno del drop-in.</p>
+<p>El ejemplo anterior deja un solo modelo cargado, lo retiene 24 horas
+tras la última petición y fija la ventana de contexto por defecto en
+8192 tokens. Más abajo se explica cada variable. En una máquina con
+margen de memoria se puede subir el número de modelos o la ventana. En
+una máquina justa, <code>1</code> y una ventana corta evitan que el
+daemon descargue un modelo para hacer sitio a otro a mitad de una
+respuesta.</p>
+<h2 id="macos">macOS</h2>
+<p>En macOS el ciclo de vida es el de la aplicación de menú, que es la
+que describe la documentación del proyecto. La app escucha en el mismo
+<code>127.0.0.1:11434</code> y puede arrancar al iniciar sesión. Se
+desactiva en Ajustes del sistema, en los ítems de inicio, entrada de
+Ollama bajo ejecución en segundo plano.</p>
+<p>Las variables, con la app, se publican en la sesión gráfica y luego
+se reinicia Ollama desde el menú:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">launchctl</span> setenv OLLAMA_KEEP_ALIVE <span class="st">&quot;24h&quot;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">launchctl</span> setenv OLLAMA_MAX_LOADED_MODELS <span class="st">&quot;1&quot;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">launchctl</span> setenv OLLAMA_CONTEXT_LENGTH <span class="st">&quot;8192&quot;</span></span></code></pre></div>
+<p><code>launchctl setenv</code> vale para la sesión actual. Tras un
+reinicio del equipo hay que volver a fijarlas, o dejarlas en un agente
+de launchd propio. Los modelos de la app viven en
+<code>~/.ollama/models</code>.</p>
+<p>Homebrew es el otro camino en la misma máquina:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install ollama</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> services start ollama</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> services info ollama</span></code></pre></div>
+<p><code>brew services</code> supervisa <code>ollama serve</code> con
+launchd, en la cuenta del usuario. La API, el puerto y la configuración
+de VS Code son los mismos que en Linux. Las variables del apartado
+anterior valen para la app de menú. El servicio de Homebrew lleva las
+suyas en el agente de launchd con el que arranca: un
+<code>launchctl setenv</code> de la sesión gráfica no le llega.</p>
+<h2 id="windows-11">Windows 11</h2>
+<p>En Windows 11 Ollama es una aplicación nativa de la cuenta, con icono
+en la bandeja. Escucha en el mismo <code>http://127.0.0.1:11434</code>.
+El comando <code>ollama</code> queda en <code>cmd</code>, PowerShell y
+la terminal de VS Code. Aquí el proceso lo arranca la app, y las
+variables viven en el entorno del usuario. WSL es un Linux aparte: si el
+daemon corre dentro de una distro, el ciclo de vida es el de systemd del
+apartado anterior, y VS Code en Windows solo lo ve si ese daemon publica
+el puerto hacia el host.</p>
+<p>La <a href="https://docs.ollama.com/windows">documentación de
+Windows</a> pide Windows 10 22H2 o posterior, así que Windows 11 entra
+de lleno. La instalación cabe en el perfil y pide unos 4 GB para el
+programa; los modelos van aparte y ocupan mucho más. Con NVIDIA hace
+falta un controlador 551.61 o más reciente. Con AMD, aceleración ROCm v7
+o el controlador Vulkan de la Radeon. Vulkan es el camino cuando la
+tarjeta no expone ROCm.</p>
+<h3 id="instalación-y-bandeja">Instalación y bandeja</h3>
+<p>El instalador es <code>OllamaSetup.exe</code>, publicado en <a href="https://ollama.com/download">ollama.com</a>. Se instala en la
+cuenta, sin administrador. El binario queda en
+<code>%LOCALAPPDATA%\Programs\Ollama</code> y el instalador añade esa
+carpeta al <code>PATH</code> del usuario. Para otro directorio del
+programa:</p>
+<pre class="text"><code>OllamaSetup.exe /DIR=&quot;D:\apps\Ollama&quot;</code></pre>
+<p>Al terminar, la app queda en la bandeja y arranca con la sesión. Abre
+una terminal nueva (la que ya estaba abierta puede seguir sin el
+<code>PATH</code> nuevo) y comprueba:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>ollama <span class="op">--</span>version</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>netstat <span class="op">-</span>ano <span class="op">|</span> findstr <span class="dv">11434</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="dt">curl</span><span class="op">.</span><span class="fu">exe</span> <span class="op">-</span>sf http<span class="op">://</span><span class="dv">127.0</span><span class="op">.</span><span class="dv">0.1</span><span class="op">:</span><span class="dv">11434</span><span class="op">/</span>api<span class="op">/</span>tags</span></code></pre></div>
+<p><code>netstat</code> debe mostrar <code>127.0.0.1:11434</code> en
+<code>LISTENING</code>. <code>curl.exe</code> responde JSON. Una lista
+vacía es normal hasta el primer <code>ollama pull</code>: la app está
+bien y todavía no hay modelos.</p>
+<p>En PowerShell, <code>curl</code> es un alias de
+<code>Invoke-WebRequest</code>. Los ejemplos de esta guía que usan
+<code>curl</code> en Windows van con <code>curl.exe</code>, que es el
+curl de verdad. <code>Invoke-RestMethod</code> también vale y aparece
+más abajo, en la precarga.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ver si sigue en marcha</td>
+<td>Icono de Ollama en la bandeja (el área de iconos ocultos del
+reloj).</td>
+</tr>
+<tr>
+<td>Cerrar el daemon</td>
+<td>Clic en el icono y <strong>Quit</strong>. Cerrar la ventana no
+basta: el proceso sigue.</td>
+</tr>
+<tr>
+<td>Volver a abrirlo</td>
+<td>Menú Inicio, aplicación Ollama. Hace falta tras cambiar
+variables.</td>
+</tr>
+<tr>
+<td>Actualizar</td>
+<td>La app baja la versión sola. En el icono, <strong>Restart to
+update</strong> aplica el paquete. Los modelos se quedan.</td>
+</tr>
+<tr>
+<td>Quitar el arranque con la sesión</td>
+<td>Administrador de tareas, pestaña <strong>Aplicaciones de
+inicio</strong>, entrada <code>ollama</code>,
+<strong>Deshabilitar</strong>. El ajuste se conserva al actualizar.</td>
+</tr>
+<tr>
+<td>Desinstalar</td>
+<td>Configuración, <strong>Aplicaciones instaladas</strong>. Si moviste
+los modelos con <code>OLLAMA_MODELS</code>, el desinstalador deja esa
+carpeta.</td>
+</tr>
+</tbody>
+</table>
+<p>El log del daemon está en
+<code>%LOCALAPPDATA%\Ollama\server.log</code>. <code>app.log</code> es
+la interfaz y <code>upgrade.log</code> las actualizaciones. Ahí aparecen
+el fallo de memoria, la GPU elegida y el error de descarga. En el
+Explorador: <code>Win+R</code> y <code>%LOCALAPPDATA%\Ollama</code>.</p>
+<h3 id="variables-de-la-cuenta">Variables de la cuenta</h3>
+<p>La app hereda las variables del usuario y las del sistema. Un
+<code>$env:OLLAMA_KEEP_ALIVE = &quot;24h&quot;</code> en una ventana de PowerShell
+solo existe en esa ventana, y la bandeja no lo ve. La vía durable es la
+variable de la cuenta.</p>
+<p>En Windows 11: Configuración, buscar «variables de entorno»,
+<strong>Editar las variables de entorno de esta cuenta</strong>. Crea o
+edita:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Valor de ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OLLAMA_KEEP_ALIVE</code></td>
+<td><code>24h</code></td>
+</tr>
+<tr>
+<td><code>OLLAMA_MAX_LOADED_MODELS</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>OLLAMA_CONTEXT_LENGTH</code></td>
+<td><code>8192</code></td>
+</tr>
+<tr>
+<td><code>OLLAMA_MODELS</code></td>
+<td><code>D:\ollama\models</code></td>
+</tr>
+</tbody>
+</table>
+<p>Las tres primeras, escritas en el registro del usuario desde
+PowerShell:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="op">[</span>Environment<span class="op">]::</span>SetEnvironmentVariable<span class="op">(</span><span class="st">&#39;OLLAMA_KEEP_ALIVE&#39;</span><span class="op">,</span> <span class="st">&#39;24h&#39;</span><span class="op">,</span> <span class="st">&#39;User&#39;</span><span class="op">)</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="op">[</span>Environment<span class="op">]::</span>SetEnvironmentVariable<span class="op">(</span><span class="st">&#39;OLLAMA_MAX_LOADED_MODELS&#39;</span><span class="op">,</span> <span class="st">&#39;1&#39;</span><span class="op">,</span> <span class="st">&#39;User&#39;</span><span class="op">)</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="op">[</span>Environment<span class="op">]::</span>SetEnvironmentVariable<span class="op">(</span><span class="st">&#39;OLLAMA_CONTEXT_LENGTH&#39;</span><span class="op">,</span> <span class="st">&#39;8192&#39;</span><span class="op">,</span> <span class="st">&#39;User&#39;</span><span class="op">)</span></span></code></pre></div>
+<p>Orden que sí aplica el cambio:</p>
+<ol type="1">
+<li>Clic en el icono de la bandeja y <strong>Quit</strong>.</li>
+<li>Guarda las variables.</li>
+<li>Abre Ollama desde el menú Inicio.</li>
+<li>Abre una terminal nueva y prueba <code>ollama ps</code> después de
+un <code>pull</code> o de la precarga.</li>
+</ol>
+<p>La terminal que ya estaba abierta conserva el entorno viejo.
+<code>setx</code> también escribe la variable de usuario y, además,
+recorta el valor cerca de 1024 caracteres; para estas claves cortas el
+panel de Configuración o <code>SetEnvironmentVariable</code> bastan.</p>
+<p>El ejemplo deja un solo modelo cargado, lo retiene 24 horas tras la
+última petición y fija la ventana en 8192 tokens. El significado de cada
+variable está en el apartado del ciclo de vida. En un equipo con poca
+RAM o VRAM, <code>1</code> y una ventana corta evitan que la app
+descargue un modelo para hacer sitio a otro a mitad de una
+respuesta.</p>
+<h2 id="dónde-viven-los-modelos">Dónde viven los modelos</h2>
+<p>La ruta depende de quién ejecuta el daemon:</p>
+<table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Ruta por defecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux, servicio del instalador</td>
+<td><code>/usr/share/ollama/.ollama/models</code></td>
+</tr>
+<tr>
+<td>macOS, app o Homebrew en tu usuario</td>
+<td><code>~/.ollama/models</code></td>
+</tr>
+<tr>
+<td>Windows, app de escritorio</td>
+<td><code>%USERPROFILE%\.ollama\models</code></td>
+</tr>
+</tbody>
+</table>
+<p>Dentro hay dos árboles. <code>blobs</code> guarda las capas,
+identificadas por su digest. <code>manifests</code> guarda el nombre que
+tú usas: organización, modelo y tag. Borrar un tag quita su manifiesto.
+El espacio de las capas vuelve cuando ningún otro tag las usa.</p>
+<p><code>OLLAMA_MODELS</code> cambia el directorio. En Linux el usuario
+<code>ollama</code> necesita lectura y escritura en la ruta nueva. La
+variable solo apunta al sitio nuevo; lo ya descargado sigue en el
+anterior. Copia ese árbol o vuelve a hacer <code>pull</code>.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mkdir <span class="at">-p</span> /var/lib/ollama/models</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> chown <span class="at">-R</span> ollama:ollama /var/lib/ollama</span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[Service]</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="dt">Environment</span><span class="ot">=</span><span class="st">&quot;OLLAMA_MODELS=/var/lib/ollama/models&quot;</span></span></code></pre></div>
+<p>Tras <code>daemon-reload</code> y <code>restart</code>,
+<code>ollama list</code> debe verse desde la cuenta normal. El CLI llama
+al daemon por HTTP. Para listar modelos alcanza con que el puerto
+responda.</p>
+<p>En Windows 11 la misma variable es de la cuenta, no de un servicio.
+Crea la carpeta (por ejemplo <code>D:\ollama\models</code>), define
+<code>OLLAMA_MODELS</code> como en el apartado anterior, sal de la
+bandeja con <strong>Quit</strong> y abre la app desde Inicio. La app
+corre con tu usuario, así que esa carpeta solo necesita permiso de tu
+cuenta. Los blobs que ya estaban en
+<code>%USERPROFILE%\.ollama\models</code> siguen ahí hasta que los
+copies o vuelvas a hacer <code>pull</code>.</p>
+<p>El espacio se mira en el directorio, que es el que crece con cada
+pull:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">du</span> <span class="at">-sh</span> /usr/share/ollama/.ollama/models</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> list</span></code></pre></div>
+<p><code>ollama list</code> es la lista que el editor puede llegar a
+ver. Una carpeta con blobs y un <code>ollama list</code> vacío
+significan que el daemon está mirando otro directorio: casi siempre un
+<code>OLLAMA_MODELS</code> distinto entre el servicio y la terminal.</p>
+<h2 id="ciclo-de-vida-del-modelo">Ciclo de vida del modelo</h2>
+<p>El tag es el nombre concreto: <code>qwen3.6</code> es
+<code>qwen3.6:latest</code> si no escribes otro sufijo. Dos tags pueden
+compartir capas y ocupar menos de la suma de sus tamaños. El editor pide
+un nombre. Ese nombre tiene que coincidir con la columna
+<code>NAME</code> de <code>ollama list</code>.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull qwen3.6</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> list</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> show qwen3.6</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> ps</span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ollama pull qwen3.6</code></td>
+<td>Descarga el tag y lo deja disponible para la API.</td>
+</tr>
+<tr>
+<td><code>ollama list</code></td>
+<td>Modelos en disco: nombre, identificador, tamaño y fecha.</td>
+</tr>
+<tr>
+<td><code>ollama show qwen3.6</code></td>
+<td>Parámetros, plantilla, licencia y detalles del tag.</td>
+</tr>
+<tr>
+<td><code>ollama ps</code></td>
+<td>Modelos cargados ahora: tamaño, procesador (GPU, CPU o ambos) y
+hasta cuándo siguen en memoria.</td>
+</tr>
+<tr>
+<td><code>ollama stop qwen3.6</code></td>
+<td>Descarga ese modelo de la memoria. El archivo en disco sigue.</td>
+</tr>
+<tr>
+<td><code>ollama rm qwen3.6</code></td>
+<td>Quita el tag del disco.</td>
+</tr>
+<tr>
+<td><code>ollama cp qwen3.6 codigo</code></td>
+<td>Copia el tag con otro nombre, sin cambiar parámetros.</td>
+</tr>
+</tbody>
+</table>
+<p><code>ollama ps</code> separa disco y memoria. Un modelo puede estar
+en <code>ollama list</code> y ausente de <code>ollama ps</code>: está
+disponible, y la próxima petición pagará la carga. La columna de
+procesador dice si cupo entero en la GPU (<code>100% GPU</code>), si fue
+a RAM (<code>100% CPU</code>) o si quedó repartido. Un modelo partido
+entre CPU y GPU responde, y responde más lento.</p>
+<p>Si no hay memoria para otro modelo, el daemon encola la petición y va
+soltando modelos inactivos hasta poder cargar el nuevo. En GPU, un
+modelo adicional solo entra si cabe entero en VRAM. La cola tiene tope
+(<code>OLLAMA_MAX_QUEUE</code>, 512 por defecto). Por encima, la API
+responde <code>503</code>.</p>
+<p>Estas variables ajustan ese comportamiento. En Linux van en el
+drop-in del servicio, en macOS con <code>launchctl</code> para la app de
+menú, y en Windows 11 en las variables de la cuenta. Hacen efecto al
+reiniciar el daemon:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Efecto</th>
+<th>Referencia útil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OLLAMA_MAX_LOADED_MODELS</code></td>
+<td>Cuántos modelos pueden estar cargados a la vez, si caben.</td>
+<td>Por defecto, 3 por GPU, o 3 si la inferencia es por CPU. En un
+puesto de una persona, <code>1</code> hace el uso de memoria
+predecible.</td>
+</tr>
+<tr>
+<td><code>OLLAMA_NUM_PARALLEL</code></td>
+<td>Peticiones simultáneas que atiende cada modelo.</td>
+<td>Sin definir o en <code>0</code>, Metal elige según la memoria; el
+resto de backends usa 1. Subirlo reserva más contexto.</td>
+</tr>
+<tr>
+<td><code>OLLAMA_MAX_QUEUE</code></td>
+<td>Peticiones que esperan antes de rechazar.</td>
+<td>512. El rechazo es un HTTP 503.</td>
+</tr>
+<tr>
+<td><code>OLLAMA_CONTEXT_LENGTH</code></td>
+<td>Ventana de contexto por defecto, en tokens.</td>
+<td>4096 si no la cambias. Cada petición puede pedir otra con
+<code>num_ctx</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Cuatro peticiones en paralelo con una ventana de 2048 reservan
+contexto como una sola ventana de 8192. Por eso subir
+<code>OLLAMA_NUM_PARALLEL</code> y la ventana a la vez es lo que suele
+dejar el modelo fuera de memoria, aunque <code>ollama list</code> lo
+muestre bien.</p>
+<h2 id="ram-vram-y-modelos-qwen-de-ejemplo">RAM, VRAM y modelos Qwen de
+ejemplo</h2>
+<p>El tamaño que importa al elegir modelo son tres cifras distintas:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Cifra</th>
+<th>Qué mide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disco</td>
+<td>Lo que ocupa el tag al hacer <code>pull</code>. Es el número que
+publica la biblioteca de Ollama.</td>
+</tr>
+<tr>
+<td>Memoria de pesos</td>
+<td>Casi ese mismo tamaño, cargado en VRAM si cabe entero en la GPU, en
+RAM si va por CPU, o repartido. En un Mac con Apple Silicon la memoria
+es unificada: VRAM y RAM son el mismo depósito.</td>
+</tr>
+<tr>
+<td>Ventana reservada</td>
+<td>Los tokens que pides con <code>num_ctx</code> u
+<code>OLLAMA_CONTEXT_LENGTH</code>. La caché de ese contexto se suma al
+peso. La ventana que anuncia el modelo es el máximo para el que fue
+entrenado, y Ollama reserva 4096 tokens si nadie pide más.</td>
+</tr>
+</tbody>
+</table>
+<p><code>ollama ps</code> muestra el tamaño cargado y si fue a GPU, a
+CPU o a ambos. Esa fila manda sobre la tabla. Los gigabytes de abajo son
+los que publica la biblioteca de Ollama para el tag por defecto de cada
+familia. Un tag de más precisión (<code>q8_0</code>, <code>bf16</code>)
+pesa más. Tras el <code>pull</code>, <code>ollama show</code> confirma
+el archivo que quedó en disco.</p>
+<p>La serie de código densa, <code>qwen2.5-coder</code>, cabe en puestos
+pequeños. La ventana que Ollama publica para esos tags es de 32K
+tokens.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Parámetros</th>
+<th>Disco</th>
+<th>Uso en VS Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qwen2.5-coder:1.5b</code></td>
+<td>1,5B, densos</td>
+<td>986 MB</td>
+<td>Autocompletado. Cabe junto a otro modelo de chat.</td>
+</tr>
+<tr>
+<td><code>qwen2.5-coder:7b</code></td>
+<td>7B, densos</td>
+<td>4,7 GB</td>
+<td>Chat de un archivo en un portátil.</td>
+</tr>
+<tr>
+<td><code>qwen2.5-coder:14b</code></td>
+<td>14B, densos</td>
+<td>9,0 GB</td>
+<td>Chat de un módulo, si la GPU ronda los 12 GB y la ventana sigue
+corta.</td>
+</tr>
+<tr>
+<td><code>qwen2.5-coder:32b</code></td>
+<td>32B, densos</td>
+<td>20 GB</td>
+<td>La mayor de esta serie. Pide una GPU de 24 GB para ir entera, con
+ventana corta.</td>
+</tr>
+</tbody>
+</table>
+<p>Los modelos siguientes son más capaces y anuncian 256K tokens. En un
+MoE (mezcla de expertos) <strong>todos</strong> los parámetros se cargan
+en memoria y solo unos se activan en cada token: la velocidad se parece
+a la de un modelo chico y el sitio en RAM o VRAM es el del total.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Parámetros</th>
+<th>Disco</th>
+<th>Uso en VS Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qwen3-coder:30b</code></td>
+<td>30B en total, 3,3B activos</td>
+<td>19 GB</td>
+<td>Chat y tareas de agente. Texto.</td>
+</tr>
+<tr>
+<td><code>qwen3.6:27b</code></td>
+<td>27B, densos</td>
+<td>18–19 GB</td>
+<td>Chat, código e imagen. Cada token usa los 27B, así que calcula más
+que el MoE de tamaño parecido.</td>
+</tr>
+<tr>
+<td><code>qwen3.6</code> y <code>qwen3.6:35b</code></td>
+<td>35B en total, unos 3B activos</td>
+<td>23 GB</td>
+<td>El tag de los ejemplos de esta guía. Mismo archivo. Texto e
+imagen.</td>
+</tr>
+</tbody>
+</table>
+<p><code>qwen3-coder:480b</code> publica 290 GB y la propia ficha pide
+al menos 250 GB de memoria o memoria unificada. Queda fuera de un puesto
+de escritorio. Existe el tag <code>:480b-cloud</code>, que corre fuera
+de la máquina.</p>
+<p>Con una ventana corta (4K–8K, el orden del defecto de Ollama y del
+alias <code>codigo</code> de esta guía) el peso del archivo decide si
+entra:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Memoria libre para el modelo</th>
+<th>Qué entra entero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unos 8 GB de VRAM, o de RAM si va por CPU</td>
+<td><code>qwen2.5-coder:1.5b</code> y <code>:7b</code>.</td>
+</tr>
+<tr>
+<td>Unos 12 GB de VRAM</td>
+<td>Hasta <code>qwen2.5-coder:14b</code>.</td>
+</tr>
+<tr>
+<td>Unos 16 GB de VRAM</td>
+<td><code>:14b</code> con margen. <code>:27b</code>, <code>:30b</code> y
+<code>:35b</code> se parten o pasan a RAM.</td>
+</tr>
+<tr>
+<td>Unos 24 GB de VRAM</td>
+<td><code>:32b</code>, <code>qwen3-coder:30b</code> y
+<code>qwen3.6:27b</code>. <code>qwen3.6:35b</code> ocupa 23 GB solo en
+pesos: la ventana tiene que seguir corta o el modelo se parte.</td>
+</tr>
+<tr>
+<td>32 GB unificados</td>
+<td>El de 23 GB entra y compite con el sistema y con VS Code.</td>
+</tr>
+<tr>
+<td>64 GB de RAM o unificados</td>
+<td>El de 23 GB y una ventana más larga.</td>
+</tr>
+</tbody>
+</table>
+<p>Subir la ventana a 64K o a 128K añade la caché encima del peso. La
+ficha de Qwen3.6 recomienda del orden de 128K para conservar el
+razonamiento del modelo, y a la vez avisa de que la ventana completa
+puede quedarse sin memoria. En una GPU de consumo el archivo de 19–23 GB
+más esa caché no cabe junto: se baja <code>num_ctx</code> hasta que
+<code>ollama ps</code> marque <code>100% GPU</code>, o se acepta el
+reparto con la RAM y la respuesta más lenta. Dos modelos a la vez suman
+sus pesos: un autocompletado de 1 GB y el chat de 23 GB son unos 24 GB,
+más la caché de cada uno.</p>
+<h2 id="cuánto-tiempo-permanece-cargado">Cuánto tiempo permanece
+cargado</h2>
+<p>Tras la última petición, el modelo sigue en memoria <strong>5
+minutos</strong> y luego se descarga. La siguiente petición del editor
+espera otra vez la carga. Ese plazo es <code>keep_alive</code>.</p>
+<p>Se puede fijar para todo el daemon con
+<code>OLLAMA_KEEP_ALIVE</code>, o en una sola llamada. La llamada gana
+sobre la variable.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Valor</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5m</code></td>
+<td>El defecto. Minutos, horas (<code>24h</code>) o segundos si escribes
+solo un número. <code>30</code> son 30 segundos; media hora es
+<code>30m</code>.</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>Descarga el modelo al terminar la respuesta. Libera memoria y
+encarece la siguiente petición.</td>
+</tr>
+<tr>
+<td><code>-1</code></td>
+<td>Lo deja cargado sin vencimiento, hasta <code>ollama stop</code>, un
+reinicio del daemon o falta de memoria para otro modelo.</td>
+</tr>
+</tbody>
+</table>
+<p>Precargar a mano, y dejarlo residente:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sf</span> http://127.0.0.1:11434/api/generate <span class="dt">\</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;model&quot;:&quot;qwen3.6&quot;,&quot;keep_alive&quot;:-1,&quot;stream&quot;:false}&#39;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> ps</span></code></pre></div>
+<p>La petición vacía carga el modelo. Puede producir una respuesta
+corta: es el coste de la precarga. <code>ollama ps</code> debe listarlo,
+y la columna de vencimiento deja de ser unos minutos. El equivalente en
+el CLI es <code>ollama run qwen3.6 &quot;&quot;</code>. Para soltarlo:
+<code>ollama stop qwen3.6</code>, o la misma llamada con
+<code>&quot;keep_alive&quot;: 0</code>.</p>
+<p>Para un editor que usas todo el día,
+<code>OLLAMA_KEEP_ALIVE=24h</code> o <code>-1</code> evita la carga en
+frío cada vez que vuelves de una pausa. El modelo ocupa RAM o VRAM
+durante ese tiempo. En un portátil con poca memoria, <code>30m</code> o
+el defecto de <code>5m</code> dejan sitio al resto del sistema cuando
+dejas de preguntar.</p>
+<h2 id="alias-estable-y-contexto">Alias estable y contexto</h2>
+<p>VS Code guarda el nombre del modelo en su configuración o en el
+selector. Si mañana cambias el tag descargado, ese nombre se rompe. Un
+alias local aísla al editor del tag de origen.</p>
+<p><code>ollama cp qwen3.6 codigo</code> crea el alias sin tocar
+parámetros. Un <code>Modelfile</code> hace lo mismo y además fija la
+ventana y la temperatura con las que quieres que el editor lo vea:</p>
+<pre class="text"><code>FROM qwen3.6
+PARAMETER num_ctx 8192
+PARAMETER temperature 0.2</code></pre>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> create codigo <span class="at">-f</span> Modelfile</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> list</span></code></pre></div>
+<p>A partir de ahí el editor pide <code>codigo</code>. Para apuntar el
+alias a otro tag, editas el <code>FROM</code>, vuelves a ejecutar
+<code>ollama create codigo -f Modelfile</code> y reinicias la
+conversación en el editor. La configuración de VS Code sigue diciendo
+<code>codigo</code>.</p>
+<p><code>num_ctx</code> es la ventana de esa petición o de ese alias. El
+defecto del servidor, si nadie la cambia, es 4096
+(<code>OLLAMA_CONTEXT_LENGTH</code>). Una ventana más larga cabe menos
+veces en la misma GPU. La extensión oficial de VS Code, en sus ajustes,
+pide una ventana amplia porque el chat puede anunciar el máximo del
+modelo aunque el daemon haya reservado menos. Si la máquina es justa,
+baja esa ventana en los ajustes de la extensión o en
+<code>num_ctx</code> del alias hasta que la petición entre en memoria.
+Una ventana que no cabe falla la respuesta, aunque el modelo esté en
+<code>ollama list</code>.</p>
+<h2 id="dejarlos-listos-al-arranque">Dejarlos listos al arranque</h2>
+<p><code>enable</code> deja el daemon arriba tras un reinicio del
+equipo. El modelo sigue en disco y se carga con la primera petición,
+salvo que alguien lo precargue.</p>
+<p>En Linux, una unidad de un solo disparo puede hacer esa precarga
+cuando <code>ollama.service</code> ya está activo. Es un archivo tuyo,
+por ejemplo <code>/etc/systemd/system/ollama-codigo.service</code>:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[Unit]</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="dt">Description</span><span class="ot">=</span><span class="st">Precarga el modelo codigo</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="dt">After</span><span class="ot">=</span><span class="st">ollama.service</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="dt">Requires</span><span class="ot">=</span><span class="st">ollama.service</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="kw">[Service]</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="dt">Type</span><span class="ot">=</span><span class="st">oneshot</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="dt">TimeoutStartSec</span><span class="ot">=</span><span class="dv">180</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="dt">ExecStart</span><span class="ot">=</span><span class="st">/usr/bin/curl --retry 10 --retry-connrefused --retry-delay 2 -sf http://127.0.0.1:11434/api/generate -H Content-Type:application/json -d {&quot;model&quot;:&quot;codigo&quot;,&quot;keep_alive&quot;:-1,&quot;stream&quot;:false}</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="dt">RemainAfterExit</span><span class="ot">=</span><span class="kw">yes</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="kw">[Install]</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="dt">WantedBy</span><span class="ot">=</span><span class="st">multi-user.target</span></span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl daemon-reload</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable <span class="at">--now</span> ollama-codigo.service</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> ps</span></code></pre></div>
+<p><code>--retry-connrefused</code> cubre la carrera en la que systemd
+ya marcó el servicio como activo y el puerto todavía no acepta
+conexiones. <code>keep_alive</code> en <code>-1</code> deja el alias
+residente. <code>&quot;stream&quot;: false</code> hace que <code>curl</code>
+reciba un solo JSON y cierre, que es lo que la unidad necesita para
+darse por terminada. Si prefieres que el modelo expire solo, usa
+<code>24h</code> en esa llamada o define <code>OLLAMA_KEEP_ALIVE</code>
+en el daemon y quita el campo de la llamada.</p>
+<p>El arranque espera esa carga como máximo tres minutos
+(<code>TimeoutStartSec</code>). La unidad corre en cada arranque y
+también cuando la activas a mano. El <code>pull</code> es previo: sin el
+tag en disco, el <code>curl</code> falla, el daemon sigue en marcha y el
+fallo queda en el log de esta unidad.</p>
+<p>En macOS, con la app ya en los ítems de inicio, la precarga
+equivalente es el mismo <code>curl</code> al entrar en la sesión, o un
+agente de launchd que lo lance cuando el puerto responda. Las variables
+de retención (<code>OLLAMA_KEEP_ALIVE</code>) siguen siendo las que
+deciden si el modelo aguanta después de esa primera carga.</p>
+<p>En Windows 11 la app de bandeja ya arranca con la sesión. La precarga
+es una tarea del Programador de tareas que espera a que el puerto
+conteste y entonces pide el alias. Guarda esto como
+<code>%USERPROFILE%\.ollama\preload-codigo.ps1</code>:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="va">$cuerpo</span> <span class="op">=</span> <span class="st">&#39;{&quot;model&quot;:&quot;codigo&quot;,&quot;keep_alive&quot;:-1,&quot;stream&quot;:false}&#39;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="va">$i</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="va">$i</span> <span class="op">-lt</span> <span class="dv">15</span><span class="op">;</span> <span class="va">$i</span><span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>        <span class="fu">Invoke-RestMethod</span> <span class="op">-</span>Uri <span class="st">&#39;http://127.0.0.1:11434/api/generate&#39;</span> <span class="op">-</span>Method Post <span class="op">-</span>Body <span class="va">$cuerpo</span> <span class="op">-</span>ContentType <span class="st">&#39;application/json&#39;</span> <span class="op">|</span> <span class="fu">Out-Null</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">exit</span> <span class="dv">0</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">{</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">Start-Sleep</span> <span class="op">-</span>Seconds <span class="dv">2</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="cf">exit</span> <span class="dv">1</span></span></code></pre></div>
+<p>El bucle da unos treinta segundos a la bandeja para abrir el puerto.
+Registra la tarea en tu usuario, al iniciar sesión, con medio minuto de
+retraso:</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="va">$script</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span> <span class="st">&#39;.ollama\preload-codigo.ps1&#39;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="va">$accion</span> <span class="op">=</span> New-ScheduledTaskAction <span class="op">-</span>Execute <span class="st">&#39;powershell.exe&#39;</span> <span class="op">-</span>Argument <span class="st">&quot;-NoProfile -WindowStyle Hidden -File </span><span class="ch">`&quot;</span><span class="va">$script</span><span class="ch">`&quot;</span><span class="st">&quot;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="va">$disparo</span> <span class="op">=</span> New-ScheduledTaskTrigger <span class="op">-</span>AtLogOn <span class="op">-</span>User <span class="va">$env</span><span class="op">:</span><span class="va">USERNAME</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="va">$disparo</span><span class="op">.</span><span class="fu">Delay</span> <span class="op">=</span> <span class="st">&#39;PT30S&#39;</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>Register-ScheduledTask <span class="op">-</span>TaskName <span class="st">&#39;Ollama precarga codigo&#39;</span> <span class="op">-</span>Action <span class="va">$accion</span> <span class="op">-</span>Trigger <span class="va">$disparo</span></span></code></pre></div>
+<p>Prueba el script a mano antes de depender de la tarea:
+<code>powershell -NoProfile -File $env:USERPROFILE\.ollama\preload-codigo.ps1</code>
+y luego <code>ollama ps</code>. El alias <code>codigo</code> tiene que
+existir ya; si falta, el script sale con error y la app sigue en marcha.
+<code>OLLAMA_KEEP_ALIVE</code> en la cuenta decide si el modelo aguanta
+cuando la llamada no manda <code>keep_alive</code>. Aquí la llamada lo
+fija en <code>-1</code>.</p>
+<h2 id="contrato-que-ve-vs-code">Contrato que ve VS Code</h2>
+<p>El editor, o su extensión, es un cliente HTTP. Dos bases cubren casi
+todos los clientes:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Base</th>
+<th>Quién la usa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>http://127.0.0.1:11434</code></td>
+<td>API nativa. La extensión oficial, Continue con proveedor
+<code>ollama</code>, y los clientes que dicen «Ollama».</td>
+</tr>
+<tr>
+<td><code>http://127.0.0.1:11434/v1</code></td>
+<td>API compatible con OpenAI (<code>/v1/models</code>,
+<code>/v1/chat/completions</code>). Clientes que piden una base URL de
+OpenAI. La clave es obligatoria para muchos SDK y Ollama no la
+comprueba: cualquier valor, por ejemplo <code>ollama</code>, cumple el
+trámite.</td>
+</tr>
+</tbody>
+</table>
+<p>Comprueba las tres vistas antes de abrir el editor. Si aquí fallan,
+el fallo está en el daemon o en el disco:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://127.0.0.1:11434/api/tags</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://127.0.0.1:11434/api/ps</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://127.0.0.1:11434/v1/models</span></code></pre></div>
+<p><code>/api/tags</code> y <code>/v1/models</code> listan lo
+descargado. <code>/api/ps</code> lista lo cargado. El selector del
+editor sale de la primera lista. Un modelo que solo está en disco
+aparece en el selector y se carga al primer mensaje. En PowerShell el
+ejecutable es <code>curl.exe</code>: el nombre <code>curl</code> a secas
+llama a <code>Invoke-WebRequest</code>.</p>
+<p>Los modelos con sufijo <code>:cloud</code> se ejecutan fuera de la
+máquina y piden <code>ollama signin</code>. Este documento se queda en
+los modelos locales: aparecen en <code>ollama list</code>, no llevan ese
+sufijo y no piden sesión. Si quieres que el daemon ignore la nube, la
+variable <code>OLLAMA_NO_CLOUD=1</code> (o
+<code>disable_ollama_cloud</code> en la configuración del servidor) lo
+deja en local. Hay que reiniciar el daemon después.</p>
+<h2 id="extensión-ollama-en-el-editor">Extensión Ollama en el
+editor</h2>
+<p>El proyecto documenta la extensión <strong>Ollama</strong> del
+Marketplace (<code>Ollama.ollama</code>) para usar los modelos en el
+chat de VS Code. Pide Visual Studio Code 1.127 o posterior. Versiones
+anteriores del editor no cancelan bien las peticiones de un proveedor de
+modelos.</p>
+<ol type="1">
+<li>Instala la extensión.</li>
+<li>Abre el chat de VS Code.</li>
+<li>Abre el selector de modelo, al pie del cuadro de texto.</li>
+<li>Elige un modelo de la sección Ollama.</li>
+</ol>
+<p>La extensión descubre los modelos en
+<code>http://127.0.0.1:11434</code>. No hace falta pegar el nombre si
+<code>ollama list</code> ya lo muestra. Tras un <code>pull</code> o un
+<code>ollama create</code>, el comando <strong>Ollama: Refresh
+Models</strong> de la paleta actualiza el selector. <strong>Ollama:
+Diagnose Models</strong> escribe el diagnóstico en el canal de salida
+Ollama.</p>
+<p>La longitud de contexto que muestra el chat puede ser el máximo del
+modelo, mayor que la ventana que el daemon reservó. En los ajustes de la
+extensión, para un modelo local, sube la longitud de contexto hasta
+cubrir lo que de verdad vas a enviar, recarga la ventana y reintenta. Si
+esa cifra no entra en memoria, bájala. El síntoma es un error de memoria
+en <code>journalctl</code> (Linux), en
+<code>%LOCALAPPDATA%\Ollama\server.log</code> (Windows 11) o en el canal
+de salida, con el daemon todavía activo.</p>
+<p>El CLI también ofrece <code>ollama launch</code> para enlazar
+herramientas, entre ellas VS Code. El enlace sigue siendo el mismo:
+daemon en marcha, modelo en <code>ollama list</code>, extensión
+apuntando a localhost.</p>
+<h2 id="continue-y-otros-clientes">Continue y otros clientes</h2>
+<p><strong>Continue</strong> habla con el mismo daemon y nombra el
+modelo en un archivo. La configuración de usuario está en
+<code>~/.continue/config.yaml</code>. En Windows 11 esa ruta es
+<code>%USERPROFILE%\.continue\config.yaml</code>. El campo
+<code>model</code> tiene que ser el nombre de <code>ollama list</code> o
+el alias creado con <code>ollama create</code>. <code>apiBase</code> sin
+camino <code>/v1</code>, porque el proveedor <code>ollama</code> usa la
+API nativa:</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> Local</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.0.0</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">schema</span><span class="kw">:</span><span class="at"> v1</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">models</span><span class="kw">:</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Codigo local</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">provider</span><span class="kw">:</span><span class="at"> ollama</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">model</span><span class="kw">:</span><span class="at"> codigo</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">apiBase</span><span class="kw">:</span><span class="at"> http://127.0.0.1:11434</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">roles</span><span class="kw">:</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> chat</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> edit</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> apply</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Autocompletado local</span></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">provider</span><span class="kw">:</span><span class="at"> ollama</span></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">model</span><span class="kw">:</span><span class="at"> codigo</span></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">apiBase</span><span class="kw">:</span><span class="at"> http://127.0.0.1:11434</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">roles</span><span class="kw">:</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> autocomplete</span></span></code></pre></div>
+<p>Dos entradas pueden apuntar al mismo alias con roles distintos: una
+para el chat y otra para el autocompletado. Cada rol activo puede
+disparar una petición. Con <code>OLLAMA_NUM_PARALLEL</code> en 1, la
+segunda espera. Si el autocompletado usa otro tag más pequeño, habrá dos
+modelos en disco y, si ambos se piden a la vez, dos cargas.
+<code>OLLAMA_MAX_LOADED_MODELS</code> limita cuántas de esas cargas
+conviven.</p>
+<p>Continue también acepta <code>model: AUTODETECT</code> en el
+proveedor <code>ollama</code>. En ese modo rellena el selector con lo
+que encuentre en el daemon. Sigue haciendo falta que el
+<code>pull</code> se haya hecho antes.</p>
+<p>Si una petición falla por memoria de contexto, se puede acotar la
+ventana en la propia entrada:</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">defaultCompletionOptions</span><span class="kw">:</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">contextLength</span><span class="kw">:</span><span class="at"> </span><span class="dv">4096</span></span></code></pre></div>
+<p><strong>Cline</strong> y otras extensiones con proveedor Ollama usan
+el host <code>http://127.0.0.1:11434</code> y el mismo nombre de modelo.
+Las que solo ofrecen una base de OpenAI usan
+<code>http://127.0.0.1:11434/v1</code> y una clave de relleno. En todos
+los casos el modelo tiene que estar en <code>ollama list</code> antes de
+elegirla. Un 404 del estilo
+<code>model not found, try pulling it first</code> significa que ese
+nombre todavía no está en el daemon.</p>
+<h2 id="red-y-exposición">Red y exposición</h2>
+<p>El daemon escucha en <code>127.0.0.1</code>. VS Code en la misma
+máquina llega sin abrir el puerto al exterior. La API no trae
+autenticación: quien alcanza el puerto puede listar modelos y enviar
+prompts.</p>
+<p><code>OLLAMA_HOST=0.0.0.0:11434</code> (o <code>0.0.0.0</code>) hace
+que escuche en todas las interfaces. Hace falta para un editor en otra
+máquina, y publica el servicio en la red. Si el editor está en el mismo
+equipo, deja el defecto.</p>
+<p>Cuando el cliente sí está en otra máquina de una red de
+confianza:</p>
+<ul>
+<li>Fija <code>OLLAMA_HOST</code> a esa interfaz o a
+<code>0.0.0.0</code> en el drop-in de Linux, o en las variables de la
+cuenta en Windows 11, y reinicia el daemon.</li>
+<li>Abre el puerto 11434 solo hacia esa red. En Linux, en el firewall
+del host. En Windows 11, una regla de entrada TCP en el Firewall de
+Windows, perfil de red privada. Para VS Code en el mismo equipo no hace
+falta regla: el tráfico a <code>127.0.0.1</code> no sale.</li>
+<li>En el editor, cambia <code>127.0.0.1</code> por la dirección del
+host. El nombre del modelo no cambia.</li>
+<li>Pon un proxy con control de acceso delante si la red no es de
+confianza. Ollama admite ir detrás de un proxy inverso; el proxy es
+quien debe autenticar.</li>
+</ul>
+<p><code>OLLAMA_ORIGINS</code> amplía los orígenes CORS admitidos. El
+defecto cubre <code>127.0.0.1</code>. Una extensión que corre como
+página con otro origen puede necesitar su origen explícito. El chat de
+VS Code en la misma máquina, con la extensión oficial, usa el
+defecto.</p>
+<h2 id="cuando-no-responde">Cuando no responde</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Dónde mirar</th>
+<th>Qué suele pasar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>connection refused</code> en <code>curl</code> o en el
+editor</td>
+<td><code>systemctl status ollama</code>, la app de menú o el icono de
+la bandeja</td>
+<td>El daemon está parado. <code>start</code> en Linux, abrir la app en
+macOS, o menú Inicio en Windows 11.</td>
+</tr>
+<tr>
+<td>El selector de VS Code no lista modelos</td>
+<td><code>ollama list</code> y el canal Ollama</td>
+<td>No hay tags, la extensión no ha refrescado, o el daemon que responde
+no es el que tiene los archivos. <strong>Ollama: Refresh
+Models</strong>.</td>
+</tr>
+<tr>
+<td><code>model not found</code> o HTTP 404</td>
+<td>Nombre en el editor frente a <code>ollama list</code></td>
+<td>El <code>model</code> de la config, o el alias, no coincide con un
+tag en disco. <code>pull</code> o <code>create</code>, luego
+refrescar.</td>
+</tr>
+<tr>
+<td>La primera respuesta tarda mucho y las siguientes van bien</td>
+<td><code>ollama ps</code></td>
+<td>El modelo estaba frío. <code>keep_alive</code> corto o vencido.
+Súbelo o precarga.</td>
+</tr>
+<tr>
+<td>La primera va bien y, minutos después, vuelve a tardar</td>
+<td>Columna de vencimiento en <code>ollama ps</code></td>
+<td>Cumplió el <code>keep_alive</code> de 5 minutos. Sube
+<code>OLLAMA_KEEP_ALIVE</code> si quieres evitarlo.</td>
+</tr>
+<tr>
+<td>Error de memoria, y el servicio sigue activo</td>
+<td><code>journalctl -u ollama</code> en Linux, o
+<code>%LOCALAPPDATA%\Ollama\server.log</code> en Windows 11, y la
+ventana de contexto</td>
+<td>El tag existe y no cabe con esa ventana o con tantos modelos
+cargados. Baja <code>num_ctx</code>,
+<code>OLLAMA_MAX_LOADED_MODELS</code> o
+<code>OLLAMA_NUM_PARALLEL</code>, o para el otro modelo con
+<code>ollama stop</code>.</td>
+</tr>
+<tr>
+<td>HTTP 503</td>
+<td>Log del daemon</td>
+<td>La cola superó <code>OLLAMA_MAX_QUEUE</code>, o el daemon está
+saturado. Menos clientes en paralelo, o más cola si la memoria
+aguanta.</td>
+</tr>
+<tr>
+<td><code>ollama list</code> vacío y el disco tiene blobs</td>
+<td><code>systemctl show ollama -p Environment</code> en Linux; en
+Windows 11, la variable de la cuenta y <code>server.log</code></td>
+<td><code>OLLAMA_MODELS</code> apunta a otro directorio que el que estás
+mirando. En Windows, además, la app se abrió antes de guardar la
+variable o no se cerró con <strong>Quit</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>Tras cambiar variables, reinicia el daemon. En Linux,
+<code>systemctl restart ollama</code>: el drop-in entra en el proceso
+nuevo. En Windows 11, <strong>Quit</strong> en la bandeja y otra vez la
+app desde Inicio. Tras cambiar el alias o hacer un <code>pull</code>,
+refresca los modelos en el editor. El daemon ya los ve; el selector
+puede seguir mostrando la lista que tenía en memoria.</p>
+<h2 id="ejemplo-reunido">Ejemplo reunido</h2>
+<p>El mismo alias <code>codigo</code>, retenido todo el día y
+descubierto por la extensión de VS Code. En Linux las variables van al
+servicio. En Windows 11 van a la cuenta y la app de bandeja.</p>
+<h3 id="puesto-linux">Puesto Linux</h3>
+<ol type="1">
+<li>Servicio activo y solo en localhost.</li>
+<li>Tag en disco y alias <code>codigo</code> con una ventana
+explícita.</li>
+<li>Retención de 24 horas y un solo modelo cargado.</li>
+<li>Precarga al arranque.</li>
+<li>Comprobación HTTP y selector en el chat.</li>
+</ol>
+<div class="sourceCode" id="cb25"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> status ollama.service</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ss</span> <span class="at">-tln</span> <span class="kw">|</span> <span class="fu">grep</span> 11434</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull qwen3.6</span></code></pre></div>
+<p><code>Modelfile</code>:</p>
+<pre class="text"><code>FROM qwen3.6
+PARAMETER num_ctx 8192
+PARAMETER temperature 0.2</code></pre>
+<div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> create codigo <span class="at">-f</span> Modelfile</span></code></pre></div>
+<p>Drop-in de <code>systemctl edit ollama.service</code>:</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[Service]</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="dt">Environment</span><span class="ot">=</span><span class="st">&quot;OLLAMA_KEEP_ALIVE=24h&quot;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="dt">Environment</span><span class="ot">=</span><span class="st">&quot;OLLAMA_MAX_LOADED_MODELS=1&quot;</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="dt">Environment</span><span class="ot">=</span><span class="st">&quot;OLLAMA_CONTEXT_LENGTH=8192&quot;</span></span></code></pre></div>
+<p>La unidad <code>ollama-codigo.service</code> es el archivo del
+apartado anterior. Con el alias ya creado:</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl daemon-reload</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl restart ollama</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable <span class="at">--now</span> ollama-codigo.service</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> ps</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://127.0.0.1:11434/api/tags</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://127.0.0.1:11434/v1/models</span></code></pre></div>
+<p><code>ollama ps</code> debe mostrar <code>codigo</code> cargado.
+<code>/api/tags</code> y <code>/v1/models</code> deben nombrarlo. En VS
+Code, con la extensión Ollama, el selector del chat ofrece ese nombre
+tras refrescar los modelos. Un cliente que exija la base de OpenAI
+apunta a <code>http://127.0.0.1:11434/v1</code> y usa el mismo
+nombre.</p>
+<p>Para Continue, la entrada del chat queda así:</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> Local</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.0.0</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="fu">schema</span><span class="kw">:</span><span class="at"> v1</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="fu">models</span><span class="kw">:</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Codigo local</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">provider</span><span class="kw">:</span><span class="at"> ollama</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">model</span><span class="kw">:</span><span class="at"> codigo</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">apiBase</span><span class="kw">:</span><span class="at"> http://127.0.0.1:11434</span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">roles</span><span class="kw">:</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> chat</span></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> edit</span></span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> apply</span></span></code></pre></div>
+<h3 id="puesto-windows-11">Puesto Windows 11</h3>
+<ol type="1">
+<li>App en la bandeja, escuchando solo en
+<code>127.0.0.1:11434</code>.</li>
+<li>Variables de la cuenta: retención de 24 horas, un modelo cargado y
+ventana de 8192.</li>
+<li>El mismo <code>Modelfile</code> y el alias <code>codigo</code>.</li>
+<li>Precarga al iniciar sesión, con la tarea del apartado anterior.</li>
+<li>Comprobación HTTP y selector en el chat.</li>
+</ol>
+<div class="sourceCode" id="cb31"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>ollama <span class="op">--</span>version</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>netstat <span class="op">-</span>ano <span class="op">|</span> findstr <span class="dv">11434</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="dt">ollama</span> pull qwen3<span class="op">.</span><span class="dv">6</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="dt">ollama</span> create codigo <span class="op">-</span>f <span class="op">.</span>\Modelfile</span></code></pre></div>
+<p>Variables de la cuenta y reinicio de la bandeja:</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="op">[</span>Environment<span class="op">]::</span>SetEnvironmentVariable<span class="op">(</span><span class="st">&#39;OLLAMA_KEEP_ALIVE&#39;</span><span class="op">,</span> <span class="st">&#39;24h&#39;</span><span class="op">,</span> <span class="st">&#39;User&#39;</span><span class="op">)</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="op">[</span>Environment<span class="op">]::</span>SetEnvironmentVariable<span class="op">(</span><span class="st">&#39;OLLAMA_MAX_LOADED_MODELS&#39;</span><span class="op">,</span> <span class="st">&#39;1&#39;</span><span class="op">,</span> <span class="st">&#39;User&#39;</span><span class="op">)</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="op">[</span>Environment<span class="op">]::</span>SetEnvironmentVariable<span class="op">(</span><span class="st">&#39;OLLAMA_CONTEXT_LENGTH&#39;</span><span class="op">,</span> <span class="st">&#39;8192&#39;</span><span class="op">,</span> <span class="st">&#39;User&#39;</span><span class="op">)</span></span></code></pre></div>
+<p><strong>Quit</strong> en el icono y abre Ollama desde el menú Inicio.
+La tarea <code>Ollama precarga codigo</code> es el script del apartado
+de arranque. Con el alias ya creado:</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>powershell <span class="op">-</span>NoProfile <span class="op">-</span>File <span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span>\<span class="op">.</span><span class="fu">ollama</span>\preload-codigo<span class="op">.</span><span class="fu">ps1</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>ollama <span class="fu">ps</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">curl</span><span class="op">.</span><span class="fu">exe</span> <span class="op">-</span>s http<span class="op">://</span><span class="dv">127.0</span><span class="op">.</span><span class="dv">0.1</span><span class="op">:</span><span class="dv">11434</span><span class="op">/</span>api<span class="op">/</span>tags</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="fu">curl</span><span class="op">.</span><span class="fu">exe</span> <span class="op">-</span>s http<span class="op">://</span><span class="dv">127.0</span><span class="op">.</span><span class="dv">0.1</span><span class="op">:</span><span class="dv">11434</span><span class="op">/</span>v1<span class="op">/</span>models</span></code></pre></div>
+<p><code>ollama ps</code> debe mostrar <code>codigo</code> cargado. En
+VS Code, con la extensión Ollama, el selector ofrece ese nombre tras
+refrescar. Continue lee <code>%USERPROFILE%\.continue\config.yaml</code>
+y usa el mismo bloque <code>model: codigo</code> del puesto Linux.</p>
+<p>En los dos puestos, cambiar de tag es editar el <code>FROM</code>,
+repetir <code>ollama create codigo -f Modelfile</code> y precargar de
+nuevo. El editor sigue pidiendo <code>codigo</code>.</p>
+<h2 id="glosario">Glosario</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Término</th>
+<th>En este documento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Daemon</td>
+<td>Proceso <code>ollama serve</code> que escucha en el puerto 11434. En
+Linux lo supervisa <code>ollama.service</code>. En Windows 11 lo arranca
+la app de la bandeja.</td>
+</tr>
+<tr>
+<td>Tag</td>
+<td>Nombre descargable de un modelo, con sufijo de versión
+(<code>qwen3.6</code> o <code>qwen3.6:latest</code>).</td>
+</tr>
+<tr>
+<td>Alias</td>
+<td>Nombre local (<code>codigo</code>) creado con <code>ollama cp</code>
+o <code>ollama create</code>, estable para el editor.</td>
+</tr>
+<tr>
+<td>Manifiesto</td>
+<td>Fichero que asocia un tag con las capas de <code>blobs</code>.</td>
+</tr>
+<tr>
+<td>Blob</td>
+<td>Capa del modelo en disco, compartible entre tags.</td>
+</tr>
+<tr>
+<td><code>keep_alive</code></td>
+<td>Tiempo que el modelo sigue cargado tras la última petición.
+<code>-1</code> lo deja sin vencimiento.</td>
+</tr>
+<tr>
+<td>Precarga</td>
+<td>Petición vacía que sube el modelo a memoria antes de que el editor
+pregunte.</td>
+</tr>
+<tr>
+<td>Contexto (<code>num_ctx</code>)</td>
+<td>Tokens que el modelo tiene en cuenta en una petición. Crece con la
+ventana y con el paralelismo.</td>
+</tr>
+<tr>
+<td>VRAM</td>
+<td>Memoria de la GPU. Con <code>100% GPU</code> en
+<code>ollama ps</code>, el modelo vive ahí.</td>
+</tr>
+<tr>
+<td>MoE</td>
+<td>Mezcla de expertos. Todos los parámetros ocupan memoria y solo unos
+se activan en cada token.</td>
+</tr>
+<tr>
+<td>API nativa</td>
+<td>Rutas bajo <code>http://127.0.0.1:11434/api/</code>.</td>
+</tr>
+<tr>
+<td>API compatible</td>
+<td>Rutas bajo <code>http://127.0.0.1:11434/v1/</code>, el dialecto de
+OpenAI.</td>
+</tr>
+<tr>
+<td>Drop-in</td>
+<td>En Linux, fragmento de systemd (<code>systemctl edit</code>) que
+añade variables sin reescribir la unidad del paquete. En Windows 11 esas
+variables son de la cuenta.</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

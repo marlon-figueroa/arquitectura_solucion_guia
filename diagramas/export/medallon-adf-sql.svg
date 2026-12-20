@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 390" role="img" aria-labelledby="title desc">
+  <title id="title">Migración medallón: ADF, Storage Account y elastic pool</title>
+  <desc id="desc">Flujo de izquierda a derecha: landing, ADF, bronze y silver en ADLS, Gold en elastic pool.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#232F3E"/>
+    </marker>
+    <style>
+      .box { fill: #F4F7FA; stroke: #232F3E; stroke-width: 1.2; }
+      .zone { fill: #FBF8FF; stroke: #8C4FFF; stroke-width: 1.5; }
+      .lbl { font-family: Arial, Helvetica, sans-serif; font-size: 14px; fill: #232F3E; }
+      .title { font-size: 15px; font-weight: bold; }
+      .sub { font-size: 11px; fill: #44515c; }
+      .edge { fill: none; stroke: #232F3E; stroke-width: 1.3; marker-end: url(#arrow); }
+      .edgeLbl { font-size: 11px; fill: #44515c; font-family: Arial, Helvetica, sans-serif; }
+    </style>
+  </defs>
+
+  <text class="lbl title" x="560" y="28" text-anchor="middle">Medallón: Storage Account, ADF, ADLS y elastic pool</text>
+
+  <!-- Storage origen -->
+  <rect class="zone" x="16" y="44" width="214" height="320" rx="8"/>
+  <text class="lbl title" x="123" y="68" text-anchor="middle">Storage origen</text>
+  <rect class="box" x="36" y="86" width="174" height="52" rx="6"/>
+  <text class="lbl" x="123" y="110" text-anchor="middle">landing</text>
+  <text class="lbl sub" x="123" y="126" text-anchor="middle">archivos de entrada</text>
+  <rect class="box" x="36" y="168" width="174" height="44" rx="6"/>
+  <text class="lbl" x="123" y="195" text-anchor="middle">processed</text>
+  <rect class="box" x="36" y="232" width="174" height="44" rx="6"/>
+  <text class="lbl" x="123" y="259" text-anchor="middle">quarantine</text>
+  <text class="lbl sub" x="123" y="310" text-anchor="middle">ADF mueve el blob</text>
+  <text class="lbl sub" x="123" y="326" text-anchor="middle">tras validar Bronze</text>
+
+  <!-- ADF -->
+  <rect class="zone" x="268" y="44" width="176" height="320" rx="8"/>
+  <text class="lbl title" x="356" y="68" text-anchor="middle">ADF</text>
+  <rect class="box" x="288" y="88" width="136" height="44" rx="6"/>
+  <text class="lbl" x="356" y="115" text-anchor="middle">Event / schedule</text>
+  <rect class="box" x="288" y="168" width="136" height="48" rx="6"/>
+  <text class="lbl" x="356" y="197" text-anchor="middle">Copy activity</text>
+  <rect class="box" x="288" y="252" width="136" height="48" rx="6"/>
+  <text class="lbl" x="356" y="281" text-anchor="middle">Data Flows</text>
+
+  <!-- ADLS -->
+  <rect class="zone" x="484" y="44" width="230" height="320" rx="8"/>
+  <text class="lbl title" x="599" y="68" text-anchor="middle">ADLS Gen2</text>
+  <rect class="box" x="504" y="96" width="190" height="68" rx="6"/>
+  <text class="lbl" x="599" y="124" text-anchor="middle">bronze</text>
+  <text class="lbl sub" x="599" y="144" text-anchor="middle">Parquet y linaje</text>
+  <rect class="box" x="504" y="220" width="190" height="68" rx="6"/>
+  <text class="lbl" x="599" y="248" text-anchor="middle">silver</text>
+  <text class="lbl sub" x="599" y="268" text-anchor="middle">datos conformados</text>
+
+  <!-- Elastic pool -->
+  <rect class="zone" x="754" y="44" width="350" height="320" rx="8"/>
+  <text class="lbl title" x="929" y="68" text-anchor="middle">Elastic pool</text>
+  <rect class="box" x="778" y="96" width="148" height="52" rx="6"/>
+  <text class="lbl" x="852" y="118" text-anchor="middle">etl control</text>
+  <text class="lbl sub" x="852" y="134" text-anchor="middle">file_ingest</text>
+  <rect class="box" x="946" y="96" width="134" height="52" rx="6"/>
+  <text class="lbl" x="1013" y="127" text-anchor="middle">Gold</text>
+  <rect class="box" x="814" y="236" width="230" height="52" rx="6"/>
+  <text class="lbl" x="929" y="267" text-anchor="middle">Power BI y T-SQL</text>
+
+  <!-- landing → trigger -->
+  <path class="edge" d="M210 112 H284"/>
+  <text class="edgeLbl" x="222" y="104">archivos</text>
+
+  <!-- trigger → copy -->
+  <path class="edge" d="M356 132 V164"/>
+
+  <!-- copy → bronze (codo en el hueco entre zonas) -->
+  <path class="edge" d="M424 192 H452 V130 H500"/>
+  <text class="edgeLbl" x="428" y="124">ingesta</text>
+
+  <!-- data flow → silver -->
+  <path class="edge" d="M424 276 H500"/>
+  <text class="edgeLbl" x="430" y="268">reglas</text>
+
+  <!-- bronze → silver -->
+  <path class="edge" d="M599 164 V216"/>
+
+  <!-- silver → gold: sube por el hueco y entra por arriba, sin cruzar etl control -->
+  <path class="edge" d="M694 254 H724 V84 H1013 V92"/>
+  <text class="edgeLbl" x="732" y="168">carga</text>
+
+  <!-- gold → consumo -->
+  <path class="edge" d="M1013 148 V232"/>
+</svg>

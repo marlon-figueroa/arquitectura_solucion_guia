@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>migracion-datos-medallon-adf</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">@page {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+@page portada {
+size: A4 portrait;
+margin: 0;
+@bottom-left { content: none; }
+@bottom-right { content: none; }
+}
+@page servicio-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Servicio en Linux · systemd";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-servicio-linux {
+page: servicio-linux;
+}
+@page nginx-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "NGINX en Linux";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-nginx-linux {
+page: nginx-linux;
+}
+@page ollama-vscode {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Ollama · modelos locales · VS Code";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-ollama-vscode {
+page: ollama-vscode;
+}
+body.doc-ollama-vscode pre,
+body.doc-ollama-vscode pre code,
+body.doc-ollama-vscode pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-ollama-vscode div.sourceCode,
+body.doc-ollama-vscode pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page migracion-medallon {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon {
+page: migracion-medallon;
+}
+@page modelado-datos {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos {
+page: modelado-datos;
+}
+@page modelado-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos figure.apaisada {
+page: modelado-apaisada;
+}
+@page migracion-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon figure.apaisada {
+page: migracion-apaisada;
+}
+@page apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+html {
+font-size: 10pt;
+}
+body {
+font-family: "ITC New Baskerville", Baskerville, "Libre Baskerville", serif;
+color: #232f3e;
+line-height: 1.45;
+margin: 0;
+hyphens: auto;
+-webkit-hyphens: auto;
+}
+h1, h2, h3, h4 {
+position: relative;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 700;
+line-height: 1.25;
+color: #1b2838;
+page-break-after: avoid;
+}
+h1 {
+font-size: 22pt;
+margin-bottom: 0.2em;
+}
+h2 {
+font-size: 16pt;
+margin-top: 1.3em;
+border-bottom: 1px solid #d5dde5;
+padding-bottom: 0.15em;
+}
+h3, h4 {
+font-weight: 500;
+font-size: 13pt;
+margin-top: 1.1em;
+}
+p, li {
+orphans: 3;
+widows: 3;
+}
+p {
+text-align: justify;
+}
+a {
+color: #1f4e79;
+text-decoration: none;
+}
+figure {
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+break-inside: avoid;
+}
+figure img {
+display: block;
+max-width: 100%;
+max-height: 220mm;
+width: auto;
+height: auto;
+margin: 0 auto;
+object-fit: contain;
+}
+figure.apaisada {
+page: apaisada;
+break-before: page;
+break-after: page;
+}
+figure.apaisada img {
+max-height: 155mm;
+width: 100%;
+}
+figcaption {
+font-style: italic;
+font-size: 10pt;
+margin-top: 0.35em;
+}
+table {
+border-collapse: collapse;
+width: calc(100% - 1pt);
+border-right: 1pt solid #5c6b78;
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+font-size: 10pt;
+}
+th, td {
+border: 1pt solid #5c6b78;
+padding: 6px 8px;
+vertical-align: top;
+text-align: left;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+th {
+background: #f4f7fa;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 500;
+}
+code {
+font-family: Courier, "Courier New", monospace;
+font-size: 0.92em;
+}
+code b,
+code strong,
+b code,
+strong code {
+font-family: Courier, "Courier New", monospace;
+font-weight: 700;
+}
+@media print {
+.fuera-del-pdf {
+display: none;
+}
+}
+#TOC {
+break-after: page;
+margin: 0;
+padding: 0;
+background: none;
+border: none;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC::before {
+content: "Índice";
+display: block;
+margin: 0 0 5mm;
+padding-bottom: 2.4mm;
+border-bottom: 0.8mm solid #5a2d9a;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 22pt;
+font-weight: 700;
+line-height: 1.2;
+color: #1b2838;
+}
+#TOC ul {
+list-style: none;
+margin: 0;
+padding: 0;
+}
+#TOC li {
+margin: 0;
+padding: 0;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC > ul > li > a {
+display: none;
+}
+#TOC a {
+display: flex;
+align-items: baseline;
+gap: 2.5mm;
+color: #1b2838;
+text-decoration: none;
+text-align: left;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+#TOC > ul > li > ul > li {
+padding: 1.25mm 0 1mm;
+}
+#TOC > ul > li > ul > li > a {
+font-size: 11pt;
+font-weight: 500;
+}
+#TOC ul ul ul {
+margin-top: 0.4mm;
+}
+#TOC li li li {
+padding: 0.2mm 0 0.2mm 6mm;
+}
+#TOC li li li a {
+font-size: 10pt;
+font-weight: 400;
+color: #33414f;
+}
+#TOC a::after {
+content: "";
+order: 1;
+flex: 1 1 auto;
+border-bottom: 0.25mm dotted #c5ced6;
+transform: translateY(-0.45mm);
+}
+#TOC .toc-pagina {
+order: 2;
+flex: 0 0 auto;
+font-variant-numeric: tabular-nums;
+font-weight: 500;
+font-size: 10pt;
+color: #5a2d9a;
+}
+#TOC li li li .toc-pagina {
+font-weight: 400;
+color: #5c6b78;
+}
+.toc-ancla {
+position: absolute;
+left: 0;
+top: 0;
+color: #ffffff;
+font-size: 4pt;
+line-height: 1;
+white-space: nowrap;
+}
+blockquote {
+margin-left: 0;
+padding-left: 12px;
+border-left: 3px solid #8c4fff;
+color: #33414f;
+}
+.portada {
+page: portada;
+break-after: page;
+box-sizing: border-box;
+width: 210mm;
+height: 297mm;
+margin: 0;
+background: #ffffff;
+color: #2c3338;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+.portada-banda {
+position: relative;
+flex: 1.15;
+display: flex;
+flex-direction: column;
+justify-content: center;
+box-sizing: border-box;
+padding: 22mm 18mm 12mm;
+background: #ffffff;
+color: #2c3338;
+border-bottom: 0.3mm solid #d5dbe0;
+}
+.portada-banda::before {
+content: "";
+position: absolute;
+top: 14mm;
+left: 18mm;
+width: 18mm;
+height: 0.45mm;
+background: #5f6b76;
+}
+.portada-kicker {
+margin: 0 0 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-titulo {
+margin: 0;
+font-family: Baskerville, "ITC New Baskerville", "Libre Baskerville", serif;
+font-size: 34pt;
+line-height: 1.08;
+font-weight: 700;
+letter-spacing: -0.015em;
+color: #243038;
+}
+.portada-caso {
+margin: 7mm 0 0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 12pt;
+font-weight: 500;
+color: #3e4a53;
+}
+.portada-capas {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 7mm;
+margin: 12mm 0 0;
+}
+.portada-capas p {
+margin: 0;
+padding-top: 3.5mm;
+border-top: 0.3mm solid #c5ced6;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+line-height: 1.25;
+color: #243038;
+}
+.portada-capas span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-cuerpo {
+flex: 1;
+display: flex;
+flex-direction: column;
+box-sizing: border-box;
+padding: 12mm 18mm 16mm;
+}
+.portada-autor {
+margin: 0 0 6mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 13pt;
+font-weight: 500;
+color: #243038;
+}
+.portada-autor span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8.5pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada p {
+text-align: left;
+hyphens: manual;
+}
+.portada-lead {
+margin: 0;
+max-width: 158mm;
+font-size: 11pt;
+line-height: 1.45;
+color: #3e4a53;
+}
+.portada-lista {
+list-style: none;
+margin: 8mm 0 0;
+padding: 0;
+counter-reset: pieza;
+}
+.portada-lista li {
+counter-increment: pieza;
+display: grid;
+grid-template-columns: 12mm 1fr;
+gap: 3mm;
+align-items: baseline;
+margin: 0;
+padding: 3.2mm 0;
+border-top: 0.25mm solid #d5dbe0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+color: #243038;
+}
+.portada-lista li:last-child {
+border-bottom: 0.25mm solid #d5dbe0;
+}
+.portada-lista li::before {
+content: counter(pieza, decimal-leading-zero);
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.04em;
+color: #5f6b76;
+}
+.portada-nota {
+margin: auto 0 0;
+padding-top: 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 9pt;
+color: #5c6b78;
+}
+</style>
+</head>
+<body class="doc-migracion-medallon">
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#guía-de-migración-medallón-con-adf-y-elastic-pool-sql" id="toc-guía-de-migración-medallón-con-adf-y-elastic-pool-sql">Guía de
+migración medallón con ADF y Elastic Pool (SQL)</a>
+<ul>
+<li><a href="#cómo-usar-esta-guía" id="toc-cómo-usar-esta-guía">Cómo
+usar esta guía</a></li>
+<li><a href="#alcance-del-ejemplo" id="toc-alcance-del-ejemplo">Alcance
+del ejemplo</a></li>
+<li><a href="#qué-es-la-arquitectura-medallón" id="toc-qué-es-la-arquitectura-medallón">Qué es la arquitectura
+medallón</a></li>
+<li><a href="#origen-en-storage-account" id="toc-origen-en-storage-account">Origen en Storage Account</a></li>
+<li><a href="#por-qué-adf-y-elastic-pool" id="toc-por-qué-adf-y-elastic-pool">Por qué ADF y elastic pool</a></li>
+<li><a href="#arquitectura-recomendada-híbrida" id="toc-arquitectura-recomendada-híbrida">Arquitectura recomendada
+(híbrida)</a></li>
+<li><a href="#patrones-adf" id="toc-patrones-adf">Patrones ADF</a></li>
+<li><a href="#modelado-en-elastic-pool" id="toc-modelado-en-elastic-pool">Modelado en elastic pool</a></li>
+<li><a href="#programa-de-migración" id="toc-programa-de-migración">Programa de migración</a></li>
+<li><a href="#seguridad-costos-y-observabilidad" id="toc-seguridad-costos-y-observabilidad">Seguridad, costos y
+observabilidad</a></li>
+<li><a href="#variante-sql-native-medallón" id="toc-variante-sql-native-medallón">Variante SQL-native
+medallón</a></li>
+<li><a href="#checklist-operativo" id="toc-checklist-operativo">Checklist operativo</a></li>
+<li><a href="#antipatrones" id="toc-antipatrones">Antipatrones</a></li>
+<li><a href="#glosario" id="toc-glosario">Glosario</a></li>
+</ul></li>
+</ul>
+</nav>
+<section class="portada">
+<div class="portada-banda">
+<p class="portada-kicker">
+Azure · datos
+</p>
+<p class="portada-titulo">
+Migración de datos<br>con arquitectura<br>medallón
+</p>
+<p class="portada-caso">
+ADF · Storage Account · Elastic Pool
+</p>
+<div class="portada-capas">
+<p>
+<span>Origen</span>Landing en blob
+</p>
+<p>
+<span>Lake</span>Bronze y Silver
+</p>
+<p>
+<span>Consumo</span>Gold en SQL
+</p>
+</div>
+</div>
+<div class="portada-cuerpo">
+<p class="portada-autor">
+<span>Autor</span>Marlon Figueroa
+</p>
+<p class="portada-lead">
+Los archivos llegan a un Storage Account de entrada. Azure Data Factory
+los promueve por capas medallón en ADLS Gen2 y deja el modelo de negocio
+en bases de un elastic pool de Azure SQL Database.
+</p>
+<ul class="portada-lista">
+<li>
+Landing frente a Bronze: convenciones e idempotencia
+</li>
+<li>
+Pipelines ADF, control por archivo y reconciliación
+</li>
+<li>
+Gold en pool: staging, MERGE y gobierno de recursos
+</li>
+<li>
+Programa de migración por fases y antipatrones
+</li>
+</ul>
+<p class="portada-nota">
+Ejemplo didáctico. Los nombres de cuenta, base y pipeline son ficticios.
+</p>
+</div>
+</section>
+<h1 id="guía-de-migración-medallón-con-adf-y-elastic-pool-sql">Guía de
+migración medallón con ADF y Elastic Pool (SQL)</h1>
+<p>Esta guía describe cómo migrar cargas por archivo hacia un modelo
+medallón en Azure cuando el <strong>origen es un Storage
+Account</strong> (contenedor de landing), el <strong>orquestador es
+Azure Data Factory (ADF)</strong> y el <strong>destino de consumo es un
+elastic pool de Azure SQL Database</strong>.</p>
+<p>No sustituye un assessment de volumen, licenciamiento ni el diseño de
+seguridad de tu suscripción. Los conceptos de ADF, elastic pool y ADLS
+Gen2 se alinean con la documentación de Microsoft; aquí se atajan
+decisiones de arquitectura y un orden de trabajo.</p>
+<h2 id="cómo-usar-esta-guía">Cómo usar esta guía</h2>
+<p>Conviene leer en este orden:</p>
+<ol type="1">
+<li>Las tres capas medallón y qué problema resuelve cada una.</li>
+<li>El origen en Storage Account y por qué <strong>landing no es
+Bronze</strong>.</li>
+<li>La arquitectura híbrida recomendada (lake + SQL Gold).</li>
+<li>Patrones concretos de ADF y tablas de control.</li>
+<li>El modelo en elastic pool y el programa de migración por fases.</li>
+<li>La variante SQL-native, solo si tu contexto lo exige.</li>
+<li>El checklist y los antipatrones antes de pasar a producción.</li>
+</ol>
+<h2 id="alcance-del-ejemplo">Alcance del ejemplo</h2>
+<p>El caso supone varios datasets que socios o jobs legacy depositan
+como CSV, Parquet o JSON en un contenedor <code>landing</code>. Un
+segundo Storage Account (o contenedores separados en la misma cuenta
+ADLS Gen2) aloja <code>bronze</code> y <code>silver</code>. Las bases
+<code>sqldb_gold_*</code> y <code>sqldb_etl_control</code> comparten un
+elastic pool. Power BI u otras herramientas leen Gold en SQL.</p>
+<p>No hay datos reales, credenciales ni JSON de pipeline completos en el
+texto: solo fragmentos ilustrativos.</p>
+<h2 id="qué-es-la-arquitectura-medallón">Qué es la arquitectura
+medallón</h2>
+<p>La arquitectura medallón organiza los datos en tres capas de
+<strong>madurez</strong>, no en tres copias arbitrarias del mismo
+archivo.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Pregunta que responde</th>
+<th>Contenido típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bronze</strong></td>
+<td>¿Qué llegó y cuándo, con trazabilidad?</td>
+<td>Datos crudos o semicrudos, inmutables por lote, con columnas de
+linaje</td>
+</tr>
+<tr>
+<td><strong>Silver</strong></td>
+<td>¿Qué reglas de negocio y calidad aplican?</td>
+<td>Tipos corregidos, duplicados resueltos, claves naturales, catálogos
+alineados</td>
+</tr>
+<tr>
+<td><strong>Gold</strong></td>
+<td>¿Qué consume el negocio o BI?</td>
+<td>Hechos y dimensiones, vistas semánticas, agregados listos para
+consulta</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bronze</strong> prioriza <strong>reproceso y
+auditoría</strong>: si Silver o Gold se equivocan, se reconstruyen desde
+Bronze sin pedir otro archivo al origen (si el lote sigue en lake o en
+<code>processed</code>).</p>
+<p><strong>Silver</strong> es donde vive la <strong>lógica
+compartida</strong> entre consumidores. Dos reportes no deberían cada
+uno limpiar el CSV a su manera.</p>
+<p><strong>Gold</strong> es la <strong>vista de producto</strong>:
+estable para usuarios SQL, con índices y contratos de datos acordados
+con el negocio.</p>
+<p>En esta guía, Bronze y Silver residen en <strong>ADLS Gen2</strong>
+(Parquet particionado). Gold reside en <strong>Azure SQL Database dentro
+de un elastic pool</strong>, porque el consumo esperado es T-SQL,
+reportes y conexiones existentes.</p>
+<h2 id="origen-en-storage-account">Origen en Storage Account</h2>
+<h3 id="landing-frente-a-bronze">Landing frente a Bronze</h3>
+<p>El <strong>Storage Account de origen</strong> cumple el papel de
+<strong>zona de aterrizaje</strong>: sistemas externos o exportaciones
+batch escriben en un contenedor, por ejemplo <code>landing</code>, sin
+conocer las reglas del lake medallón.</p>
+<p><strong>Bronze</strong> es la primera capa <strong>gobernada</strong>
+del programa de datos: particiones analíticas, <code>batch_id</code>,
+columnas <code>_source_path</code>, <code>_source_etag</code>,
+<code>_loaded_at_utc</code> y política de retención del lake. Un socio
+no debe escribir directamente en <code>bronze/</code>; ADF (o un proceso
+equivalente) <strong>promueve</strong> landing → Bronze.</p>
+<p>Si se mezclan ambos roles en la misma carpeta, se pierde
+idempotencia, linaje y la posibilidad de reprocesar sin tocar el archivo
+que el socio aún considera “el suyo”.</p>
+<h3 id="convención-de-rutas">Convención de rutas</h3>
+<p>Una convención explícita evita escaneos costosos y errores de
+prefijo:</p>
+<pre class="text"><code>landing/{sistema_origen}/{dataset}/{yyyy}/{MM}/{dd}/{nombre_archivo}</code></pre>
+<p>Variantes válidas:</p>
+<ul>
+<li>Sufijo de lote en el nombre:
+<code>ventas_20251215_001.csv</code>.</li>
+<li>Subcarpeta <code>incoming/</code> frente a <code>processed/</code> y
+<code>quarantine/</code> en el mismo contenedor o en contenedores
+dedicados.</li>
+</ul>
+<p>Documenta si el nombre de archivo es <strong>único por día</strong> o
+si puede repetirse con <strong>contenido distinto</strong> (mismo
+nombre, distinto <code>etag</code>).</p>
+<h3 id="contenedores-processed-y-quarantine">Contenedores processed y
+quarantine</h3>
+<p>Tras una ingestión exitosa a Bronze:</p>
+<ol type="1">
+<li><strong>Mover</strong> el blob a <code>processed/</code> (Copy +
+Delete en ADF) o marcarlo como procesado en la tabla de control, según
+la política de retención.</li>
+<li>Si falla validación de esquema, filas mínimas o checksum: mover a
+<strong><code>quarantine/</code></strong> y disparar alerta (correo,
+Logic App, Teams).</li>
+</ol>
+<p>No borres archivos en landing sin haber verificado la copia en Bronze
+(conteo de filas, tamaño o hash de contenido).</p>
+<h3 id="idempotencia-por-archivo">Idempotencia por archivo</h3>
+<p>La tabla <code>etl.file_ingest</code> en
+<code>sqldb_etl_control</code> registra cada archivo candidato:</p>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>container</code>, <code>path</code></td>
+<td>Identidad del blob en origen</td>
+</tr>
+<tr>
+<td><code>etag</code> o <code>content_md5</code></td>
+<td>Detectar reenvío del mismo contenido</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>pending</code>, <code>bronze_ok</code>, <code>failed</code>,
+<code>quarantine</code></td>
+</tr>
+<tr>
+<td><code>bronze_path</code></td>
+<td>Ruta Parquet o raw en ADLS</td>
+</tr>
+<tr>
+<td><code>batch_id</code>, <code>rows_ingested</code></td>
+<td>Reconciliación y auditoría</td>
+</tr>
+</tbody>
+</table>
+<p>Reglas:</p>
+<ul>
+<li>Mismo <code>path</code> y mismo <code>etag</code> → <strong>no
+reprocesar</strong> (salvo reproceso manual con flag).</li>
+<li>Mismo <code>path</code> y distinto <code>etag</code> → <strong>nuevo
+lote</strong> (el socio sobrescribió o reenvió).</li>
+</ul>
+<h3 id="disparadores-adf">Disparadores ADF</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Enfoque</th>
+<th>Cuándo conviene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Event trigger</strong> (Blob created)</td>
+<td>Archivos esporádicos; baja latencia tras el drop</td>
+</tr>
+<tr>
+<td><strong>Schedule + Get Metadata</strong> / lookup en
+<code>file_ingest</code></td>
+<td>Lotes diarios, prefijo por fecha, control explícito</td>
+</tr>
+<tr>
+<td><strong>Tumbling window</strong></td>
+<td>Ventanas fijas y reproceso de franjas fallidas</td>
+</tr>
+</tbody>
+</table>
+<p>Acota siempre el <strong>prefijo</strong> (carpeta del día o del
+dataset). Evita listar todo el contenedor en cada ejecución.</p>
+<h3 id="una-cuenta-o-dos-cuentas-de-almacenamiento">Una cuenta o dos
+cuentas de almacenamiento</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Ventaja</th>
+<th>Riesgo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dos cuentas</strong> (<code>stg-origen</code> +
+<code>stg-lake</code>)</td>
+<td>RBAC, firewall y ciclo de vida separados; socios solo escriben en
+origen</td>
+<td>Más enlaces y permisos que administrar</td>
+</tr>
+<tr>
+<td><strong>Una cuenta ADLS Gen2</strong> con <code>landing</code>,
+<code>bronze</code>, <code>silver</code></td>
+<td>Menos recursos; copy interno rápido</td>
+<td>Riesgo de que un permiso amplio escriba en <code>bronze</code></td>
+</tr>
+</tbody>
+</table>
+<p>En ambos casos: escritura externa <strong>solo</strong> en landing (o
+contenedor equivalente).</p>
+<h2 id="por-qué-adf-y-elastic-pool">Por qué ADF y elastic pool</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Rol en este diseño</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Storage Account origen</strong></td>
+<td>Recibe archivos; no ejecuta reglas de negocio</td>
+</tr>
+<tr>
+<td><strong>ADF</strong></td>
+<td>Orquesta landing → Bronze → Silver → Gold; dispara validaciones;
+escribe metadatos de ejecución</td>
+</tr>
+<tr>
+<td><strong>ADLS Gen2 (medallón)</strong></td>
+<td>Almacena volumen e historial en Bronze/Silver con costo bajo</td>
+</tr>
+<tr>
+<td><strong>Elastic pool</strong></td>
+<td>Comparte capacidad de cómputo entre varias bases Gold y
+<code>sqldb_etl_control</code>; optimizado para
+<strong>consulta</strong>, no para tablas crudas enormes</td>
+</tr>
+<tr>
+<td><strong>Power BI / clientes SQL</strong></td>
+<td>Consumen Gold; no leen landing</td>
+</tr>
+</tbody>
+</table>
+<p>ADF no reemplaza un motor de transformación pesado cuando el volumen
+crece mucho: <strong>Mapping Data Flows</strong> escalan con el IR de
+Azure, pero en picos extremos puede valorarse Synapse, Databricks o
+Fabric. Para la mayoría de migraciones por archivo desde blob, ADF +
+Data Flows + Copy alcanza.</p>
+<p><strong>Elastic pool</strong> permite varias bases
+(<code>sqldb_gold_ventas</code>, <code>sqldb_gold_clientes</code>) sin
+comprar capacidad fija por base. Dimensiona por <strong>picos
+concurrentes</strong> (cargas MERGE + usuarios BI), no por el tamaño
+total del historial en ADLS.</p>
+<h2 id="arquitectura-recomendada-híbrida">Arquitectura recomendada
+(híbrida)</h2>
+<figure class="apaisada">
+<img role="img" aria-label="Flujo medallón: Storage Account, ADF, ADLS Bronze y Silver, elastic pool Gold" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTIwIDM5MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPk1pZ3JhY2nDs24gbWVkYWxsw7NuOiBBREYsIFN0b3JhZ2UgQWNjb3VudCB5IGVsYXN0aWMgcG9vbDwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkZsdWpvIGRlIGl6cXVpZXJkYSBhIGRlcmVjaGE6IGxhbmRpbmcsIEFERiwgYnJvbnplIHkgc2lsdmVyIGVuIEFETFMsIEdvbGQgZW4gZWxhc3RpYyBwb29sLjwvZGVzYz4KICA8ZGVmcz4KICAgIDxtYXJrZXIgaWQ9ImFycm93IiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiByZWZYPSI3IiByZWZZPSIzIiBvcmllbnQ9ImF1dG8iPgogICAgICA8cGF0aCBkPSJNMCwwIEw3LDMgTDAsNiBaIiBmaWxsPSIjMjMyRjNFIi8+CiAgICA8L21hcmtlcj4KICAgIDxzdHlsZT4KICAgICAgLmJveCB7IGZpbGw6ICNGNEY3RkE7IHN0cm9rZTogIzIzMkYzRTsgc3Ryb2tlLXdpZHRoOiAxLjI7IH0KICAgICAgLnpvbmUgeyBmaWxsOiAjRkJGOEZGOyBzdHJva2U6ICM4QzRGRkY7IHN0cm9rZS13aWR0aDogMS41OyB9CiAgICAgIC5sYmwgeyBmb250LWZhbWlseTogQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxNHB4OyBmaWxsOiAjMjMyRjNFOyB9CiAgICAgIC50aXRsZSB7IGZvbnQtc2l6ZTogMTVweDsgZm9udC13ZWlnaHQ6IGJvbGQ7IH0KICAgICAgLnN1YiB7IGZvbnQtc2l6ZTogMTFweDsgZmlsbDogIzQ0NTE1YzsgfQogICAgICAuZWRnZSB7IGZpbGw6IG5vbmU7IHN0cm9rZTogIzIzMkYzRTsgc3Ryb2tlLXdpZHRoOiAxLjM7IG1hcmtlci1lbmQ6IHVybCgjYXJyb3cpOyB9CiAgICAgIC5lZGdlTGJsIHsgZm9udC1zaXplOiAxMXB4OyBmaWxsOiAjNDQ1MTVjOyBmb250LWZhbWlseTogQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZjsgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CgogIDx0ZXh0IGNsYXNzPSJsYmwgdGl0bGUiIHg9IjU2MCIgeT0iMjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1lZGFsbMOzbjogU3RvcmFnZSBBY2NvdW50LCBBREYsIEFETFMgeSBlbGFzdGljIHBvb2w8L3RleHQ+CgogIDwhLS0gU3RvcmFnZSBvcmlnZW4gLS0+CiAgPHJlY3QgY2xhc3M9InpvbmUiIHg9IjE2IiB5PSI0NCIgd2lkdGg9IjIxNCIgaGVpZ2h0PSIzMjAiIHJ4PSI4Ii8+CiAgPHRleHQgY2xhc3M9ImxibCB0aXRsZSIgeD0iMTIzIiB5PSI2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U3RvcmFnZSBvcmlnZW48L3RleHQ+CiAgPHJlY3QgY2xhc3M9ImJveCIgeD0iMzYiIHk9Ijg2IiB3aWR0aD0iMTc0IiBoZWlnaHQ9IjUyIiByeD0iNiIvPgogIDx0ZXh0IGNsYXNzPSJsYmwiIHg9IjEyMyIgeT0iMTEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5sYW5kaW5nPC90ZXh0PgogIDx0ZXh0IGNsYXNzPSJsYmwgc3ViIiB4PSIxMjMiIHk9IjEyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YXJjaGl2b3MgZGUgZW50cmFkYTwvdGV4dD4KICA8cmVjdCBjbGFzcz0iYm94IiB4PSIzNiIgeT0iMTY4IiB3aWR0aD0iMTc0IiBoZWlnaHQ9IjQ0IiByeD0iNiIvPgogIDx0ZXh0IGNsYXNzPSJsYmwiIHg9IjEyMyIgeT0iMTk1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5wcm9jZXNzZWQ8L3RleHQ+CiAgPHJlY3QgY2xhc3M9ImJveCIgeD0iMzYiIHk9IjIzMiIgd2lkdGg9IjE3NCIgaGVpZ2h0PSI0NCIgcng9IjYiLz4KICA8dGV4dCBjbGFzcz0ibGJsIiB4PSIxMjMiIHk9IjI1OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+cXVhcmFudGluZTwvdGV4dD4KICA8dGV4dCBjbGFzcz0ibGJsIHN1YiIgeD0iMTIzIiB5PSIzMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkFERiBtdWV2ZSBlbCBibG9iPC90ZXh0PgogIDx0ZXh0IGNsYXNzPSJsYmwgc3ViIiB4PSIxMjMiIHk9IjMyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+dHJhcyB2YWxpZGFyIEJyb256ZTwvdGV4dD4KCiAgPCEtLSBBREYgLS0+CiAgPHJlY3QgY2xhc3M9InpvbmUiIHg9IjI2OCIgeT0iNDQiIHdpZHRoPSIxNzYiIGhlaWdodD0iMzIwIiByeD0iOCIvPgogIDx0ZXh0IGNsYXNzPSJsYmwgdGl0bGUiIHg9IjM1NiIgeT0iNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkFERjwvdGV4dD4KICA8cmVjdCBjbGFzcz0iYm94IiB4PSIyODgiIHk9Ijg4IiB3aWR0aD0iMTM2IiBoZWlnaHQ9IjQ0IiByeD0iNiIvPgogIDx0ZXh0IGNsYXNzPSJsYmwiIHg9IjM1NiIgeT0iMTE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5FdmVudCAvIHNjaGVkdWxlPC90ZXh0PgogIDxyZWN0IGNsYXNzPSJib3giIHg9IjI4OCIgeT0iMTY4IiB3aWR0aD0iMTM2IiBoZWlnaHQ9IjQ4IiByeD0iNiIvPgogIDx0ZXh0IGNsYXNzPSJsYmwiIHg9IjM1NiIgeT0iMTk3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Db3B5IGFjdGl2aXR5PC90ZXh0PgogIDxyZWN0IGNsYXNzPSJib3giIHg9IjI4OCIgeT0iMjUyIiB3aWR0aD0iMTM2IiBoZWlnaHQ9IjQ4IiByeD0iNiIvPgogIDx0ZXh0IGNsYXNzPSJsYmwiIHg9IjM1NiIgeT0iMjgxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5EYXRhIEZsb3dzPC90ZXh0PgoKICA8IS0tIEFETFMgLS0+CiAgPHJlY3QgY2xhc3M9InpvbmUiIHg9IjQ4NCIgeT0iNDQiIHdpZHRoPSIyMzAiIGhlaWdodD0iMzIwIiByeD0iOCIvPgogIDx0ZXh0IGNsYXNzPSJsYmwgdGl0bGUiIHg9IjU5OSIgeT0iNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkFETFMgR2VuMjwvdGV4dD4KICA8cmVjdCBjbGFzcz0iYm94IiB4PSI1MDQiIHk9Ijk2IiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjY4IiByeD0iNiIvPgogIDx0ZXh0IGNsYXNzPSJsYmwiIHg9IjU5OSIgeT0iMTI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5icm9uemU8L3RleHQ+CiAgPHRleHQgY2xhc3M9ImxibCBzdWIiIHg9IjU5OSIgeT0iMTQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5QYXJxdWV0IHkgbGluYWplPC90ZXh0PgogIDxyZWN0IGNsYXNzPSJib3giIHg9IjUwNCIgeT0iMjIwIiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjY4IiByeD0iNiIvPgogIDx0ZXh0IGNsYXNzPSJsYmwiIHg9IjU5OSIgeT0iMjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5zaWx2ZXI8L3RleHQ+CiAgPHRleHQgY2xhc3M9ImxibCBzdWIiIHg9IjU5OSIgeT0iMjY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5kYXRvcyBjb25mb3JtYWRvczwvdGV4dD4KCiAgPCEtLSBFbGFzdGljIHBvb2wgLS0+CiAgPHJlY3QgY2xhc3M9InpvbmUiIHg9Ijc1NCIgeT0iNDQiIHdpZHRoPSIzNTAiIGhlaWdodD0iMzIwIiByeD0iOCIvPgogIDx0ZXh0IGNsYXNzPSJsYmwgdGl0bGUiIHg9IjkyOSIgeT0iNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkVsYXN0aWMgcG9vbDwvdGV4dD4KICA8cmVjdCBjbGFzcz0iYm94IiB4PSI3NzgiIHk9Ijk2IiB3aWR0aD0iMTQ4IiBoZWlnaHQ9IjUyIiByeD0iNiIvPgogIDx0ZXh0IGNsYXNzPSJsYmwiIHg9Ijg1MiIgeT0iMTE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5ldGwgY29udHJvbDwvdGV4dD4KICA8dGV4dCBjbGFzcz0ibGJsIHN1YiIgeD0iODUyIiB5PSIxMzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmZpbGVfaW5nZXN0PC90ZXh0PgogIDxyZWN0IGNsYXNzPSJib3giIHg9Ijk0NiIgeT0iOTYiIHdpZHRoPSIxMzQiIGhlaWdodD0iNTIiIHJ4PSI2Ii8+CiAgPHRleHQgY2xhc3M9ImxibCIgeD0iMTAxMyIgeT0iMTI3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Hb2xkPC90ZXh0PgogIDxyZWN0IGNsYXNzPSJib3giIHg9IjgxNCIgeT0iMjM2IiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjUyIiByeD0iNiIvPgogIDx0ZXh0IGNsYXNzPSJsYmwiIHg9IjkyOSIgeT0iMjY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Qb3dlciBCSSB5IFQtU1FMPC90ZXh0PgoKICA8IS0tIGxhbmRpbmcg4oaSIHRyaWdnZXIgLS0+CiAgPHBhdGggY2xhc3M9ImVkZ2UiIGQ9Ik0yMTAgMTEyIEgyODQiLz4KICA8dGV4dCBjbGFzcz0iZWRnZUxibCIgeD0iMjIyIiB5PSIxMDQiPmFyY2hpdm9zPC90ZXh0PgoKICA8IS0tIHRyaWdnZXIg4oaSIGNvcHkgLS0+CiAgPHBhdGggY2xhc3M9ImVkZ2UiIGQ9Ik0zNTYgMTMyIFYxNjQiLz4KCiAgPCEtLSBjb3B5IOKGkiBicm9uemUgKGNvZG8gZW4gZWwgaHVlY28gZW50cmUgem9uYXMpIC0tPgogIDxwYXRoIGNsYXNzPSJlZGdlIiBkPSJNNDI0IDE5MiBINDUyIFYxMzAgSDUwMCIvPgogIDx0ZXh0IGNsYXNzPSJlZGdlTGJsIiB4PSI0MjgiIHk9IjEyNCI+aW5nZXN0YTwvdGV4dD4KCiAgPCEtLSBkYXRhIGZsb3cg4oaSIHNpbHZlciAtLT4KICA8cGF0aCBjbGFzcz0iZWRnZSIgZD0iTTQyNCAyNzYgSDUwMCIvPgogIDx0ZXh0IGNsYXNzPSJlZGdlTGJsIiB4PSI0MzAiIHk9IjI2OCI+cmVnbGFzPC90ZXh0PgoKICA8IS0tIGJyb256ZSDihpIgc2lsdmVyIC0tPgogIDxwYXRoIGNsYXNzPSJlZGdlIiBkPSJNNTk5IDE2NCBWMjE2Ii8+CgogIDwhLS0gc2lsdmVyIOKGkiBnb2xkOiBzdWJlIHBvciBlbCBodWVjbyB5IGVudHJhIHBvciBhcnJpYmEsIHNpbiBjcnV6YXIgZXRsIGNvbnRyb2wgLS0+CiAgPHBhdGggY2xhc3M9ImVkZ2UiIGQ9Ik02OTQgMjU0IEg3MjQgVjg0IEgxMDEzIFY5MiIvPgogIDx0ZXh0IGNsYXNzPSJlZGdlTGJsIiB4PSI3MzIiIHk9IjE2OCI+Y2FyZ2E8L3RleHQ+CgogIDwhLS0gZ29sZCDihpIgY29uc3VtbyAtLT4KICA8cGF0aCBjbGFzcz0iZWRnZSIgZD0iTTEwMTMgMTQ4IFYyMzIiLz4KPC9zdmc+Cg==" alt="Flujo medallón: Storage Account, ADF, ADLS Bronze y Silver, elastic pool Gold">
+<figcaption>
+Figura 1. Landing en Storage Account, orquestación en ADF, capas Bronze
+y Silver en ADLS Gen2, Gold y control ETL en elastic pool. Fuente
+editable: <code>diagramas/export/medallon-adf-sql.svg</code>.
+</figcaption>
+</figure>
+<h3 id="destino-por-capa">Destino por capa</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Destino</th>
+<th>Formato sugerido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Landing</td>
+<td>Storage Account origen</td>
+<td>CSV, Parquet, JSON, ZIP según socio</td>
+</tr>
+<tr>
+<td>Bronze</td>
+<td>ADLS <code>bronze</code></td>
+<td>Parquet particionado; opcional copia binaria 1:1 en
+<code>bronze/raw</code></td>
+</tr>
+<tr>
+<td>Silver</td>
+<td>ADLS <code>silver</code></td>
+<td>Parquet conformado</td>
+</tr>
+<tr>
+<td>Gold</td>
+<td>Bases en elastic pool</td>
+<td>Tablas relacionales, vistas, índices para BI</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué no Bronze/Silver solo en SQL:</strong> el pool
+comparte CPU e IOPS. Tablas crudas gigantes, full refresh diarios e
+índices redundantes <strong>compiten</strong> con las consultas Gold y
+encarecen la capacidad. ADLS absorbe historial; el pool queda para datos
+<strong>curados y dimensionados</strong>.</p>
+<h2 id="patrones-adf">Patrones ADF</h2>
+<h3 id="estructura-de-pipelines">Estructura de pipelines</h3>
+<p>Por <strong>dataset</strong> (no un solo pipeline monolítico):</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pipeline hijo</th>
+<th>Entrada → salida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pl_landing_to_bronze</code></td>
+<td>Blob landing → ADLS bronze (+ filas en
+<code>file_ingest</code>)</td>
+</tr>
+<tr>
+<td><code>pl_bronze_to_silver</code></td>
+<td>ADLS bronze → ADLS silver (Data Flow)</td>
+</tr>
+<tr>
+<td><code>pl_silver_to_gold</code></td>
+<td>ADLS silver → staging SQL → MERGE en Gold</td>
+</tr>
+</tbody>
+</table>
+<p>El pipeline padre (<code>pl_ventas_diario</code>) encadena hijos,
+pasa <code>batch_id</code>, <code>prefix_date</code> y rutas, y registra
+<code>etl.batch_run</code> (inicio, fin, estado, filas).</p>
+<h3 id="landing-bronze-copy-activity">Landing → Bronze (Copy
+activity)</h3>
+<ul>
+<li><strong>Origen:</strong> dataset Binary o DelimitedText según
+formato; wildcards acotados al prefijo del día.</li>
+<li><strong>Destino:</strong> dataset Parquet en ADLS con partición
+<code>source_system</code>, <code>dataset</code>,
+<code>ingest_date</code>, <code>batch_id</code>.</li>
+<li><strong>Columnas derivadas</strong> (en Data Flow posterior o en
+plantilla): <code>_source_storage_account</code>,
+<code>_source_container</code>, <code>_source_path</code>,
+<code>_source_etag</code>, <code>_adf_run_id</code>,
+<code>_loaded_at_utc</code>.</li>
+<li>Si el contrato exige conservar el archivo exacto: Copy binario a
+<code>bronze/raw/...</code> y conversión a Parquet en el paso Silver o
+en un segundo Copy.</li>
+</ul>
+<p>Tras éxito: actividad <strong>Delete</strong> o <strong>Move</strong>
+a <code>processed/</code>, o actualización de <code>status</code> en
+<code>file_ingest</code>.</p>
+<h3 id="bronze-silver-mapping-data-flow">Bronze → Silver (Mapping Data
+Flow)</h3>
+<p>Reglas típicas:</p>
+<ul>
+<li>Cast de tipos y formatos de fecha.</li>
+<li>Trim de cadenas; valores nulos acordados.</li>
+<li><strong>Dedup</strong> por clave natural + orden por
+<code>_loaded_at_utc</code> o número de fila.</li>
+<li>Join a catálogos (lookup datasets o archivos de referencia en
+Silver).</li>
+<li>Enmascaramiento de PII antes de Gold si aplica.</li>
+</ul>
+<p>Escribe en <code>silver/{dataset}/...</code> en Parquet, con
+particiones que faciliten el incremental hacia Gold.</p>
+<h3 id="silver-gold">Silver → Gold</h3>
+<p>Patrón habitual en elastic pool:</p>
+<ol type="1">
+<li>ADF Copy o Data Flow exporta el slice del día a una <strong>tabla
+staging</strong> <code>stg.{tabla}</code> (heap o con índice
+mínimo).</li>
+<li>Stored Procedure ejecuta <code>MERGE</code> hacia
+<code>dbo.{tabla}</code> o hacia hechos/dimensiones.</li>
+<li>Trunca o particiona staging para la siguiente corrida.</li>
+</ol>
+<p>Alternativa: Polybase / external table / <code>COPY INTO</code> si la
+versión y la política de red lo permiten; Copy vía blob de staging sigue
+siendo el camino más portable en ADF puro.</p>
+<h3 id="manejo-de-errores">Manejo de errores</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Esquema inesperado</td>
+<td>Quarantine + <code>file_ingest.status = quarantine</code></td>
+</tr>
+<tr>
+<td>Fallo transitorio de red</td>
+<td>Reintento con backoff en Copy</td>
+</tr>
+<tr>
+<td>Fallo en MERGE</td>
+<td>Rollback de transacción en SP; <code>batch_run</code> en failed;
+Silver intacto para reproceso</td>
+</tr>
+<tr>
+<td>Archivo vacío</td>
+<td>Regla de negocio: fallar o registrar cero filas con alerta
+informativa</td>
+</tr>
+</tbody>
+</table>
+<h2 id="modelado-en-elastic-pool">Modelado en elastic pool</h2>
+<h3 id="bases-frente-a-esquemas">Bases frente a esquemas</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Varias bases Gold en el pool</td>
+<td>Equipos distintos, límites de <code>MAX</code> vCore/eDTU por base,
+blast radius menor</td>
+</tr>
+<tr>
+<td>Una base con esquemas <code>gold_finanzas</code>,
+<code>gold_ventas</code></td>
+<td>Equipo pequeño, gobierno centralizado</td>
+</tr>
+</tbody>
+</table>
+<p>Reserva <strong><code>sqldb_etl_control</code></strong> liviana:
+tablas <code>etl.file_ingest</code>, <code>etl.batch_run</code>,
+<code>etl.watermark</code> (si aplica por dataset continuo).</p>
+<h3 id="staging-y-merge">Staging y MERGE</h3>
+<p>La staging absorbe el bulk insert rápido. El <code>MERGE</code>
+aplica upsert idempotente por clave de negocio alineada con Silver.
+Evita truncar hechos en producción sin ventana acordada: preferir
+incremental por <code>ingest_date</code> o por clave de negocio.</p>
+<h3 id="índices-y-estadísticas">Índices y estadísticas</h3>
+<ul>
+<li><strong>Gold:</strong> índices alineados a filtros de reportes;
+actualización de estadísticas tras cargas grandes.</li>
+<li><strong>No</strong> replicar en SQL tablas Bronze completas salvo
+depuración puntual con TTL.</li>
+</ul>
+<h3 id="resource-governance">Resource governance</h3>
+<p>En el pool, define <strong>límites por base</strong> para que un
+<code>MERGE</code> masivo no consuma toda la capacidad compartida.
+Agenda ventanas de carga Gold fuera del pico de BI cuando sea
+posible.</p>
+<h2 id="programa-de-migración">Programa de migración</h2>
+<h3 id="fase-0-descubrimiento">Fase 0 — Descubrimiento</h3>
+<p>Inventario de contenedores y prefijos, formatos, compresión,
+frecuencia de drop, SLAs y retención en landing. Mapeo <strong>dataset →
+entidad Gold</strong> y lista de reportes que deben cuadrar en el
+corte.</p>
+<h3 id="fase-1-landing-a-bronze">Fase 1 — Landing a Bronze</h3>
+<p>Implementar pipelines, <code>file_ingest</code> y movimiento a
+<code>processed</code>. Validar <strong>conteo de filas</strong>,
+checksum o muestreo contra el archivo fuente. Convivir con cargas legacy
+(SSIS, scripts) hasta el corte.</p>
+<h3 id="fase-2-silver-y-reconciliación">Fase 2 — Silver y
+reconciliación</h3>
+<p>Aplicar reglas de negocio en Data Flows. Cuadros de reconciliación
+con el DWH o reportes actuales (totales, claves, rangos de fecha).
+Documentar diferencias aceptadas.</p>
+<h3 id="fase-3-gold-y-corte-de-consumidores">Fase 3 — Gold y corte de
+consumidores</h3>
+<p>Cargar modelo estrella o vistas en el pool. Redirigir Power BI y
+aplicaciones. Opcional: vistas con nombres compatibles con el legado
+durante una ventana.</p>
+<h3 id="rollback-y-replay">Rollback y replay</h3>
+<p>Reprocesar desde Bronze (o desde copia en <code>processed</code>)
+regenerando Silver y Gold sin nuevo drop del socio.
+<code>batch_id</code> nuevo en replay para distinguir corridas en
+auditoría.</p>
+<h2 id="seguridad-costos-y-observabilidad">Seguridad, costos y
+observabilidad</h2>
+<p><strong>Seguridad</strong></p>
+<ul>
+<li>ADF con <strong>Managed virtual network</strong> y <strong>private
+endpoints</strong> hacia Storage Account origen, ADLS lake y Azure SQL
+del pool.</li>
+<li><strong>Managed identity</strong> de ADF para acceso a storage y Key
+Vault; evitar secretos en JSON de pipeline en producción.</li>
+<li>RBAC en storage: socios con escritura solo en <code>landing</code>;
+ADF con lectura en origen y lectura/escritura en medallón.</li>
+<li>SQL con autenticación <strong>Entra ID</strong> donde sea viable
+para operadores; permisos mínimos en staging y <code>MERGE</code>.</li>
+</ul>
+<p><strong>Costos</strong></p>
+<ul>
+<li>Historial largo en <strong>ADLS</strong> (tier adecuado, lifecycle
+hacia cool/archive si aplica).</li>
+<li>Pool dimensionado por <strong>concurrencia</strong>, no por
+terabytes crudos.</li>
+<li>ADF: coste por actividad y por minutos de Data Flow; optimizar
+particiones y no escanear contenedores enteros.</li>
+</ul>
+<p><strong>Observabilidad</strong></p>
+<ul>
+<li>Monitor de ADF: fallos por pipeline, duración, reintentos.</li>
+<li><code>etl.batch_run</code> y <code>file_ingest</code> como fuente
+para tablero operativo.</li>
+<li>Auditoría SQL y métricas de DTU/eDTU del pool en horarios de
+carga.</li>
+</ul>
+<h2 id="variante-sql-native-medallón">Variante SQL-native medallón</h2>
+<p>En proyectos pequeños o con requisito de que <strong>todo</strong>
+resida en SQL, se pueden definir esquemas <code>bronze</code>,
+<code>silver</code> y <code>gold</code> en una o varias bases del
+<strong>mismo elastic pool</strong>, con ADF Copy directo desde landing
+a tablas <code>bronze.*</code>, transformaciones en SQL o Data Flow
+hacia <code>silver.*</code> y vistas o tablas <code>gold.*</code>.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Híbrido (recomendado)</th>
+<th>SQL-native</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replay de archivos históricos</td>
+<td>Fuerte en ADLS</td>
+<td>Limitado por tamaño y coste del pool</td>
+</tr>
+<tr>
+<td>Coste de almacenamiento crudo</td>
+<td>Bajo en ADLS</td>
+<td>Alto en SQL</td>
+</tr>
+<tr>
+<td>Operación del lake</td>
+<td>Requiere prácticas ADLS</td>
+<td>Más simple si el equipo solo conoce SQL</td>
+</tr>
+<tr>
+<td>Carga concurrente BI + batch</td>
+<td>Mejor si crudo fuera del pool</td>
+<td>Riesgo de contención en el pool</td>
+</tr>
+<tr>
+<td>Cuándo conviene</td>
+<td>Mayoría de migraciones por archivo</td>
+<td>Pocos GB, pocas tablas, regulación o skills</td>
+</tr>
+</tbody>
+</table>
+<p>Si eliges SQL-native, mantén igualmente
+<strong><code>file_ingest</code></strong> y separación lógica de capas
+aunque físicamente todo sea T-SQL.</p>
+<h2 id="checklist-operativo">Checklist operativo</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Convención de rutas en landing
+documentada y comunicada a socios.</label></li>
+<li><label><input type="checkbox"></input><code>file_ingest</code> con
+<code>etag</code> y estados; prueba de idempotencia.</label></li>
+<li><label><input type="checkbox"></input>Bronze en Parquet con columnas de
+linaje.</label></li>
+<li><label><input type="checkbox"></input>Pipelines modulares (landing →
+bronze → silver → gold).</label></li>
+<li><label><input type="checkbox"></input>Quarantine y alertas probadas con
+archivo corrupto de prueba.</label></li>
+<li><label><input type="checkbox"></input>Staging + <code>MERGE</code> en
+Gold; no truncados destructivos sin ventana.</label></li>
+<li><label><input type="checkbox"></input>Límites de recursos por base en el
+elastic pool.</label></li>
+<li><label><input type="checkbox"></input>Private endpoints y MI configurados
+sin secretos en Git.</label></li>
+<li><label><input type="checkbox"></input>Cuadro de reconciliación firmado
+antes del corte.</label></li>
+<li><label><input type="checkbox"></input>Procedimiento de replay
+documentado.</label></li>
+</ul>
+<h2 id="antipatrones">Antipatrones</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Antipatrón</th>
+<th>Por qué duele</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escribir directo en <code>bronze/</code> desde fuera de ADF</td>
+<td>Rompe linaje e idempotencia</td>
+</tr>
+<tr>
+<td>Listar todo el contenedor sin prefijo de fecha</td>
+<td>Coste ADF/storage y ejecuciones largas</td>
+</tr>
+<tr>
+<td>Full refresh diario de tablas enormes al pool</td>
+<td>Agota el elastic pool y compite con BI</td>
+</tr>
+<tr>
+<td>Duplicar Gold en ADLS y SQL sin dueño claro</td>
+<td>Dos verdades; reconciliación imposible</td>
+</tr>
+<tr>
+<td>Ignorar <code>etag</code> y reprocesar siempre</td>
+<td>Duplicados en Silver/Gold</td>
+</tr>
+<tr>
+<td>Borrar landing antes de validar Bronze</td>
+<td>Pérdida de evidencia y de replay</td>
+</tr>
+<tr>
+<td>Índices pesados en copias crudas dentro del pool</td>
+<td>Pago de SQL por datos que deberían estar en lake</td>
+</tr>
+</tbody>
+</table>
+<h2 id="glosario">Glosario</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Término</th>
+<th>En esta guía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Landing</td>
+<td>Contenedor (o prefijo) donde caen archivos del origen antes del
+medallón gobernado</td>
+</tr>
+<tr>
+<td>Bronze</td>
+<td>Primera capa en lake: lote inmutable con linaje</td>
+</tr>
+<tr>
+<td>Silver</td>
+<td>Capa conformada en lake</td>
+</tr>
+<tr>
+<td>Gold</td>
+<td>Capa de consumo en elastic pool</td>
+</tr>
+<tr>
+<td>Elastic pool</td>
+<td>Recurso de Azure SQL que comparte capacidad entre varias bases</td>
+</tr>
+<tr>
+<td>ADF</td>
+<td>Azure Data Factory, orquestación y transformación</td>
+</tr>
+<tr>
+<td><code>etag</code></td>
+<td>Metadato de blob que cambia cuando el contenido cambia</td>
+</tr>
+<tr>
+<td><code>MERGE</code></td>
+<td>Upsert en T-SQL desde staging hacia tablas destino</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

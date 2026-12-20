@@ -1,0 +1,34 @@
+@startuml bajo-nivel
+!include estilo.puml
+skinparam componentStyle uml2
+title Servicio de transferencias
+top to bottom direction
+
+interface "Orden HTTP" as OrdenHTTP
+interface "Core bancario" as CoreBancario
+interface "Cámara" as Camara
+
+component "API de órdenes" as API
+component "Validación" as VAL
+component "Límites" as LIM
+component "Reserva de fondos" as RES
+database "Órdenes e\nidempotencia" as DB
+component "Adaptador de core" as ADC
+component "Outbox" as OUT
+queue "Cola de envío" as COLA
+queue "Mensajes agotados" as DLQ
+component "Adaptador de cámara" as ADA
+
+OrdenHTTP -up- API
+API -down-> VAL : pedido
+VAL -down-> LIM : pedido válido
+LIM -down-> RES : dentro de límite
+RES -left-> DB : guarda orden y clave
+RES -right-> ADC : síncrono,\nreserva o asiento
+ADC -down- CoreBancario
+RES -down-> OUT : envío pendiente
+OUT -down-> COLA : publica
+COLA -down-> ADA : entrega
+COLA -right-> DLQ : intentos agotados
+ADA -down- Camara
+@enduml

@@ -1,0 +1,49 @@
+@startuml contexto
+!include estilo.puml
+title Vista de contexto de banca digital
+left to right direction
+skinparam nodesep 40
+skinparam ranksep 36
+
+actor "Cliente" as cliente
+
+rectangle "Teléfono" #F7F7F5 {
+  rectangle "App móvil" as app
+}
+
+package "AWS" {
+  rectangle "Borde\nCloudFront, WAF\ny API Gateway" as borde
+  rectangle "Servicios del canal\nexperiencia\nBFF, saldo, Payment Order" as canal
+}
+
+package "Centro de datos" {
+  rectangle "IdP del banco\nOIDC" as idp
+  rectangle "Core bancario\nCurrent Account\nPosition Keeping" as core
+}
+
+rectangle "Cámara\nriel interbancario" as camara #F7F7F5
+
+rectangle "Entrega del canal" #F7F5FC {
+  rectangle "Repositorio\ny pruebas" as repo
+  rectangle "Imagen" as imagen
+}
+
+cliente --> app
+app --> borde : HTTPS
+borde --> canal
+canal --> idp : token
+canal --> core : síncrono\nsaldo y transferencia
+canal -up-> camara : asíncrono\ncola y reintentos
+core --> camara : liquidación
+
+repo --> imagen : si pasa
+imagen ..> canal : despliega
+imagen ..> app : paquete
+
+note bottom of canal
+  Experiencia: acepta la orden
+  y guarda su estado.
+  El asiento lo escribe el core,
+  en Position Keeping.
+end note
+@enduml

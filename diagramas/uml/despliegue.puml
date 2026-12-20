@@ -1,0 +1,60 @@
+@startuml despliegue
+!include estilo.puml
+title Despliegue híbrido
+left to right direction
+skinparam nodesep 24
+skinparam ranksep 32
+
+node "Teléfono" as tel {
+  artifact "App móvil" as app
+}
+
+artifact "Entrega del canal\nrepositorio, pruebas\ny registro" as entrega
+
+node "AWS" {
+  node "Borde" as borde {
+    artifact "CloudFront" as cf
+    artifact "WAF" as waf
+    artifact "API Gateway" as gw
+  }
+  node "ECS Fargate\n2 zonas" as fargate {
+    artifact "BFF" as bff
+    artifact "Consulta de saldo" as saldo
+    artifact "Transferencias" as tr
+  }
+  database "ElastiCache\nréplica" as cache
+  database "Órdenes\nMulti-AZ" as ordenes
+  queue "Cola de envío" as cola
+  queue "Mensajes\nagotados" as dlq
+  artifact "Secrets Manager" as secretos
+}
+
+rectangle "Centro de datos" {
+  node "IdP" as idp
+  node "Core bancario" as core {
+    database "Libro mayor" as mayor
+  }
+}
+
+node "Cámara" as camara
+
+entrega -up-> app : paquete
+entrega --> fargate : despliega
+app --> cf : HTTPS
+
+cf --> waf
+waf --> gw
+gw --> bff
+bff --> saldo
+bff --> tr
+bff --> idp : OIDC
+saldo --> cache : síncrono
+saldo --> core : enlace privado
+tr --> ordenes
+tr --> secretos
+tr --> core : enlace privado
+tr --> cola : publica
+cola --> camara : asíncrono
+cola --> dlq : agotado
+core --> mayor
+@enduml
