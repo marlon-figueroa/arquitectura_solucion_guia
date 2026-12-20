@@ -1,0 +1,114 @@
+@startuml olap-copo
+!include estilo.puml
+title Esquema en copo de nieve · hecho de venta
+hide circle
+skinparam linetype ortho
+skinparam dpi 140
+skinparam nodesep 36
+skinparam ranksep 44
+skinparam Padding 8
+skinparam roundCorner 8
+
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #232F3E
+  FontColor #232F3E
+  FontSize 12
+}
+
+entity "dim_fecha" as dim_fecha #F4F7FA {
+  * sk_fecha <<PK>>
+  --
+  fecha
+  anio
+  mes
+  dia_semana
+}
+
+entity "dim_segmento" as dim_segmento #FFFFFF {
+  * sk_segmento <<PK>>
+  --
+  segmento
+}
+
+entity "dim_cliente" as dim_cliente #F4F7FA {
+  * sk_cliente <<PK>>
+  --
+  id_cliente
+  nombre
+  * sk_segmento <<FK>>
+}
+
+entity "hecho_venta" as hecho #FBF8FF {
+  * id_pedido <<PK>>
+  * num_linea <<PK>>
+  --
+  * sk_fecha <<FK>>
+  * sk_cliente <<FK>>
+  * sk_producto <<FK>>
+  * sk_ciudad <<FK>>
+  --
+  cantidad
+  importe
+  costo
+}
+
+entity "dim_producto" as dim_producto #F4F7FA {
+  * sk_producto <<PK>>
+  --
+  sku
+  descripcion
+  * sk_categoria <<FK>>
+}
+
+entity "dim_categoria" as dim_categoria #FFFFFF {
+  * sk_categoria <<PK>>
+  --
+  categoria
+  * sk_familia <<FK>>
+}
+
+entity "dim_familia" as dim_familia #FFFFFF {
+  * sk_familia <<PK>>
+  --
+  familia
+}
+
+entity "dim_ciudad" as dim_ciudad #F4F7FA {
+  * sk_ciudad <<PK>>
+  --
+  ciudad
+  * sk_zona <<FK>>
+}
+
+entity "dim_zona" as dim_zona #FFFFFF {
+  * sk_zona <<PK>>
+  --
+  zona_envio
+}
+
+dim_fecha -[hidden]down- hecho
+dim_segmento -[hidden]right- dim_cliente
+dim_cliente -[hidden]right- hecho
+hecho -[hidden]right- dim_producto
+dim_producto -[hidden]right- dim_categoria
+dim_categoria -[hidden]right- dim_familia
+hecho -[hidden]down- dim_ciudad
+dim_ciudad -[hidden]right- dim_zona
+
+dim_fecha ||--o{ hecho
+dim_segmento ||--o{ dim_cliente
+dim_cliente ||--o{ hecho
+dim_producto ||--o{ hecho
+dim_categoria ||--o{ dim_producto
+dim_familia ||--o{ dim_categoria
+dim_ciudad ||--o{ hecho
+dim_zona ||--o{ dim_ciudad
+
+legend bottom
+  El hecho sigue en el centro, igual que en la estrella.
+  Las tablas azules tocan el hecho; las blancas son niveles de jerarquía.
+  Para llegar a familia hay que atravesar producto y categoría.
+endlegend
+
+@enduml

@@ -130,3 +130,17 @@ bash scripts/build-laravel-pulse-pdf.sh
 ```
 
 Mismos requisitos que el PDF de servicios en Linux (Pandoc, Chrome, `puppeteer-core`).
+
+## OLAP, data warehouse y data lake
+
+Guía de OLAP para crear un data warehouse dimensional y un data lake: diferencia con OLTP, esquemas en estrella y en copo de nieve, capas medallón, carga a Gold y consumo analítico.
+
+- Fuente: [docs/olap-warehouse-lake.md](docs/olap-warehouse-lake.md)
+- PDF: [docs/olap-warehouse-lake.pdf](docs/olap-warehouse-lake.pdf)
+- Diagramas: [diagramas/export/olap-flujo.svg](diagramas/export/olap-flujo.svg), [diagramas/export/olap-estrella.svg](diagramas/export/olap-estrella.svg), [diagramas/export/olap-copo.svg](diagramas/export/olap-copo.svg)
+
+```bash
+bash scripts/build-olap-warehouse-lake-pdf.sh
+```
+
+El script regenera los SVG y luego el PDF. Hacen falta Java, Graphviz (`dot`), Pandoc, Google Chrome y `puppeteer-core`.

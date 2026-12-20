@@ -1,0 +1,82 @@
+@startuml olap-estrella
+!include estilo.puml
+title Esquema en estrella · hecho de venta
+hide circle
+skinparam linetype ortho
+skinparam dpi 140
+skinparam nodesep 120
+skinparam ranksep 34
+skinparam Padding 8
+skinparam roundCorner 8
+
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #232F3E
+  FontColor #232F3E
+  FontSize 13
+}
+
+entity "dim_fecha" as dim_fecha #F4F7FA {
+  * sk_fecha <<PK>>
+  --
+  fecha
+  anio
+  mes
+  dia_semana
+}
+
+entity "dim_cliente" as dim_cliente #F4F7FA {
+  * sk_cliente <<PK>>
+  --
+  id_cliente
+  nombre
+  segmento
+}
+
+entity "hecho_venta" as hecho #FBF8FF {
+  * id_pedido <<PK>>
+  * num_linea <<PK>>
+  --
+  * sk_fecha <<FK>>
+  * sk_cliente <<FK>>
+  * sk_producto <<FK>>
+  * sk_ciudad <<FK>>
+  --
+  cantidad
+  importe
+  costo
+}
+
+entity "dim_producto" as dim_producto #F4F7FA {
+  * sk_producto <<PK>>
+  --
+  sku
+  descripcion
+  categoria
+  familia
+}
+
+entity "dim_ciudad" as dim_ciudad #F4F7FA {
+  * sk_ciudad <<PK>>
+  --
+  ciudad
+  zona_envio
+}
+
+dim_fecha -[hidden]down- hecho
+dim_cliente -[hidden]right- hecho
+hecho -[hidden]right- dim_producto
+hecho -[hidden]down- dim_ciudad
+
+dim_fecha ||--o{ hecho
+dim_cliente ||--o{ hecho
+dim_producto ||--o{ hecho
+dim_ciudad ||--o{ hecho
+
+legend bottom
+  El hecho ocupa el centro: grano, claves sustitutas y medidas.
+  Cada dimensión es una tabla ancha; la jerarquía vive dentro.
+  Una fila de dimensión alimenta muchas filas del hecho.
+endlegend
+
+@enduml

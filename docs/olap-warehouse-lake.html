@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>olap-warehouse-lake</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">@page {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+@page portada {
+size: A4 portrait;
+margin: 0;
+@bottom-left { content: none; }
+@bottom-right { content: none; }
+}
+@page servicio-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Servicio en Linux · systemd";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-servicio-linux {
+page: servicio-linux;
+}
+@page nginx-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "NGINX en Linux";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-nginx-linux {
+page: nginx-linux;
+}
+@page ollama-vscode {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Ollama · modelos locales · VS Code";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-ollama-vscode {
+page: ollama-vscode;
+}
+body.doc-ollama-vscode pre,
+body.doc-ollama-vscode pre code,
+body.doc-ollama-vscode pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-ollama-vscode div.sourceCode,
+body.doc-ollama-vscode pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page qwen35-9b {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Qwen3.5 · qwen3.5:9b · Ollama";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-qwen35-9b {
+page: qwen35-9b;
+}
+body.doc-qwen35-9b pre,
+body.doc-qwen35-9b pre code,
+body.doc-qwen35-9b pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-qwen35-9b div.sourceCode,
+body.doc-qwen35-9b pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page gemma4-e4b-it-qat {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Gemma 4 · gemma4:e4b-it-qat · Ollama";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-gemma4-e4b-it-qat {
+page: gemma4-e4b-it-qat;
+}
+body.doc-gemma4-e4b-it-qat pre,
+body.doc-gemma4-e4b-it-qat pre code,
+body.doc-gemma4-e4b-it-qat pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-gemma4-e4b-it-qat div.sourceCode,
+body.doc-gemma4-e4b-it-qat pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page laravel-pulse {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Laravel Pulse · métricas y servicio";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-laravel-pulse {
+page: laravel-pulse;
+}
+body.doc-laravel-pulse pre,
+body.doc-laravel-pulse pre code,
+body.doc-laravel-pulse pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-laravel-pulse div.sourceCode,
+body.doc-laravel-pulse pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page migracion-medallon {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon {
+page: migracion-medallon;
+}
+@page modelado-datos {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos {
+page: modelado-datos;
+}
+body.doc-modelado-datos pre,
+body.doc-modelado-datos pre code,
+body.doc-modelado-datos pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-modelado-datos div.sourceCode,
+body.doc-modelado-datos pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page modelado-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos figure.apaisada {
+page: modelado-apaisada;
+}
+@page olap-warehouse-lake {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "OLAP · data warehouse · data lake";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-olap-warehouse-lake {
+page: olap-warehouse-lake;
+}
+body.doc-olap-warehouse-lake pre,
+body.doc-olap-warehouse-lake pre code,
+body.doc-olap-warehouse-lake pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-olap-warehouse-lake div.sourceCode,
+body.doc-olap-warehouse-lake pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page olap-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "OLAP · data warehouse · data lake";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-olap-warehouse-lake figure.apaisada {
+page: olap-apaisada;
+}
+body.doc-olap-warehouse-lake figure.apaisada img {
+max-height: 162mm;
+}
+@page migracion-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon figure.apaisada {
+page: migracion-apaisada;
+}
+@page apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+html {
+font-size: 10pt;
+}
+body {
+font-family: "ITC New Baskerville", Baskerville, "Libre Baskerville", serif;
+color: #232f3e;
+line-height: 1.45;
+margin: 0;
+hyphens: auto;
+-webkit-hyphens: auto;
+}
+h1, h2, h3, h4 {
+position: relative;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 700;
+line-height: 1.25;
+color: #1b2838;
+page-break-after: avoid;
+}
+h1 {
+font-size: 22pt;
+margin-bottom: 0.2em;
+}
+h2 {
+font-size: 16pt;
+margin-top: 1.3em;
+border-bottom: 1px solid #d5dde5;
+padding-bottom: 0.15em;
+}
+h3, h4 {
+font-weight: 500;
+font-size: 13pt;
+margin-top: 1.1em;
+}
+p, li {
+orphans: 3;
+widows: 3;
+}
+p {
+text-align: justify;
+}
+a {
+color: #1f4e79;
+text-decoration: none;
+}
+figure {
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+break-inside: avoid;
+}
+figure img {
+display: block;
+max-width: 100%;
+max-height: 220mm;
+width: auto;
+height: auto;
+margin: 0 auto;
+object-fit: contain;
+}
+figure.apaisada {
+page: apaisada;
+break-before: page;
+break-after: page;
+}
+figure.apaisada img {
+max-height: 155mm;
+width: 100%;
+}
+figcaption {
+font-style: italic;
+font-size: 10pt;
+margin-top: 0.35em;
+}
+table {
+border-collapse: collapse;
+width: calc(100% - 1pt);
+border-right: 1pt solid #5c6b78;
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+font-size: 10pt;
+}
+th, td {
+border: 1pt solid #5c6b78;
+padding: 6px 8px;
+vertical-align: top;
+text-align: left;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+th {
+background: #f4f7fa;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 500;
+}
+code {
+font-family: Courier, "Courier New", monospace;
+font-size: 0.92em;
+}
+code b,
+code strong,
+b code,
+strong code {
+font-family: Courier, "Courier New", monospace;
+font-weight: 700;
+}
+@media print {
+.fuera-del-pdf {
+display: none;
+}
+}
+#TOC {
+break-after: page;
+margin: 0;
+padding: 0;
+background: none;
+border: none;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC::before {
+content: "Índice";
+display: block;
+margin: 0 0 5mm;
+padding-bottom: 2.4mm;
+border-bottom: 0.8mm solid #5a2d9a;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 22pt;
+font-weight: 700;
+line-height: 1.2;
+color: #1b2838;
+}
+#TOC ul {
+list-style: none;
+margin: 0;
+padding: 0;
+}
+#TOC li {
+margin: 0;
+padding: 0;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC > ul > li > a {
+display: none;
+}
+#TOC a {
+display: flex;
+align-items: baseline;
+gap: 2.5mm;
+color: #1b2838;
+text-decoration: none;
+text-align: left;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+#TOC > ul > li > ul > li {
+padding: 1.25mm 0 1mm;
+}
+#TOC > ul > li > ul > li > a {
+font-size: 11pt;
+font-weight: 500;
+}
+#TOC ul ul ul {
+margin-top: 0.4mm;
+}
+#TOC li li li {
+padding: 0.2mm 0 0.2mm 6mm;
+}
+#TOC li li li a {
+font-size: 10pt;
+font-weight: 400;
+color: #33414f;
+}
+#TOC a::after {
+content: "";
+order: 1;
+flex: 1 1 auto;
+border-bottom: 0.25mm dotted #c5ced6;
+transform: translateY(-0.45mm);
+}
+#TOC .toc-pagina {
+order: 2;
+flex: 0 0 auto;
+font-variant-numeric: tabular-nums;
+font-weight: 500;
+font-size: 10pt;
+color: #5a2d9a;
+}
+#TOC li li li .toc-pagina {
+font-weight: 400;
+color: #5c6b78;
+}
+.toc-ancla {
+position: absolute;
+left: 0;
+top: 0;
+color: #ffffff;
+font-size: 4pt;
+line-height: 1;
+white-space: nowrap;
+}
+blockquote {
+margin-left: 0;
+padding-left: 12px;
+border-left: 3px solid #8c4fff;
+color: #33414f;
+}
+.portada {
+page: portada;
+break-after: page;
+box-sizing: border-box;
+width: 210mm;
+height: 297mm;
+margin: 0;
+background: #ffffff;
+color: #2c3338;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+.portada-banda {
+position: relative;
+flex: 1.15;
+display: flex;
+flex-direction: column;
+justify-content: center;
+box-sizing: border-box;
+padding: 22mm 18mm 12mm;
+background: #ffffff;
+color: #2c3338;
+border-bottom: 0.3mm solid #d5dbe0;
+}
+.portada-banda::before {
+content: "";
+position: absolute;
+top: 14mm;
+left: 18mm;
+width: 18mm;
+height: 0.45mm;
+background: #5f6b76;
+}
+.portada-kicker {
+margin: 0 0 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-titulo {
+margin: 0;
+font-family: Baskerville, "ITC New Baskerville", "Libre Baskerville", serif;
+font-size: 34pt;
+line-height: 1.08;
+font-weight: 700;
+letter-spacing: -0.015em;
+color: #243038;
+}
+.portada-caso {
+margin: 7mm 0 0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 12pt;
+font-weight: 500;
+color: #3e4a53;
+}
+.portada-capas {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 7mm;
+margin: 12mm 0 0;
+}
+.portada-capas p {
+margin: 0;
+padding-top: 3.5mm;
+border-top: 0.3mm solid #c5ced6;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+line-height: 1.25;
+color: #243038;
+}
+.portada-capas span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-cuerpo {
+flex: 1;
+display: flex;
+flex-direction: column;
+box-sizing: border-box;
+padding: 12mm 18mm 16mm;
+}
+.portada-autor {
+margin: 0 0 6mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 13pt;
+font-weight: 500;
+color: #243038;
+}
+.portada-autor span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8.5pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada p {
+text-align: left;
+hyphens: manual;
+}
+.portada-lead {
+margin: 0;
+max-width: 158mm;
+font-size: 11pt;
+line-height: 1.45;
+color: #3e4a53;
+}
+.portada-lista {
+list-style: none;
+margin: 8mm 0 0;
+padding: 0;
+counter-reset: pieza;
+}
+.portada-lista li {
+counter-increment: pieza;
+display: grid;
+grid-template-columns: 12mm 1fr;
+gap: 3mm;
+align-items: baseline;
+margin: 0;
+padding: 3.2mm 0;
+border-top: 0.25mm solid #d5dbe0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+color: #243038;
+}
+.portada-lista li:last-child {
+border-bottom: 0.25mm solid #d5dbe0;
+}
+.portada-lista li::before {
+content: counter(pieza, decimal-leading-zero);
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.04em;
+color: #5f6b76;
+}
+.portada-nota {
+margin: auto 0 0;
+padding-top: 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 9pt;
+color: #5c6b78;
+}
+</style>
+</head>
+<body class="doc-olap-warehouse-lake">
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#olap-para-data-warehouse-y-data-lake" id="toc-olap-para-data-warehouse-y-data-lake">OLAP para data warehouse y
+data lake</a>
+<ul>
+<li><a href="#cómo-usar-esta-guía" id="toc-cómo-usar-esta-guía">Cómo
+usar esta guía</a></li>
+<li><a href="#oltp-y-olap" id="toc-oltp-y-olap">OLTP y OLAP</a></li>
+<li><a href="#data-warehouse-y-data-lake" id="toc-data-warehouse-y-data-lake">Data warehouse y data lake</a></li>
+<li><a href="#flujo-de-creación" id="toc-flujo-de-creación">Flujo de
+creación</a></li>
+<li><a href="#modelo-dimensional" id="toc-modelo-dimensional">Modelo
+dimensional</a></li>
+<li><a href="#crear-el-data-warehouse" id="toc-crear-el-data-warehouse">Crear el data warehouse</a></li>
+<li><a href="#crear-el-data-lake" id="toc-crear-el-data-lake">Crear el
+data lake</a></li>
+<li><a href="#carga-hacia-gold" id="toc-carga-hacia-gold">Carga hacia
+Gold</a></li>
+<li><a href="#consumo-olap" id="toc-consumo-olap">Consumo OLAP</a></li>
+<li><a href="#calidad-y-gobierno-mínimo" id="toc-calidad-y-gobierno-mínimo">Calidad y gobierno mínimo</a></li>
+<li><a href="#antipatrones-frecuentes" id="toc-antipatrones-frecuentes">Antipatrones frecuentes</a></li>
+<li><a href="#checklist-de-creación" id="toc-checklist-de-creación">Checklist de creación</a></li>
+<li><a href="#glosario" id="toc-glosario">Glosario</a></li>
+</ul></li>
+</ul>
+</nav>
+<section class="portada">
+<div class="portada-banda">
+<p class="portada-kicker">
+Datos · OLAP
+</p>
+<p class="portada-titulo">
+OLAP, data warehouse<br>y data lake
+</p>
+<p class="portada-caso">
+Del sistema operativo al análisis
+</p>
+<div class="portada-capas">
+<p>
+<span>Lake</span>Historia y detalle
+</p>
+<p>
+<span>Warehouse</span>Estrella de negocio
+</p>
+<p>
+<span>OLAP</span>Consulta y BI
+</p>
+</div>
+</div>
+<div class="portada-cuerpo">
+<p class="portada-autor">
+<span>Autor</span>Marlon Figueroa
+</p>
+<p class="portada-lead">
+Cómo usar OLAP para diseñar un data warehouse y un data lake: diferencia
+con OLTP, esquemas en estrella y en copo de nieve, capas del lake y el
+camino de creación de cada pieza.
+</p>
+<ul class="portada-lista">
+<li>
+OLTP frente a OLAP
+</li>
+<li>
+Estrella y copo de nieve
+</li>
+<li>
+Lake medallón y warehouse de consumo
+</li>
+</ul>
+<p class="portada-nota">
+Documento didáctico. El sistema de pedidos y los nombres de tabla son
+ficticios.
+</p>
+</div>
+</section>
+<h1 id="olap-para-data-warehouse-y-data-lake">OLAP para data warehouse y
+data lake</h1>
+<p><strong>OLAP</strong> (procesamiento analítico en línea) es la forma
+de consultar datos para responder preguntas de negocio: cuánto se
+vendió, en qué zona, con qué producto, comparado con el mes anterior. No
+registra el pedido. Lee historia ya ocurrida y la agrega.</p>
+<p>Este texto cubre qué es OLAP, en qué se distingue de OLTP, cómo se
+crea un <strong>data warehouse</strong> dimensional y cómo se crea un
+<strong>data lake</strong> que alimente ese almacén. El hilo conductor
+es el mismo sistema de pedidos de la guía de modelado ER. La migración
+concreta en Azure, con ADF y elastic pool, está en la guía medallón.
+Quedan fuera el tuning de un motor columnar concreto, el diseño de un
+cubo propietario y el gobierno corporativo completo.</p>
+<h2 id="cómo-usar-esta-guía">Cómo usar esta guía</h2>
+<p>Orden recomendado:</p>
+<ol type="1">
+<li>OLTP y OLAP: dos cargas, dos modelos.</li>
+<li>Qué es un data warehouse y qué es un data lake.</li>
+<li>El flujo que une origen, lake, warehouse y consumo.</li>
+<li>El modelo dimensional: estrella y copo de nieve.</li>
+<li>Cómo crear el warehouse y cómo crear el lake.</li>
+<li>Carga, calidad, consumo y antipatrones.</li>
+<li>Glosario.</li>
+</ol>
+<h2 id="oltp-y-olap">OLTP y OLAP</h2>
+<p>Un sistema <strong>OLTP</strong> atiende transacciones: alta de un
+pedido, cobro, cambio de stock. Escribe filas concretas, con integridad
+inmediata. El modelo habitual es relacional normalizado, el de la guía
+ER.</p>
+<p>Un sistema <strong>OLAP</strong> atiende análisis: sumas, cortes por
+dimensión, series de tiempo, comparaciones. Lee muchas filas y devuelve
+pocos números. El modelo habitual es dimensional: hechos y dimensiones,
+desnormalizados a propósito.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>OLTP</th>
+<th>OLAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Qué acaba de pasar?</td>
+<td>Registrar el pedido 9001.</td>
+<td>No es su trabajo.</td>
+</tr>
+<tr>
+<td>¿Cuánto vendimos en marzo?</td>
+<td>Recorrería el operativo y lo frenaría.</td>
+<td>Suma el hecho de venta por mes.</td>
+</tr>
+<tr>
+<td>Modelo</td>
+<td>3NF, PK, FK, pocas columnas por tabla.</td>
+<td>Estrella, claves sustitutas, dimensiones anchas.</td>
+</tr>
+<tr>
+<td>Escritura</td>
+<td>Muchas, cortas, concurrentes.</td>
+<td>Cargas por lote o micro-lote.</td>
+</tr>
+<tr>
+<td>Lectura</td>
+<td>Por clave: un cliente, un pedido.</td>
+<td>Por rango: un mes, una zona, una categoría.</td>
+</tr>
+<tr>
+<td>Historia</td>
+<td>El estado actual, a veces con auditoría.</td>
+<td>El estado en cada momento que importa al análisis.</td>
+</tr>
+</tbody>
+</table>
+<p>Mezclar las dos cargas en la misma base normalizada obliga al reporte
+a reconstruir el negocio con muchos <code>JOIN</code> y compite con el
+cajero que cobra. OLAP pide una copia preparada para leer.</p>
+<p>Hay tres motores clásicos de OLAP. <strong>ROLAP</strong> calcula
+sobre tablas relacionales. <strong>MOLAP</strong> guarda cubos
+preagregados. <strong>HOLAP</strong> combina ambos. En un warehouse SQL
+actual, el consumo más frecuente es ROLAP: la herramienta de BI lanza
+SQL contra la estrella. El cubo sigue existiendo en algunas plataformas,
+pero el contrato de datos sigue siendo el modelo dimensional.</p>
+<h2 id="data-warehouse-y-data-lake">Data warehouse y data lake</h2>
+<p>Un <strong>data warehouse</strong> es un almacén orientado al
+análisis. Integra fuentes, guarda historia y publica un modelo estable
+para BI. El negocio pregunta con nombres acordados: cliente, producto,
+fecha, importe. El warehouse responde con esas mismas palabras.</p>
+<p>Un <strong>data lake</strong> es un repositorio que guarda datos en
+su forma original o poco transformada: CSV, JSON, Parquet, logs, CDC.
+Prioriza conservar el detalle y poder reprocesar. El esquema se aplica
+al leer, no siempre al escribir.</p>
+<p>Un <strong>lakehouse</strong> junta las dos ideas: archivos abiertos
+en el lake, con tablas, transacciones y un modelo de consumo encima. En
+esta guía el lake guarda Bronze y Silver; el warehouse publica Gold. Esa
+separación basta para diseñar. El lakehouse es una implementación
+posible de esa misma idea, no un tercer problema distinto.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Pregunta que responde</th>
+<th>Contenido típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data lake</td>
+<td>¿Qué llegó y cómo lo dejo usable sin perder el original?</td>
+<td>Archivos, particiones, Bronze y Silver.</td>
+</tr>
+<tr>
+<td>Data warehouse</td>
+<td>¿Qué mide el negocio y con qué ejes?</td>
+<td>Hechos, dimensiones, agregados Gold.</td>
+</tr>
+<tr>
+<td>Capa OLAP</td>
+<td>¿Cómo corto, filtro y comparo esas medidas?</td>
+<td>Cubos, modelos semánticos, SQL de BI.</td>
+</tr>
+</tbody>
+</table>
+<p>El lake no sustituye al warehouse. Un analista puede explorar Silver.
+Un tablero de dirección necesita Gold: grano fijo, dimensiones conformes
+y cifras que no cambian de definición entre reportes.</p>
+<h2 id="flujo-de-creación">Flujo de creación</h2>
+<p>El camino habitual, reducido a este tema, es este:</p>
+<ol type="1">
+<li>Los sistemas OLTP producen pedidos, clientes y productos.</li>
+<li>Una zona de <strong>landing</strong> recibe archivos o cambios
+(CDC).</li>
+<li>El lake guarda <strong>Bronze</strong> inmutable, con linaje.</li>
+<li><strong>Silver</strong> limpia, tipa y conforma claves.</li>
+<li>El warehouse carga <strong>Gold</strong> en estrella.</li>
+<li>OLAP consume Gold. Ciencia de datos puede leer Silver.</li>
+</ol>
+<figure class="apaisada">
+<img role="img" aria-label="Flujo desde sistemas OLTP hasta el consumo OLAP" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyIgaGVpZ2h0PSI0MzguNzVweCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSIgc3R5bGU9IndpZHRoOjE0MDFweDtoZWlnaHQ6NDM4cHg7YmFja2dyb3VuZDojRkZGRkZGOyIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIwIDAgMTQwMSA0MzgiIHdpZHRoPSIxNDAxLjU2MjVweCIgem9vbUFuZFBhbj0ibWFnbmlmeSI+PHRpdGxlPkZsdWpvIE9MQVAgJiMxODM7IGRlbCBzaXN0ZW1hIG9wZXJhdGl2byBhbCBjb25zdW1vPC90aXRsZT48ZGVmcy8+PGc+PHRleHQgZmlsbD0iIzIzMkYzRSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIxLjY2NjciIGZvbnQtd2VpZ2h0PSJib2xkIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjQ4NS4xODMxIiB4PSI0NDguOTQyNSIgeT0iNDQuNjk4MSI+Rmx1am8gT0xBUCAmIzE4MzsgZGVsIHNpc3RlbWEgb3BlcmF0aXZvIGFsIGNvbnN1bW88L3RleHQ+PCEtLWNsdXN0ZXIgRGF0YSBsYWtlLS0+PGcgaWQ9ImNsdXN0ZXJfRGF0YSBsYWtlIj48cGF0aCBkPSJNNDgzLjE5MzgsMTA5LjQ4MjMgTDU3OS40NjI2LDEwOS40ODIzIEE4LjEyNSw4LjEyNSAwIDAgMSA1ODQuODc5MiwxMTQuODk4OSBMNTk0LjM1ODQsMTU5LjUxNyBMOTI5Ljk2MDQsMTU5LjUxNyBBNS40MTY3LDUuNDE2NyAwIDAgMSA5MzUuMzc3MSwxNjQuOTMzNyBMOTM1LjM3NzEsMjgxLjQ2MTQgQTUuNDE2Nyw1LjQxNjcgMCAwIDEgOTI5Ljk2MDQsMjg2Ljg3ODEgTDQ4My4xOTM4LDI4Ni44NzgxIEE1LjQxNjcsNS40MTY3IDAgMCAxIDQ3Ny43NzcxLDI4MS40NjE0IEw0NzcuNzc3MSwxMTQuODk4OSBBNS40MTY3LDUuNDE2NyAwIDAgMSA0ODMuMTkzOCwxMDkuNDgyMyAiIGZpbGw9IiNGQkY4RkYiIHN0eWxlPSJzdHJva2U6IzhDNEZGRjtzdHJva2Utd2lkdGg6Mi4wMzEzOyIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzhDNEZGRjtzdHJva2Utd2lkdGg6Mi4wMzEzOyIgeDE9IjQ3Ny43NzcxIiB4Mj0iNTk0LjM1ODQiIHkxPSIxNTkuNTE3IiB5Mj0iMTU5LjUxNyIvPjx0ZXh0IGZpbGw9IiMyMzJGM0UiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBmb250LXdlaWdodD0iYm9sZCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI3Ny4zMTA1IiB4PSI0OTQuMDI3MSIgeT0iMTM5LjUzNjQiPkRhdGEgbGFrZTwvdGV4dD48L2c+PCEtLWVudGl0eSBicm9uemUtLT48ZyBpZD0iZWxlbV9icm9uemUiPjxyZWN0IGZpbGw9IiNGNEY3RkEiIGhlaWdodD0iODkuMjM2MSIgcng9IjUuNDE2NyIgcnk9IjUuNDE2NyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjY3NzE7IiB3aWR0aD0iMTcyLjA1NjUiIHg9IjQ5OS40NDM4IiB5PSIxNzUuOTA0MSIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjU1Ljc3OCIgeD0iNTIzLjgxODgiIHk9IjIxNi43OTE2Ij5Ccm9uemU8L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTIzLjMwNjUiIHg9IjUyMy44MTg4IiB5PSIyMzcuMDM0NyI+Y3J1ZG8gY29uIGxpbmFqZTwvdGV4dD48L2c+PCEtLWVudGl0eSBzaWx2ZXItLT48ZyBpZD0iZWxlbV9zaWx2ZXIiPjxyZWN0IGZpbGw9IiNGNEY3RkEiIGhlaWdodD0iODkuMjM2MSIgcng9IjUuNDE2NyIgcnk9IjUuNDE2NyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjY3NzE7IiB3aWR0aD0iMTg2LjY5NTEiIHg9IjcyNy4wMjUiIHk9IjE3NS45MDQxIi8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNDQuMDE5IiB4PSI3NTEuNCIgeT0iMjE2Ljc5MTYiPlNpbHZlcjwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMzcuOTQ1MSIgeD0iNzUxLjQiIHk9IjIzNy4wMzQ3Ij5saW1waW8geSBjb25mb3JtZTwvdGV4dD48L2c+PCEtLWVudGl0eSBvbHRwLS0+PGcgaWQ9ImVsZW1fb2x0cCI+PHJlY3QgZmlsbD0iI0Y0RjdGQSIgaGVpZ2h0PSIxMDkuNDc5MiIgcng9IjUuNDE2NyIgcnk9IjUuNDE2NyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjY3NzE7IiB3aWR0aD0iMTkxLjY0NjMiIHg9IjkuNDc5MiIgeT0iMTY1Ljc4ODUiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMjMuMjYzNSIgeD0iMzMuODU0MiIgeT0iMjA2LjY3NiI+U2lzdGVtYXMgT0xUUDwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxNDIuODk2MyIgeD0iMzMuODU0MiIgeT0iMjI2LjkxOTEiPnBlZGlkb3MsIGNhdCYjMjI1O2xvZ28sPC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjU5LjY4OTEiIHg9IjMzLjg1NDIiIHk9IjI0Ny4xNjIyIj5jbGllbnRlczwvdGV4dD48L2c+PCEtLWVudGl0eSBsYW5kaW5nLS0+PGcgaWQ9ImVsZW1fbGFuZGluZyI+PHJlY3QgZmlsbD0iI0Y0RjdGQSIgaGVpZ2h0PSI4OS4yMzYxIiByeD0iNS40MTY3IiByeT0iNS40MTY3IiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNjc3MTsiIHdpZHRoPSIxNzEuMDI1IiB4PSIyNTYuNjQxNyIgeT0iMTc1LjkwNDEiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI2Mi42NTQ3IiB4PSIyODEuMDE2NyIgeT0iMjE2Ljc5MTYiPkxhbmRpbmc8L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTIyLjI3NSIgeD0iMjgxLjAxNjciIHk9IjIzNy4wMzQ3Ij5hcmNoaXZvcyB5IENEQzwvdGV4dD48L2c+PCEtLWVudGl0eSBkdy0tPjxnIGlkPSJlbGVtX2R3Ij48cGF0aCBkPSJNOTg1LjQ4MTMsOTYuNjg1NCBDOTg1LjQ4MTMsODMuMTQzNyAxMDczLjk1NSw4My4xNDM3IDEwNzMuOTU1LDgzLjE0MzcgQzEwNzMuOTU1LDgzLjE0MzcgMTE2Mi40Mjg4LDgzLjE0MzcgMTE2Mi40Mjg4LDk2LjY4NTQgTDExNjIuNDI4OCwxNzEuMDI1NyBDMTE2Mi40Mjg4LDE4NC41Njc0IDEwNzMuOTU1LDE4NC41Njc0IDEwNzMuOTU1LDE4NC41Njc0IEMxMDczLjk1NSwxODQuNTY3NCA5ODUuNDgxMywxODQuNTY3NCA5ODUuNDgxMywxNzEuMDI1NyBMOTg1LjQ4MTMsOTYuNjg1NCAiIGZpbGw9IiNGM0Y0RkIiIHN0eWxlPSJzdHJva2U6IzNCNDhDQztzdHJva2Utd2lkdGg6MC42NzcxOyIvPjxwYXRoIGQ9Ik05ODUuNDgxMyw5Ni42ODU0IEM5ODUuNDgxMywxMTAuMjI3MSAxMDczLjk1NSwxMTAuMjI3MSAxMDczLjk1NSwxMTAuMjI3MSBDMTA3My45NTUsMTEwLjIyNzEgMTE2Mi40Mjg4LDExMC4yMjcxIDExNjIuNDI4OCw5Ni42ODU0ICIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojM0I0OENDO3N0cm9rZS13aWR0aDowLjY3NzE7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTI4LjE5NzUiIHg9IjEwMDkuODU2MyIgeT0iMTQyLjk4OTYiPkRhdGEgd2FyZWhvdXNlPC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjEyMy4yOTc5IiB4PSIxMDA5Ljg1NjMiIHk9IjE2My4yMzI2Ij5Hb2xkIGVuIGVzdHJlbGxhPC90ZXh0PjwvZz48IS0tZW50aXR5IG9sYXAtLT48ZyBpZD0iZWxlbV9vbGFwIj48cmVjdCBmaWxsPSIjRjRGN0ZBIiBoZWlnaHQ9Ijg5LjIzNjEiIHJ4PSI1LjQxNjciIHJ5PSI1LjQxNjciIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC42NzcxOyIgd2lkdGg9IjE3NS45NTA0IiB4PSIxMjE3Ljk1MSIgeT0iMTk3LjU3MDgiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMjcuMjAwNCIgeD0iMTI0Mi4zMjYiIHk9IjIzOC40NTgzIj5Db25zdW1vIE9MQVA8L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTE4LjM5ODMiIHg9IjEyNDIuMzI2IiB5PSIyNTguNzAxNCI+QkksIFNRTCwgY3Vib3M8L3RleHQ+PC9nPjwhLS1saW5rIG9sdHAgdG8gbGFuZGluZy0tPjxnIGlkPSJsaW5rX29sdHBfbGFuZGluZyI+PHBhdGggZD0iTTIwMS4yMTU2LDIyMC41MjM5IEMyMTkuMzc1LDIyMC41MjM5IDIzMC4xNDA2LDIyMC41MjM5IDI0Ny45NjE1LDIyMC41MjM5ICIgZmlsbD0ibm9uZSIgaWQ9Im9sdHAtdG8tbGFuZGluZyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7Ii8+PHBvbHlnb24gZmlsbD0iIzIzMkYzRSIgcG9pbnRzPSIyNTYuMDg2NSwyMjAuNTIzOSwyNDMuODk5LDIxNS4xMDczLDI0OS4zMTU2LDIyMC41MjM5LDI0My44OTksMjI1Ljk0MDYsMjU2LjA4NjUsMjIwLjUyMzkiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIvPjwvZz48IS0tbGluayBsYW5kaW5nIHRvIGJyb256ZS0tPjxnIGlkPSJsaW5rX2xhbmRpbmdfYnJvbnplIj48cGF0aCBkPSJNNDI4LjMzNjUsMjIwLjUyMzkgQzQ1MS4yMDgzLDIyMC41MjM5IDQ2Ny44MjQsMjIwLjUyMzkgNDkwLjcwOTQsMjIwLjUyMzkgIiBmaWxsPSJub25lIiBpZD0ibGFuZGluZy10by1icm9uemUiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIvPjxwb2x5Z29uIGZpbGw9IiMyMzJGM0UiIHBvaW50cz0iNDk4LjgzNDQsMjIwLjUyMzksNDg2LjY0NjksMjE1LjEwNzMsNDkyLjA2MzUsMjIwLjUyMzksNDg2LjY0NjksMjI1Ljk0MDYsNDk4LjgzNDQsMjIwLjUyMzkiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIvPjwvZz48IS0tbGluayBicm9uemUgdG8gc2lsdmVyLS0+PGcgaWQ9ImxpbmtfYnJvbnplX3NpbHZlciI+PHBhdGggZD0iTTY3MS45NjQ2LDIyMC41MjM5IEM2ODkuNjkwNiwyMjAuNTIzOSA3MDAuMzQ3OSwyMjAuNTIzOSA3MTguMzMxMywyMjAuNTIzOSAiIGZpbGw9Im5vbmUiIGlkPSJicm9uemUtdG8tc2lsdmVyIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiLz48cG9seWdvbiBmaWxsPSIjMjMyRjNFIiBwb2ludHM9IjcyNi40NTYzLDIyMC41MjM5LDcxNC4yNjg4LDIxNS4xMDczLDcxOS42ODU0LDIyMC41MjM5LDcxNC4yNjg4LDIyNS45NDA2LDcyNi40NTYzLDIyMC41MjM5IiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiLz48L2c+PCEtLWxpbmsgc2lsdmVyIHRvIGR3LS0+PGcgaWQ9Imxpbmtfc2lsdmVyX2R3Ij48cGF0aCBkPSJNOTE0LjA3NiwxODguNjE5OCBDOTM3LjI1OTQsMTgwLjYwMzEgOTU0LjQwMDgsMTc0LjY4MiA5NzcuMzUzOSwxNjYuNzYwMSAiIGZpbGw9Im5vbmUiIGlkPSJzaWx2ZXItdG8tZHciIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIvPjxwb2x5Z29uIGZpbGw9IiMyMzJGM0UiIHBvaW50cz0iOTg1LjAzNDQsMTY0LjEwOTMsOTcxLjc0NjUsMTYyLjk2NTIsOTc4LjYzNCwxNjYuMzE4Myw5NzUuMjgwOSwxNzMuMjA1OCw5ODUuMDM0NCwxNjQuMTA5MyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7Ii8+PC9nPjwhLS1saW5rIGR3IHRvIG9sYXAtLT48ZyBpZD0ibGlua19kd19vbGFwIj48cGF0aCBkPSJNMTE2Mi42NDY5LDE3NS4xMTg3IEMxMTgwLjYxNjcsMTgzLjYwOTMgMTE5Mi4xODkxLDE4OS4wNzM2IDEyMTAuMTQ1NCwxOTcuNTY0MyAiIGZpbGw9Im5vbmUiIGlkPSJkdy10by1vbGFwIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiLz48cG9seWdvbiBmaWxsPSIjMjMyRjNFIiBwb2ludHM9IjEyMTcuNDkwNiwyMDEuMDM3NSwxMjA4Ljc4ODIsMTkwLjkzMDgsMTIxMS4zNjk2LDE5OC4xNDMxLDEyMDQuMTU3MywyMDAuNzI0NSwxMjE3LjQ5MDYsMjAxLjAzNzUiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIvPjwvZz48IS0tbGluayBzaWx2ZXIgdG8gb2xhcC0tPjxnIGlkPSJsaW5rX3NpbHZlcl9vbGFwIj48cGF0aCBkPSJNOTE0LjA4OTYsMjM3LjYxMzUgQzkzNy4zMTM1LDI0MS4yMDIxIDk2Mi4yNDM4LDI0NC40Mzg1IDk4NS40ODEzLDI0Ni4yNTMxIEMxMDYzLjg4NzUsMjUyLjM3MzkgMTA4My43OTM4LDI0Ny4zNzcxIDExNjIuNDMwMiwyNDYuMjUzMSBDMTE4MC4yMTA0LDI0NS45OTU4IDExOTEuMTAwOCwyNDUuNzgwNSAxMjA5LjI2MDIsMjQ1LjI5MyAiIGZpbGw9Im5vbmUiIGlkPSJzaWx2ZXItdG8tb2xhcCIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7Ii8+PHBvbHlnb24gZmlsbD0iIzIzMkYzRSIgcG9pbnRzPSIxMjE3LjM4MjMsMjQ1LjA3NSwxMjA1LjA1MzgsMjM5Ljk4NzMsMTIxMC42MTM5LDI0NS4yNTY3LDEyMDUuMzQ0NSwyNTAuODE2NywxMjE3LjM4MjMsMjQ1LjA3NSIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7Ii8+PHRleHQgZmlsbD0iIzIzMkYzRSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iOTAuMDMyMiIgeD0iMTAyOS4yNzUiIHk9IjIzMS42MTk4Ij5leHBsb3JhY2kmIzI0MztuPC90ZXh0PjwvZz48cmVjdCBmaWxsPSJub25lIiBoZWlnaHQ9IjEwMC42MDkiIGlkPSJfbGVnZW5kIiByeD0iNS40MTY3IiByeT0iNS40MTY3IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHdpZHRoPSI0MjguMjYwNSIgeD0iNDc3LjQwMzgiIHk9IjMxMS4yNTMxIi8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMjY4LjczMDciIHg9IjQ5NS4wMDgiIHk9IjM0Ni42NCI+RWwgbGFrZSBndWFyZGEgaGlzdG9yaWEgeSBkZXRhbGxlLjwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIzNzAuOTgzNSIgeD0iNDk1LjAwOCIgeT0iMzY4LjQ0MDIiPkVsIHdhcmVob3VzZSBwdWJsaWNhIGVsIG1vZGVsbyBkZSBuZWdvY2lvLjwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIzOTMuMDUyMiIgeD0iNDk1LjAwOCIgeT0iMzkwLjI0MDQiPk9MQVAgbGVlIEdvbGQ7IFNpbHZlciBzaXJ2ZSBhIGNpZW5jaWEgZGUgZGF0b3MuPC90ZXh0PjwhLS1TUkM9W0xMOURabkNuM0J0ZEx2WVVrbktCNzVPVzhSNVRHNFlMQTJoN2tOV0l4cEhSSm5tYmNQT0Z5TUZ1M0hvdWl0eUNKd1F4Y1pyYnZqYi1WZHhzQ255aTN1dzBTbDRpZ3BacVI4ZWxKRjIxWHBrMXB2anRNX1p0NW5tblA5eUJ6R1dJQU03bkhtNWFpMUJvcThqWGtZckcxOUJseldNU0pzSUJiczNvbU9VODJOam1xU0Ziby1TcDk4WVpKMTVVTkN0MFhFNG1XZ19jY0xqcXBlU0VoZW1QWUo1cWdkMm5jbUhiTFZicnN1SDhwWmw5SXgxT3hkLXBUQjlpVDNuRmVMMVVXRU85YnBXZHM2ME9RUGswb1V2cmUwcFZPTnNwaGhheW5PbzlRMF9PUVZPRDViSnVHMGx1UUcxY0ZEVDltV19JUGNibUNiZTJ4MEZVS0lMZ1FfMWZtU3hwYUw4SnNGVkhZdFJMY2JqOV9MSUhRekp5Q2lQZm9uUnBHX0NKOWpoQmFCTkxIczQ3NUNSNTlNQjZNa1hFeS1kTXFzaGczZmptX01hOWtveVJUTVRldlM0RVpDUUNmaTM1blRsN1lTemxuU3hZZndTWVB0N0pLbjdqd2F4cmduQkU4a0NfbDBSdzViYUlNZF9fOW5ZemI4dzJXclBBYUx2alVTX0xMRVc2SjB2WGhxa0x2NTVEU0xJR2NMUEpxa0ZtNDhVTWxLTkdjLXByWDVXcTRtOXJPaHNDb1ZMZWNHWDZhengwUEJPQUpxUzIxQWk3T1BMVlF6SFVvSWtaU1lQSHZaeTBdLS0+PC9nPjwvc3ZnPg==" alt="Flujo desde sistemas OLTP hasta el consumo OLAP">
+<figcaption>
+Figura 1. Flujo OLAP. Landing recibe; el lake conserva y limpia; el
+warehouse publica la estrella. Fuente editable:
+<code>diagramas/uml/olap-flujo.puml</code>.
+</figcaption>
+</figure>
+<p><strong>ETL</strong> extrae, transforma y carga: la transformación
+ocurre antes de entrar al almacén de consumo. <strong>ELT</strong>
+extrae, carga y transforma: el dato aterriza primero y el motor de
+destino aplica las reglas. En un lake, ELT es habitual: Bronze guarda lo
+llegado y Silver o Gold transforman después. En un warehouse clásico,
+ETL sigue siendo válido cuando el origen no debe verse crudo.</p>
+<p>La carga puede ser <strong>completa</strong> (se reemplaza el corte)
+o <strong>incremental</strong> (solo lo nuevo o cambiado). La
+incremental pide una marca de agua: fecha de modificación,
+<code>batch_id</code> o LSN del CDC. Sin esa marca, cada corrida duplica
+o pierde filas.</p>
+<h2 id="modelo-dimensional">Modelo dimensional</h2>
+<p>Kimball organiza el warehouse en <strong>hechos</strong> y
+<strong>dimensiones</strong>. El hecho es el evento medible. La
+dimensión es el eje por el que se corta ese evento.</p>
+<p>El <strong>grano</strong> es la pregunta más importante del hecho:
+¿qué representa una fila? En el caso de pedidos, una fila de
+<code>hecho_venta</code> es una línea de pedido. No es el pedido entero,
+porque un pedido mezcla productos. No es el producto, porque el producto
+no es el evento de venta.</p>
+<p>Las medidas del hecho son numéricas y, cuando se puede,
+<strong>aditivas</strong>: <code>cantidad</code>, <code>importe</code>,
+<code>costo</code> se pueden sumar por cualquier dimensión. Un
+porcentaje o un precio unitario no se suman: se recalculan.</p>
+<p>Las dimensiones llevan atributos descriptivos. <code>dim_fecha</code>
+tiene año, mes y día de la semana. <code>dim_producto</code> tiene
+categoría. El analista filtra por esos atributos; no necesita conocer el
+<code>sku</code> interno del OLTP.</p>
+<p>La <strong>clave sustituta</strong> (<code>sk_*</code>) aísla el
+warehouse del identificador operativo. Si el origen reutiliza un
+<code>id_cliente</code> o cambia de sistema, la dimensión puede
+conservar su propia clave y el hecho no se reescribe.</p>
+<p>El mismo hecho admite dos formas de dibujar las dimensiones:
+<strong>estrella</strong> y <strong>copo de nieve</strong>. Las dos
+sirven a OLAP. Cambia cuántas tablas hay que unir para llegar a un
+atributo.</p>
+<h3 id="esquema-en-estrella">Esquema en estrella</h3>
+<p>En la <strong>estrella</strong>, cada dimensión es una sola tabla
+ancha. <code>dim_producto</code> guarda <code>sku</code>,
+<code>descripcion</code>, <code>categoria</code> y <code>familia</code>
+juntos. <code>dim_ciudad</code> guarda <code>ciudad</code> y
+<code>zona_envio</code> juntos. El hecho solo conoce las claves
+sustitutas de esas tablas.</p>
+<p>La jerarquía queda dentro de la dimensión. Para pasar de producto a
+categoría, o de ciudad a zona, no hace falta otra tabla. El SQL de BI
+une el hecho con cuatro dimensiones y agrupa.</p>
+<figure class="apaisada">
+<img role="img" aria-label="Esquema en estrella del hecho de venta" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyIgaGVpZ2h0PSIxMzgxLjA0MTdweCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSIgc3R5bGU9IndpZHRoOjk5M3B4O2hlaWdodDoxMzgxcHg7YmFja2dyb3VuZDojRkZGRkZGOyIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIwIDAgOTkzIDEzODEiIHdpZHRoPSI5OTMuMTI1cHgiIHpvb21BbmRQYW49Im1hZ25pZnkiPjx0aXRsZT5Fc3F1ZW1hIGVuIGVzdHJlbGxhICYjMTgzOyBoZWNobyBkZSB2ZW50YTwvdGl0bGU+PGRlZnMvPjxnPjx0ZXh0IGZpbGw9IiMyMzJGM0UiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMy4zMzMzIiBmb250LXdlaWdodD0iYm9sZCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI0MTYuMjYzIiB4PSIyNzguNzUwOCIgeT0iNDguMTM2NCI+RXNxdWVtYSBlbiBlc3RyZWxsYSAmIzE4MzsgaGVjaG8gZGUgdmVudGE8L3RleHQ+PCEtLWNsYXNzIGRpbV9mZWNoYS0tPjxnIGlkPSJlbGVtX2RpbV9mZWNoYSI+PHJlY3QgY29kZUxpbmU9IjE4IiBmaWxsPSIjRjRGN0ZBIiBoZWlnaHQ9IjMwOC43MTgxIiBpZD0iZGltX2ZlY2hhIiByeD0iNS44MzMzIiByeT0iNS44MzMzIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNzI5MjsiIHdpZHRoPSIxODcuMzE2MSIgeD0iMzkzLjU4OTYiIHk9IjkwLjk5NzciLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI4Ny40Njk0IiB4PSI0NDMuNTEyOSIgeT0iMTI3LjczODciPmRpbV9mZWNoYTwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNzI5MjsiIHgxPSIzOTUuMDQ3OSIgeDI9IjU3OS40NDczIiB5MT0iMTUwLjcxNDYiIHkyPSIxNTAuNzE0NiIvPjxlbGxpcHNlIGN4PSI0MDkuNjMxMiIgY3k9IjE4MS4zMDIyIiBmaWxsPSIjMDAwMDAwIiByeD0iNC4zNzUiIHJ5PSI0LjM3NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTI3LjUyNDQiIHg9IjQzMi45NjQ2IiB5PSIxODUuOTk3MyI+c2tfZmVjaGEgJiMxNzE7UEsmIzE4Nzs8L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iMzk1LjA0NzkiIHgyPSI1NzkuNDQ3MyIgeTE9IjIwNy41MTQ5IiB5Mj0iMjA3LjUxNDkiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI0Ni4zNzc2IiB4PSI0MTQuMDA2MiIgeT0iMjQyLjc5NzUiPmZlY2hhPC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjM1Ljg0MzEiIHg9IjQxNC4wMDYyIiB5PSIyODcuOTMxMSI+YW5pbzwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIzNS44MTUzIiB4PSI0MTQuMDA2MiIgeT0iMzMzLjA2NDciPm1lczwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMDMuMjg5NiIgeD0iNDE0LjAwNjIiIHk9IjM3OC4xOTgyIj5kaWFfc2VtYW5hPC90ZXh0PjwvZz48IS0tY2xhc3MgZGltX2NsaWVudGUtLT48ZyBpZD0iZWxlbV9kaW1fY2xpZW50ZSI+PHJlY3QgY29kZUxpbmU9IjI3IiBmaWxsPSIjRjRGN0ZBIiBoZWlnaHQ9IjI2My41ODQ1IiBpZD0iZGltX2NsaWVudGUiIHJ4PSI1LjgzMzMiIHJ5PSI1LjgzMzMiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC43MjkyOyIgd2lkdGg9IjE5NS43Mzk5IiB4PSIxMC4yMDgzIiB5PSI1NjcuOTYwMiIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9Ijk1Ljg5MzIiIHg9IjYwLjEzMTciIHk9IjYwNC43MDEyIj5kaW1fY2xpZW50ZTwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNzI5MjsiIHgxPSIxMS42NjY3IiB4Mj0iMjA0LjQ4OTkiIHkxPSI2MjcuNjc3MSIgeTI9IjYyNy42NzcxIi8+PGVsbGlwc2UgY3g9IjI2LjI1IiBjeT0iNjU4LjI2NDciIGZpbGw9IiMwMDAwMDAiIHJ4PSI0LjM3NSIgcnk9IjQuMzc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMzUuOTQ4MyIgeD0iNDkuNTgzMyIgeT0iNjYyLjk1OTgiPnNrX2NsaWVudGUgJiMxNzE7UEsmIzE4Nzs8L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iMTEuNjY2NyIgeDI9IjIwNC40ODk5IiB5MT0iNjg0LjQ3NzQiIHkyPSI2ODQuNDc3NCIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjgwLjEwMDgiIHg9IjMwLjYyNSIgeT0iNzE5Ljc2Ij5pZF9jbGllbnRlPC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjY0LjI4MDYiIHg9IjMwLjYyNSIgeT0iNzY0Ljg5MzYiPm5vbWJyZTwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI4My4yNTc0IiB4PSIzMC42MjUiIHk9IjgxMC4wMjcyIj5zZWdtZW50bzwvdGV4dD48L2c+PCEtLWNsYXNzIGhlY2hvLS0+PGcgaWQ9ImVsZW1faGVjaG8iPjxyZWN0IGNvZGVMaW5lPSIzNSIgZmlsbD0iI0ZCRjhGRiIgaGVpZ2h0PSI1MDAuOTE5IiBpZD0iaGVjaG8iIHJ4PSI1LjgzMzMiIHJ5PSI1LjgzMzMiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC43MjkyOyIgd2lkdGg9IjIxMy42NTIyIiB4PSIzODAuNDIwOCIgeT0iNDQ5LjI5NTYiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMDguNTc1MyIgeD0iNDMyLjk1OTMiIHk9IjQ4Ni4wMzY3Ij5oZWNob192ZW50YTwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNzI5MjsiIHgxPSIzODEuODc5MiIgeDI9IjU5Mi42MTQ3IiB5MT0iNTA5LjAxMjUiIHkyPSI1MDkuMDEyNSIvPjxlbGxpcHNlIGN4PSIzOTYuNDYyNSIgY3k9IjUzOS42MDAyIiBmaWxsPSIjMDAwMDAwIiByeD0iNC4zNzUiIHJ5PSI0LjM3NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTMzLjg3NDciIHg9IjQxOS43OTU4IiB5PSI1NDQuMjk1MiI+aWRfcGVkaWRvICYjMTcxO1BLJiMxODc7PC90ZXh0PjxlbGxpcHNlIGN4PSIzOTYuNDYyNSIgY3k9IjU4NC43MzM3IiBmaWxsPSIjMDAwMDAwIiByeD0iNC4zNzUiIHJ5PSI0LjM3NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTM5LjEyMzQiIHg9IjQxOS43OTU4IiB5PSI1ODkuNDI4OCI+bnVtX2xpbmVhICYjMTcxO1BLJiMxODc7PC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjM4MS44NzkyIiB4Mj0iNTkyLjYxNDciIHkxPSI2MTAuOTQ2MyIgeTI9IjYxMC45NDYzIi8+PGVsbGlwc2UgY3g9IjM5Ni40NjI1IiBjeT0iNjQxLjUzMzkiIGZpbGw9IiMwMDAwMDAiIHJ4PSI0LjM3NSIgcnk9IjQuMzc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMjYuNDU5OSIgeD0iNDE5Ljc5NTgiIHk9IjY0Ni4yMjkiPnNrX2ZlY2hhICYjMTcxO0ZLJiMxODc7PC90ZXh0PjxlbGxpcHNlIGN4PSIzOTYuNDYyNSIgY3k9IjY4Ni42Njc1IiBmaWxsPSIjMDAwMDAwIiByeD0iNC4zNzUiIHJ5PSI0LjM3NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTM0Ljg4MzciIHg9IjQxOS43OTU4IiB5PSI2OTEuMzYyNiI+c2tfY2xpZW50ZSAmIzE3MTtGSyYjMTg3OzwvdGV4dD48ZWxsaXBzZSBjeD0iMzk2LjQ2MjUiIGN5PSI3MzEuODAxMSIgZmlsbD0iIzAwMDAwMCIgcng9IjQuMzc1IiByeT0iNC4zNzUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS40NTgzOyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjE1My44NjA2IiB4PSI0MTkuNzk1OCIgeT0iNzM2LjQ5NjIiPnNrX3Byb2R1Y3RvICYjMTcxO0ZLJiMxODc7PC90ZXh0PjxlbGxpcHNlIGN4PSIzOTYuNDYyNSIgY3k9Ijc3Ni45MzQ2IiBmaWxsPSIjMDAwMDAwIiByeD0iNC4zNzUiIHJ5PSI0LjM3NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTM1Ljk0ODMiIHg9IjQxOS43OTU4IiB5PSI3ODEuNjI5NyI+c2tfY2l1ZGFkICYjMTcxO0ZLJiMxODc7PC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjM4MS44NzkyIiB4Mj0iNTkyLjYxNDciIHkxPSI4MDMuMTQ3MyIgeTI9IjgwMy4xNDczIi8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNzEuNjc2OSIgeD0iNDAwLjgzNzUiIHk9IjgzOC40MyI+Y2FudGlkYWQ8L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNjMuMjE2IiB4PSI0MDAuODM3NSIgeT0iODgzLjU2MzUiPmltcG9ydGU8L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNDUuMzEzIiB4PSI0MDAuODM3NSIgeT0iOTI4LjY5NzEiPmNvc3RvPC90ZXh0PjwvZz48IS0tY2xhc3MgZGltX3Byb2R1Y3RvLS0+PGcgaWQ9ImVsZW1fZGltX3Byb2R1Y3RvIj48cmVjdCBjb2RlTGluZT0iNDkiIGZpbGw9IiNGNEY3RkEiIGhlaWdodD0iMzA4LjcxODEiIGlkPSJkaW1fcHJvZHVjdG8iIHJ4PSI1LjgzMzMiIHJ5PSI1LjgzMzMiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC43MjkyOyIgd2lkdGg9IjIxNC43MTY4IiB4PSI3NjkuMjU2MyIgeT0iNTQ1LjM5OTgiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMTQuODcwMSIgeD0iODE5LjE3OTYiIHk9IjU4Mi4xNDA4Ij5kaW1fcHJvZHVjdG88L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjcyOTI7IiB4MT0iNzcwLjcxNDYiIHgyPSI5ODIuNTE0NyIgeTE9IjYwNS4xMTY3IiB5Mj0iNjA1LjExNjciLz48ZWxsaXBzZSBjeD0iNzg1LjI5NzkiIGN5PSI2MzUuNzA0MyIgZmlsbD0iIzAwMDAwMCIgcng9IjQuMzc1IiByeT0iNC4zNzUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS40NTgzOyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjE1NC45MjUxIiB4PSI4MDguNjMxMyIgeT0iNjQwLjM5OTQiPnNrX3Byb2R1Y3RvICYjMTcxO1BLJiMxODc7PC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9Ijc3MC43MTQ2IiB4Mj0iOTgyLjUxNDciIHkxPSI2NjEuOTE2OSIgeTI9IjY2MS45MTY5Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMjkuNTAyMSIgeD0iNzg5LjY3MjkiIHk9IjY5Ny4xOTk2Ij5za3U8L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iOTUuODkzMiIgeD0iNzg5LjY3MjkiIHk9Ijc0Mi4zMzMyIj5kZXNjcmlwY2lvbjwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI3Ny45OTAyIiB4PSI3ODkuNjcyOSIgeT0iNzg3LjQ2NjgiPmNhdGVnb3JpYTwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1NC43ODI5IiB4PSI3ODkuNjcyOSIgeT0iODMyLjYwMDMiPmZhbWlsaWE8L3RleHQ+PC9nPjwhLS1jbGFzcyBkaW1fY2l1ZGFkLS0+PGcgaWQ9ImVsZW1fZGltX2NpdWRhZCI+PHJlY3QgY29kZUxpbmU9IjU4IiBmaWxsPSIjRjRGN0ZBIiBoZWlnaHQ9IjIxOC40NTA5IiBpZD0iZGltX2NpdWRhZCIgcng9IjUuODMzMyIgcnk9IjUuODMzMyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjcyOTI7IiB3aWR0aD0iMTk2LjgwNDUiIHg9IjM4OC44MzU0IiB5PSI5OTkuODAxOSIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9Ijk2Ljk1NzgiIHg9IjQzOC43NTg4IiB5PSIxMDM2LjU0MjkiPmRpbV9jaXVkYWQ8L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjcyOTI7IiB4MT0iMzkwLjI5MzgiIHgyPSI1ODQuMTgxNiIgeTE9IjEwNTkuNTE4OCIgeTI9IjEwNTkuNTE4OCIvPjxlbGxpcHNlIGN4PSI0MDQuODc3MSIgY3k9IjEwOTAuMTA2NCIgZmlsbD0iIzAwMDAwMCIgcng9IjQuMzc1IiByeT0iNC4zNzUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS40NTgzOyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjEzNy4wMTI4IiB4PSI0MjguMjEwNCIgeT0iMTA5NC44MDE1Ij5za19jaXVkYWQgJiMxNzE7UEsmIzE4Nzs8L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iMzkwLjI5MzgiIHgyPSI1ODQuMTgxNiIgeTE9IjExMTYuMzE5IiB5Mj0iMTExNi4zMTkiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1NS44NjYiIHg9IjQwOS4yNTIxIiB5PSIxMTUxLjYwMTciPmNpdWRhZDwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI5Ni45NzYzIiB4PSI0MDkuMjUyMSIgeT0iMTE5Ni43MzUzIj56b25hX2VudmlvPC90ZXh0PjwvZz48IS0tbGluayBkaW1fZmVjaGEgdG8gaGVjaG8tLT48IS0tbGluayBkaW1fZmVjaGEgdG8gaGVjaG8tLT48ZyBpZD0ibGlua19kaW1fZmVjaGFfaGVjaG8iPjxwYXRoIGNvZGVMaW5lPSI3MCIgZD0iTTUxOC40NjY3LDQxMS40OTU2IEM1MTguNDY2Nyw0MjcuNDM1MiA1MTguNDY2Nyw0MDYuMDEyMyA1MTguNDY2Nyw0MjIuNjY2NSAiIGZpbGw9Im5vbmUiIGlkPSJkaW1fZmVjaGEtaGVjaG8tMSIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iNTEyLjYzMzMiIHgyPSI1MjQuMyIgeTE9IjQwNS42NjIzIiB5Mj0iNDA1LjY2MjMiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI1MTIuNjMzMyIgeDI9IjUyNC4zIiB5MT0iNDEwLjAzNzMiIHkyPSI0MTAuMDM3MyIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjUxOC40NjY3IiB4Mj0iNTE4LjQ2NjciIHkxPSI0MTEuNDk1NiIgeTI9IjM5OS44MjkiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI1MTguNDY2NyIgeDI9IjUyNy4yMTY3IiB5MT0iNDM3LjI0OTgiIHkyPSI0NDguOTE2NSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjUxOC40NjY3IiB4Mj0iNTA5LjcxNjciIHkxPSI0MzcuMjQ5OCIgeTI9IjQ0OC45MTY1Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iNTE4LjQ2NjciIHgyPSI1MTguNDY2NyIgeTE9IjQzNy4yNDk4IiB5Mj0iNDQ4LjkxNjUiLz48ZWxsaXBzZSBjeD0iNTE4LjQ2NjciIGN5PSI0MjguNDk5OCIgZmlsbD0ibm9uZSIgcng9IjUuODMzMyIgcnk9IjUuODMzMyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PC9nPjwhLS1saW5rIGRpbV9jbGllbnRlIHRvIGhlY2hvLS0+PCEtLWxpbmsgZGltX2NsaWVudGUgdG8gaGVjaG8tLT48ZyBpZD0ibGlua19kaW1fY2xpZW50ZV9oZWNobyI+PHBhdGggY29kZUxpbmU9IjcxIiBkPSJNMjE3Ljg4OTYsNjU1LjMyOSBDMjcxLjIwNjMsNjU1LjMyOSAyOTkuMjkzOCw2NTUuMzI5IDM1My45Mzc1LDY1NS4zMjkgIiBmaWxsPSJub25lIiBpZD0iZGltX2NsaWVudGUtaGVjaG8tMSIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iMjEyLjA1NjIiIHgyPSIyMTIuMDU2MiIgeTE9IjY2MS4xNjIzIiB5Mj0iNjQ5LjQ5NTYiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSIyMTYuNDMxMiIgeDI9IjIxNi40MzEyIiB5MT0iNjYxLjE2MjMiIHkyPSI2NDkuNDk1NiIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjIxNy44ODk2IiB4Mj0iMjA2LjIyMjkiIHkxPSI2NTUuMzI5IiB5Mj0iNjU1LjMyOSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjM2OC41MjA4IiB4Mj0iMzgwLjE4NzUiIHkxPSI2NTUuMzI5IiB5Mj0iNjQ2LjU3OSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjM2OC41MjA4IiB4Mj0iMzgwLjE4NzUiIHkxPSI2NTUuMzI5IiB5Mj0iNjY0LjA3OSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjM2OC41MjA4IiB4Mj0iMzgwLjE4NzUiIHkxPSI2NTUuMzI5IiB5Mj0iNjU1LjMyOSIvPjxlbGxpcHNlIGN4PSIzNTkuNzcwOCIgY3k9IjY1NS4zMjkiIGZpbGw9Im5vbmUiIHJ4PSI1LjgzMzMiIHJ5PSI1LjgzMzMiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIvPjwvZz48IS0tbGluayBoZWNobyB0byBkaW1fcHJvZHVjdG8tLT48IS0tbGluayBkaW1fcHJvZHVjdG8gdG8gaGVjaG8tLT48ZyBpZD0ibGlua19kaW1fcHJvZHVjdG9faGVjaG8iPjxwYXRoIGNvZGVMaW5lPSI3MiIgZD0iTTc1Ny4wMDYzLDY0OC4wMzczIEM3MDIuNzcwOCw2NDguMDM3MyA2NzUuMTUsNjQ4LjAzNzMgNjIwLjk3MjksNjQ4LjAzNzMgIiBmaWxsPSJub25lIiBpZD0iZGltX3Byb2R1Y3RvLWhlY2hvIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI3NjIuODM5NiIgeDI9Ijc2Mi44Mzk2IiB5MT0iNjQyLjIwNCIgeTI9IjY1My44NzA2Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iNzU4LjQ2NDYiIHgyPSI3NTguNDY0NiIgeTE9IjY0Mi4yMDQiIHkyPSI2NTMuODcwNiIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9Ijc1Ny4wMDYzIiB4Mj0iNzY4LjY3MjkiIHkxPSI2NDguMDM3MyIgeTI9IjY0OC4wMzczIi8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iNjA2LjM4OTYiIHgyPSI1OTQuNzIyOSIgeTE9IjY0OC4wMzczIiB5Mj0iNjU2Ljc4NzMiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI2MDYuMzg5NiIgeDI9IjU5NC43MjI5IiB5MT0iNjQ4LjAzNzMiIHkyPSI2MzkuMjg3MyIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjYwNi4zODk2IiB4Mj0iNTk0LjcyMjkiIHkxPSI2NDguMDM3MyIgeTI9IjY0OC4wMzczIi8+PGVsbGlwc2UgY3g9IjYxNS4xMzk2IiBjeT0iNjQ4LjAzNzMiIGZpbGw9Im5vbmUiIHJ4PSI1LjgzMzMiIHJ5PSI1LjgzMzMiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIvPjwvZz48IS0tbGluayBoZWNobyB0byBkaW1fY2l1ZGFkLS0+PCEtLWxpbmsgZGltX2NpdWRhZCB0byBoZWNoby0tPjxnIGlkPSJsaW5rX2RpbV9jaXVkYWRfaGVjaG8iPjxwYXRoIGNvZGVMaW5lPSI3MyIgZD0iTTUyMC4wNDE3LDk4Ny42ODMxIEM1MjAuMDQxNyw5NzIuMjgzMSA1MjAuMDQxNyw5OTMuODk1NiA1MjAuMDQxNyw5NzcuMTM5NCAiIGZpbGw9Im5vbmUiIGlkPSJkaW1fY2l1ZGFkLWhlY2hvIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI1MjUuODc1IiB4Mj0iNTE0LjIwODMiIHkxPSI5OTMuNTE2NSIgeTI9Ijk5My41MTY1Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iNTI1Ljg3NSIgeDI9IjUxNC4yMDgzIiB5MT0iOTg5LjE0MTUiIHkyPSI5ODkuMTQxNSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjUyMC4wNDE3IiB4Mj0iNTIwLjA0MTciIHkxPSI5ODcuNjgzMSIgeTI9Ijk5OS4zNDk4Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iNTIwLjA0MTciIHgyPSI1MTEuMjkxNyIgeTE9Ijk2Mi41NTYxIiB5Mj0iOTUwLjg4OTQiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI1MjAuMDQxNyIgeDI9IjUyOC43OTE3IiB5MT0iOTYyLjU1NjEiIHkyPSI5NTAuODg5NCIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjUyMC4wNDE3IiB4Mj0iNTIwLjA0MTciIHkxPSI5NjIuNTU2MSIgeTI9Ijk1MC44ODk0Ii8+PGVsbGlwc2UgY3g9IjUyMC4wNDE3IiBjeT0iOTcxLjMwNjEiIGZpbGw9Im5vbmUiIHJ4PSI1LjgzMzMiIHJ5PSI1LjgzMzMiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIvPjwvZz48cmVjdCBmaWxsPSJub25lIiBoZWlnaHQ9IjEwOC4zNDgyIiBpZD0iX2xlZ2VuZCIgcng9IjUuODMzMyIgcnk9IjUuODMzMyIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB3aWR0aD0iNTkxLjczODciIHg9IjE5MS4wMTMiIHk9IjEyNDQuNTAyOCIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMC40MTY3IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjU1My44MjIiIHg9IjIwOS45NzEzIiB5PSIxMjgyLjYxMTciPkVsIGhlY2hvIG9jdXBhIGVsIGNlbnRybzogZ3Jhbm8sIGNsYXZlcyBzdXN0aXR1dGFzIHkgbWVkaWRhcy48L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwLjQxNjciIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNTUwLjQ2MjQiIHg9IjIwOS45NzEzIiB5PSIxMzA2LjA4ODkiPkNhZGEgZGltZW5zaSYjMjQzO24gZXMgdW5hIHRhYmxhIGFuY2hhOyBsYSBqZXJhcnF1JiMyMzc7YSB2aXZlIGRlbnRyby48L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwLjQxNjciIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNDk4LjIxNDUiIHg9IjIwOS45NzEzIiB5PSIxMzI5LjU2NjEiPlVuYSBmaWxhIGRlIGRpbWVuc2kmIzI0MztuIGFsaW1lbnRhIG11Y2hhcyBmaWxhcyBkZWwgaGVjaG8uPC90ZXh0PjwhLS1TUkM9W1JMSERSemltM0J0eEx0M2poTFlBakljbU9ZaUFoNEx6c1FOMGlEQ20xOHA0OWJuYW9UTDdYZHhpOS1zcW0teGg3bmpiRXVjSUQwVDdVZ0p2LUZYYWxNNmhKRDg0NTI4UlR6b2NuYklIZW82dTJWVTk2V0lvRVVaOTY4SF9WczVFUWt2MHRiWUlaTFpETVBRQWxKOUtYR05SNVpxc09EWElWNlc5ZDh6cExtSHFvdDFvemd2MGhEQ0tnOE1KcW5CclExU1A3UHlMdTJyZ3BOTzZ2c01ZSXJQVkVzXzkycnU0ZjNrRTNfMUswTG9YTWlvNkhFQ3k3RFJUQnFVU3ItRzd6N0h5TWV6bDFBc1RaUXpYTl9ZSHU2SFNfUWdnZVZnMXZjUG85bkYxMHkwMHd2ckdkRE5sd3F5VF9INjRuRzFWTkRuLWxobUtSM0lJSHVWOUZyZnN5alRHYUFUY2QwSVBreUxUN2NMT2poSGM2bFJ4TkFsMERYbGhMSzBzclpMSmRuVTFQZXJXaFlKaEI5dnFfZFBhbFVNN3pMTHpOalMzWkxIaElSRHM2dk9aaUFjUFBFanRYTXZEZTV2YlJ0TFFlZ3J0RWdkZVRmQ3ZRVEdSaTJraks5ZU1FMGppTVpia01QSG9PTGpIN2pVZ3dkZi1Rdmd6MEhPRGIzQjI4Y00zQTJaRmhNOWRFX3Y4Qy1Tdi10WTczSGxVend0aFVzRFJCc0ZWalBNeWFoODdQVjdlQjR4OEJoZEpqSmJlZXNfbzFNZ290eE54UUtVekxMTHZFak85ZGNWcGtDaGVCVHNEYkxGUEpVZGhSbUlLSkptX1pxUmt3SE5vbFMxd2lsa2x6RkF0eUNoR1pBbzZnT2xIREpBNTZwQ1NIZ1RJQXJVSjBJS3l0ZHMwY1RtT3hZcWVXcWlBNDk5U1BwNTU2VmMzVjVUb0paNFNvX2xOZzM1aDgxbHV2Sy0gLXMyMVBYOFhKa1RwR1lmUUY4QWlWdkQ3VmZ2VlYyNGpVYWJZVUlOQTFodjl6bnY4WWpydkgxcXJVSHVHY0lPdEdmT1pSREJIeEJFVDF6cmdnX20wMF0tLT48L2c+PC9zdmc+" alt="Esquema en estrella del hecho de venta">
+<figcaption>
+Figura 2. Estrella de ventas. El hecho ocupa el centro; fecha, cliente,
+producto y ciudad son tablas anchas, con la jerarquía dentro. Fuente
+editable: <code>diagramas/uml/olap-estrella.puml</code>.
+</figcaption>
+</figure>
+<p>La estrella <strong>desnormaliza a propósito</strong>. La categoría
+se repite en cada producto de esa categoría. A cambio, la consulta es
+corta y el modelo semántico de BI se entiende sin seguir una cadena de
+claves.</p>
+<p>Usa estrella cuando Gold es la capa de consumo, cuando las jerarquías
+caben en la dimensión y cuando el equipo de BI necesita un contrato
+estable. Es el punto de partida de este warehouse.</p>
+<h3 id="esquema-en-copo-de-nieve">Esquema en copo de nieve</h3>
+<p>En el <strong>copo de nieve</strong>, cada jerarquía se parte en
+tablas normalizadas. El producto apunta a una categoría; la categoría
+apunta a una familia. El cliente apunta a un segmento. La ciudad apunta
+a una zona. El hecho sigue en el centro, pero para llegar a
+<code>familia</code> hay que atravesar producto y categoría.</p>
+<figure class="apaisada">
+<img role="img" aria-label="Esquema en copo de nieve del hecho de venta" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyIgaGVpZ2h0PSIxNDEwLjIwODNweCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSIgc3R5bGU9IndpZHRoOjE1NzVweDtoZWlnaHQ6MTQxMHB4O2JhY2tncm91bmQ6I0ZGRkZGRjsiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDE1NzUgMTQxMCIgd2lkdGg9IjE1NzVweCIgem9vbUFuZFBhbj0ibWFnbmlmeSI+PHRpdGxlPkVzcXVlbWEgZW4gY29wbyBkZSBuaWV2ZSAmIzE4MzsgaGVjaG8gZGUgdmVudGE8L3RpdGxlPjxkZWZzLz48Zz48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjMuMzMzMyIgZm9udC13ZWlnaHQ9ImJvbGQiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNDkwLjEzNjciIHg9IjUzMi45Mjk5IiB5PSI0OC4xMzY0Ij5Fc3F1ZW1hIGVuIGNvcG8gZGUgbmlldmUgJiMxODM7IGhlY2hvIGRlIHZlbnRhPC90ZXh0PjwhLS1jbGFzcyBkaW1fZmVjaGEtLT48ZyBpZD0iZWxlbV9kaW1fZmVjaGEiPjxyZWN0IGNvZGVMaW5lPSIxOCIgZmlsbD0iI0Y0RjdGQSIgaGVpZ2h0PSIzMDguNzE4MSIgaWQ9ImRpbV9mZWNoYSIgcng9IjUuODMzMyIgcnk9IjUuODMzMyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjcyOTI7IiB3aWR0aD0iMTg3LjMxNjEiIHg9IjU3NS41MTY3IiB5PSI5MC45OTc3Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iODcuNDY5NCIgeD0iNjI1LjQ0IiB5PSIxMjcuNzM4NyI+ZGltX2ZlY2hhPC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC43MjkyOyIgeDE9IjU3Ni45NzUiIHgyPSI3NjEuMzc0NCIgeTE9IjE1MC43MTQ2IiB5Mj0iMTUwLjcxNDYiLz48ZWxsaXBzZSBjeD0iNTkxLjU1ODMiIGN5PSIxODEuMzAyMiIgZmlsbD0iIzAwMDAwMCIgcng9IjQuMzc1IiByeT0iNC4zNzUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS40NTgzOyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjEyNy41MjQ0IiB4PSI2MTQuODkxNyIgeT0iMTg1Ljk5NzMiPnNrX2ZlY2hhICYjMTcxO1BLJiMxODc7PC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjU3Ni45NzUiIHgyPSI3NjEuMzc0NCIgeTE9IjIwNy41MTQ5IiB5Mj0iMjA3LjUxNDkiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI0Ni4zNzc2IiB4PSI1OTUuOTMzMyIgeT0iMjQyLjc5NzUiPmZlY2hhPC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjM1Ljg0MzEiIHg9IjU5NS45MzMzIiB5PSIyODcuOTMxMSI+YW5pbzwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIzNS44MTUzIiB4PSI1OTUuOTMzMyIgeT0iMzMzLjA2NDciPm1lczwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMDMuMjg5NiIgeD0iNTk1LjkzMzMiIHk9IjM3OC4xOTgyIj5kaWFfc2VtYW5hPC90ZXh0PjwvZz48IS0tY2xhc3MgZGltX3NlZ21lbnRvLS0+PGcgaWQ9ImVsZW1fZGltX3NlZ21lbnRvIj48cmVjdCBjb2RlTGluZT0iMjciIGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iMTczLjMxNzQiIGlkPSJkaW1fc2VnbWVudG8iIHJ4PSI1LjgzMzMiIHJ5PSI1LjgzMzMiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC43MjkyOyIgd2lkdGg9IjIyNC4xOTYiIHg9IjEwLjIwODMiIHk9IjYyNy42NzkiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMjQuMzQ5MyIgeD0iNjAuMTMxNyIgeT0iNjY0LjQyIj5kaW1fc2VnbWVudG88L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjcyOTI7IiB4MT0iMTEuNjY2NyIgeDI9IjIzMi45NDYiIHkxPSI2ODcuMzk1OSIgeTI9IjY4Ny4zOTU5Ii8+PGVsbGlwc2UgY3g9IjI2LjI1IiBjeT0iNzE3Ljk4MzUiIGZpbGw9IiMwMDAwMDAiIHJ4PSI0LjM3NSIgcnk9IjQuMzc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxNjQuNDA0MyIgeD0iNDkuNTgzMyIgeT0iNzIyLjY3ODYiPnNrX3NlZ21lbnRvICYjMTcxO1BLJiMxODc7PC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjExLjY2NjciIHgyPSIyMzIuOTQ2IiB5MT0iNzQ0LjE5NjEiIHkyPSI3NDQuMTk2MSIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjgzLjI1NzQiIHg9IjMwLjYyNSIgeT0iNzc5LjQ3ODgiPnNlZ21lbnRvPC90ZXh0PjwvZz48IS0tY2xhc3MgZGltX2NsaWVudGUtLT48ZyBpZD0iZWxlbV9kaW1fY2xpZW50ZSI+PHJlY3QgY29kZUxpbmU9IjMzIiBmaWxsPSIjRjRGN0ZBIiBoZWlnaHQ9IjI2My41ODQ1IiBpZD0iZGltX2NsaWVudGUiIHJ4PSI1LjgzMzMiIHJ5PSI1LjgzMzMiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC43MjkyOyIgd2lkdGg9IjIyMy4xMzE0IiB4PSIyODYuMzcyOSIgeT0iNTgyLjU0MzYiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI5NS44OTMyIiB4PSIzNDkuOTkyIiB5PSI2MTkuMjg0NiI+ZGltX2NsaWVudGU8L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjcyOTI7IiB4MT0iMjg3LjgzMTMiIHgyPSI1MDguMDQ2IiB5MT0iNjQyLjI2MDUiIHkyPSI2NDIuMjYwNSIvPjxlbGxpcHNlIGN4PSIzMDIuNDE0NiIgY3k9IjY3Mi44NDgxIiBmaWxsPSIjMDAwMDAwIiByeD0iNC4zNzUiIHJ5PSI0LjM3NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTM1Ljk0ODMiIHg9IjMyNS43NDc5IiB5PSI2NzcuNTQzMSI+c2tfY2xpZW50ZSAmIzE3MTtQSyYjMTg3OzwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSIyODcuODMxMyIgeDI9IjUwOC4wNDYiIHkxPSI2OTkuMDYwNyIgeTI9IjY5OS4wNjA3Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iODAuMTAwOCIgeD0iMzI1Ljc0NzkiIHk9IjczNC4zNDM0Ij5pZF9jbGllbnRlPC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjY0LjI4MDYiIHg9IjMyNS43NDc5IiB5PSI3NzkuNDc2OSI+bm9tYnJlPC90ZXh0PjxlbGxpcHNlIGN4PSIzMDIuNDE0NiIgY3k9IjgxOS45MTU0IiBmaWxsPSIjMDAwMDAwIiByeD0iNC4zNzUiIHJ5PSI0LjM3NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTYzLjMzOTciIHg9IjMyNS43NDc5IiB5PSI4MjQuNjEwNSI+c2tfc2VnbWVudG8gJiMxNzE7RksmIzE4Nzs8L3RleHQ+PC9nPjwhLS1jbGFzcyBoZWNoby0tPjxnIGlkPSJlbGVtX2hlY2hvIj48cmVjdCBjb2RlTGluZT0iNDEiIGZpbGw9IiNGQkY4RkYiIGhlaWdodD0iNTAwLjkxOSIgaWQ9ImhlY2hvIiByeD0iNS44MzMzIiByeT0iNS44MzMzIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNzI5MjsiIHdpZHRoPSIyMTMuNjUyMiIgeD0iNTYyLjM2MjUiIHk9IjQ2My44NzkiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMDguNTc1MyIgeD0iNjE0LjkwMSIgeT0iNTAwLjYyIj5oZWNob192ZW50YTwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNzI5MjsiIHgxPSI1NjMuODIwOCIgeDI9Ijc3NC41NTY0IiB5MT0iNTIzLjU5NTkiIHkyPSI1MjMuNTk1OSIvPjxlbGxpcHNlIGN4PSI1NzguNDA0MiIgY3k9IjU1NC4xODM1IiBmaWxsPSIjMDAwMDAwIiByeD0iNC4zNzUiIHJ5PSI0LjM3NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTMzLjg3NDciIHg9IjYwMS43Mzc1IiB5PSI1NTguODc4NiI+aWRfcGVkaWRvICYjMTcxO1BLJiMxODc7PC90ZXh0PjxlbGxpcHNlIGN4PSI1NzguNDA0MiIgY3k9IjU5OS4zMTcxIiBmaWxsPSIjMDAwMDAwIiByeD0iNC4zNzUiIHJ5PSI0LjM3NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTM5LjEyMzQiIHg9IjYwMS43Mzc1IiB5PSI2MDQuMDEyMSI+bnVtX2xpbmVhICYjMTcxO1BLJiMxODc7PC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjU2My44MjA4IiB4Mj0iNzc0LjU1NjQiIHkxPSI2MjUuNTI5NyIgeTI9IjYyNS41Mjk3Ii8+PGVsbGlwc2UgY3g9IjU3OC40MDQyIiBjeT0iNjU2LjExNzMiIGZpbGw9IiMwMDAwMDAiIHJ4PSI0LjM3NSIgcnk9IjQuMzc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMjYuNDU5OSIgeD0iNjAxLjczNzUiIHk9IjY2MC44MTI0Ij5za19mZWNoYSAmIzE3MTtGSyYjMTg3OzwvdGV4dD48ZWxsaXBzZSBjeD0iNTc4LjQwNDIiIGN5PSI3MDEuMjUwOCIgZmlsbD0iIzAwMDAwMCIgcng9IjQuMzc1IiByeT0iNC4zNzUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS40NTgzOyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjEzNC44ODM3IiB4PSI2MDEuNzM3NSIgeT0iNzA1Ljk0NTkiPnNrX2NsaWVudGUgJiMxNzE7RksmIzE4Nzs8L3RleHQ+PGVsbGlwc2UgY3g9IjU3OC40MDQyIiBjeT0iNzQ2LjM4NDQiIGZpbGw9IiMwMDAwMDAiIHJ4PSI0LjM3NSIgcnk9IjQuMzc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxNTMuODYwNiIgeD0iNjAxLjczNzUiIHk9Ijc1MS4wNzk1Ij5za19wcm9kdWN0byAmIzE3MTtGSyYjMTg3OzwvdGV4dD48ZWxsaXBzZSBjeD0iNTc4LjQwNDIiIGN5PSI3OTEuNTE4IiBmaWxsPSIjMDAwMDAwIiByeD0iNC4zNzUiIHJ5PSI0LjM3NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTM1Ljk0ODMiIHg9IjYwMS43Mzc1IiB5PSI3OTYuMjEzMSI+c2tfY2l1ZGFkICYjMTcxO0ZLJiMxODc7PC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjU2My44MjA4IiB4Mj0iNzc0LjU1NjQiIHkxPSI4MTcuNzMwNiIgeTI9IjgxNy43MzA2Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNzEuNjc2OSIgeD0iNTgyLjc3OTIiIHk9Ijg1My4wMTMzIj5jYW50aWRhZDwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI2My4yMTYiIHg9IjU4Mi43NzkyIiB5PSI4OTguMTQ2OSI+aW1wb3J0ZTwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI0NS4zMTMiIHg9IjU4Mi43NzkyIiB5PSI5NDMuMjgwNCI+Y29zdG88L3RleHQ+PC9nPjwhLS1jbGFzcyBkaW1fcHJvZHVjdG8tLT48ZyBpZD0iZWxlbV9kaW1fcHJvZHVjdG8iPjxyZWN0IGNvZGVMaW5lPSI1NSIgZmlsbD0iI0Y0RjdGQSIgaGVpZ2h0PSIyNjMuNTg0NSIgaWQ9ImRpbV9wcm9kdWN0byIgcng9IjUuODMzMyIgcnk9IjUuODMzMyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjcyOTI7IiB3aWR0aD0iMjE3Ljg2NDIiIHg9IjgyOC41ODEzIiB5PSI1ODIuNTQzNiIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjExNC44NzAxIiB4PSI4ODAuMDc4MyIgeT0iNjE5LjI4NDYiPmRpbV9wcm9kdWN0bzwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNzI5MjsiIHgxPSI4MzAuMDM5NiIgeDI9IjEwNDQuOTg3MSIgeTE9IjY0Mi4yNjA1IiB5Mj0iNjQyLjI2MDUiLz48ZWxsaXBzZSBjeD0iODQ0LjYyMjkiIGN5PSI2NzIuODQ4MSIgZmlsbD0iIzAwMDAwMCIgcng9IjQuMzc1IiByeT0iNC4zNzUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS40NTgzOyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjE1NC45MjUxIiB4PSI4NjcuOTU2MiIgeT0iNjc3LjU0MzEiPnNrX3Byb2R1Y3RvICYjMTcxO1BLJiMxODc7PC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjgzMC4wMzk2IiB4Mj0iMTA0NC45ODcxIiB5MT0iNjk5LjA2MDciIHkyPSI2OTkuMDYwNyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjI5LjUwMjEiIHg9Ijg2Ny45NTYyIiB5PSI3MzQuMzQzNCI+c2t1PC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9Ijk1Ljg5MzIiIHg9Ijg2Ny45NTYyIiB5PSI3NzkuNDc2OSI+ZGVzY3JpcGNpb248L3RleHQ+PGVsbGlwc2UgY3g9Ijg0NC42MjI5IiBjeT0iODE5LjkxNTQiIGZpbGw9IiMwMDAwMDAiIHJ4PSI0LjM3NSIgcnk9IjQuMzc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxNTguMDcyNSIgeD0iODY3Ljk1NjIiIHk9IjgyNC42MTA1Ij5za19jYXRlZ29yaWEgJiMxNzE7RksmIzE4Nzs8L3RleHQ+PC9nPjwhLS1jbGFzcyBkaW1fY2F0ZWdvcmlhLS0+PGcgaWQ9ImVsZW1fZGltX2NhdGVnb3JpYSI+PHJlY3QgY29kZUxpbmU9IjYzIiBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjIxOC40NTA5IiBpZD0iZGltX2NhdGVnb3JpYSIgcng9IjUuODMzMyIgcnk9IjUuODMzMyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjcyOTI7IiB3aWR0aD0iMjE4LjkyODciIHg9IjEwOTkuMzA2MiIgeT0iNjA1LjEwNCIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjExOS4wODIiIHg9IjExNDkuMjI5NiIgeT0iNjQxLjg0NSI+ZGltX2NhdGVnb3JpYTwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNzI5MjsiIHgxPSIxMTAwLjc2NDYiIHgyPSIxMzE2Ljc3NjYiIHkxPSI2NjQuODIwOSIgeTI9IjY2NC44MjA5Ii8+PGVsbGlwc2UgY3g9IjExMTUuMzQ3OSIgY3k9IjY5NS40MDg1IiBmaWxsPSIjMDAwMDAwIiByeD0iNC4zNzUiIHJ5PSI0LjM3NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTU5LjEzNzEiIHg9IjExMzguNjgxMiIgeT0iNzAwLjEwMzYiPnNrX2NhdGVnb3JpYSAmIzE3MTtQSyYjMTg3OzwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSIxMTAwLjc2NDYiIHgyPSIxMzE2Ljc3NjYiIHkxPSI3MjEuNjIxMSIgeTI9IjcyMS42MjExIi8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNzcuOTkwMiIgeD0iMTEzOC42ODEyIiB5PSI3NTYuOTAzOCI+Y2F0ZWdvcmlhPC90ZXh0PjxlbGxpcHNlIGN4PSIxMTE1LjM0NzkiIGN5PSI3OTcuMzQyMyIgZmlsbD0iIzAwMDAwMCIgcng9IjQuMzc1IiByeT0iNC4zNzUiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS40NTgzOyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjEzNC44NjUyIiB4PSIxMTM4LjY4MTIiIHk9IjgwMi4wMzc0Ij5za19mYW1pbGlhICYjMTcxO0ZLJiMxODc7PC90ZXh0PjwvZz48IS0tY2xhc3MgZGltX2ZhbWlsaWEtLT48ZyBpZD0iZWxlbV9kaW1fZmFtaWxpYSI+PHJlY3QgY29kZUxpbmU9IjcwIiBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjE3My4zMTc0IiBpZD0iZGltX2ZhbWlsaWEiIHJ4PSI1LjgzMzMiIHJ5PSI1LjgzMzMiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC43MjkyOyIgd2lkdGg9IjE5NS43MjE0IiB4PSIxMzcwLjQ4MzMiIHk9IjYyNy42NzkiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI5NS44NzQ3IiB4PSIxNDIwLjQwNjciIHk9IjY2NC40MiI+ZGltX2ZhbWlsaWE8L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjcyOTI7IiB4MT0iMTM3MS45NDE3IiB4Mj0iMTU2NC43NDY0IiB5MT0iNjg3LjM5NTkiIHkyPSI2ODcuMzk1OSIvPjxlbGxpcHNlIGN4PSIxMzg2LjUyNSIgY3k9IjcxNy45ODM1IiBmaWxsPSIjMDAwMDAwIiByeD0iNC4zNzUiIHJ5PSI0LjM3NSIgc3R5bGU9InN0cm9rZTojMDAwMDAwO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTM1LjkyOTgiIHg9IjE0MDkuODU4MyIgeT0iNzIyLjY3ODYiPnNrX2ZhbWlsaWEgJiMxNzE7UEsmIzE4Nzs8L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iMTM3MS45NDE3IiB4Mj0iMTU2NC43NDY0IiB5MT0iNzQ0LjE5NjEiIHkyPSI3NDQuMTk2MSIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOC45NTgzIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjU0Ljc4MjkiIHg9IjEzOTAuOSIgeT0iNzc5LjQ3ODgiPmZhbWlsaWE8L3RleHQ+PC9nPjwhLS1jbGFzcyBkaW1fY2l1ZGFkLS0+PGcgaWQ9ImVsZW1fZGltX2NpdWRhZCI+PHJlY3QgY29kZUxpbmU9Ijc2IiBmaWxsPSIjRjRGN0ZBIiBoZWlnaHQ9IjIxOC40NTA5IiBpZD0iZGltX2NpdWRhZCIgcng9IjUuODMzMyIgcnk9IjUuODMzMyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDowLjcyOTI7IiB3aWR0aD0iMTk2LjgwNDUiIHg9IjU3MC43NzcxIiB5PSIxMDI4Ljk2ODYiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI5Ni45NTc4IiB4PSI2MjAuNzAwNCIgeT0iMTA2NS43MDk2Ij5kaW1fY2l1ZGFkPC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC43MjkyOyIgeDE9IjU3Mi4yMzU0IiB4Mj0iNzY2LjEyMzMiIHkxPSIxMDg4LjY4NTUiIHkyPSIxMDg4LjY4NTUiLz48ZWxsaXBzZSBjeD0iNTg2LjgxODciIGN5PSIxMTE5LjI3MzEiIGZpbGw9IiMwMDAwMDAiIHJ4PSI0LjM3NSIgcnk9IjQuMzc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMzcuMDEyOCIgeD0iNjEwLjE1MjEiIHk9IjExMjMuOTY4MSI+c2tfY2l1ZGFkICYjMTcxO1BLJiMxODc7PC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjU3Mi4yMzU0IiB4Mj0iNzY2LjEyMzMiIHkxPSIxMTQ1LjQ4NTciIHkyPSIxMTQ1LjQ4NTciLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1NS44NjYiIHg9IjYxMC4xNTIxIiB5PSIxMTgwLjc2ODQiPmNpdWRhZDwvdGV4dD48ZWxsaXBzZSBjeD0iNTg2LjgxODciIGN5PSIxMjIxLjIwNjkiIGZpbGw9IiMwMDAwMDAiIHJ4PSI0LjM3NSIgcnk9IjQuMzc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMjEuMTkyNiIgeD0iNjEwLjE1MjEiIHk9IjEyMjUuOTAxOSI+c2tfem9uYSAmIzE3MTtGSyYjMTg3OzwvdGV4dD48L2c+PCEtLWNsYXNzIGRpbV96b25hLS0+PGcgaWQ9ImVsZW1fZGltX3pvbmEiPjxyZWN0IGNvZGVMaW5lPSI4MyIgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIxNzMuMzE3NCIgaWQ9ImRpbV96b25hIiByeD0iNS44MzMzIiByeT0iNS44MzMzIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNzI5MjsiIHdpZHRoPSIxODIuMDQ4OCIgeD0iMzM2LjA3MjkiIHk9IjEwNTEuNTI5Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iODIuMjAyMSIgeD0iMzg1Ljk5NjMiIHk9IjEwODguMjciPmRpbV96b25hPC90ZXh0PjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC43MjkyOyIgeDE9IjMzNy41MzEyIiB4Mj0iNTE2LjY2MzQiIHkxPSIxMTExLjI0NTkiIHkyPSIxMTExLjI0NTkiLz48ZWxsaXBzZSBjeD0iMzUyLjExNDYiIGN5PSIxMTQxLjgzMzUiIGZpbGw9IiMwMDAwMDAiIHJ4PSI0LjM3NSIgcnk9IjQuMzc1IiBzdHlsZT0ic3Ryb2tlOiMwMDAwMDA7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMjIuMjU3MiIgeD0iMzc1LjQ0NzkiIHk9IjExNDYuNTI4NiI+c2tfem9uYSAmIzE3MTtQSyYjMTg3OzwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSIzMzcuNTMxMiIgeDI9IjUxNi42NjM0IiB5MT0iMTE2OC4wNDYxIiB5Mj0iMTE2OC4wNDYxIi8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iOTYuOTc2MyIgeD0iMzU2LjQ4OTYiIHk9IjEyMDMuMzI4OCI+em9uYV9lbnZpbzwvdGV4dD48L2c+PCEtLWxpbmsgZGltX2ZlY2hhIHRvIGhlY2hvLS0+PCEtLWxpbmsgZGltX2ZlY2hhIHRvIGhlY2hvLS0+PGcgaWQ9ImxpbmtfZGltX2ZlY2hhX2hlY2hvIj48cGF0aCBjb2RlTGluZT0iOTgiIGQ9Ik03MDAuMzkzOCw0MTEuODc0OCBDNzAwLjM5MzgsNDMyLjI5MTUgNzAwLjM5MzgsNDE1LjY5NTYgNzAwLjM5MzgsNDM3LjIwNjEgIiBmaWxsPSJub25lIiBpZD0iZGltX2ZlY2hhLWhlY2hvLTEiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjY5NC41NjA0IiB4Mj0iNzA2LjIyNzEiIHkxPSI0MDYuMDQxNSIgeTI9IjQwNi4wNDE1Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iNjk0LjU2MDQiIHgyPSI3MDYuMjI3MSIgeTE9IjQxMC40MTY1IiB5Mj0iNDEwLjQxNjUiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI3MDAuMzkzOCIgeDI9IjcwMC4zOTM4IiB5MT0iNDExLjg3NDgiIHkyPSI0MDAuMjA4MSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjcwMC4zOTM4IiB4Mj0iNzA5LjE0MzgiIHkxPSI0NTEuNzg5NCIgeTI9IjQ2My40NTYxIi8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iNzAwLjM5MzgiIHgyPSI2OTEuNjQzOCIgeTE9IjQ1MS43ODk0IiB5Mj0iNDYzLjQ1NjEiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI3MDAuMzkzOCIgeDI9IjcwMC4zOTM4IiB5MT0iNDUxLjc4OTQiIHkyPSI0NjMuNDU2MSIvPjxlbGxpcHNlIGN4PSI3MDAuMzkzOCIgY3k9IjQ0My4wMzk0IiBmaWxsPSJub25lIiByeD0iNS44MzMzIiByeT0iNS44MzMzIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48L2c+PCEtLWxpbmsgZGltX3NlZ21lbnRvIHRvIGRpbV9jbGllbnRlLS0+PCEtLWxpbmsgZGltX3NlZ21lbnRvIHRvIGRpbV9jbGllbnRlLS0+PGcgaWQ9ImxpbmtfZGltX3NlZ21lbnRvX2RpbV9jbGllbnRlIj48cGF0aCBjb2RlTGluZT0iOTkiIGQ9Ik0yNDYuNDcyOSw3NDIuODI5IEMyNjMuMzAyMSw3NDIuODI5IDI0Mi43MjUsNzQyLjgyOSAyNTkuNTM5Niw3NDIuODI5ICIgZmlsbD0ibm9uZSIgaWQ9ImRpbV9zZWdtZW50by1kaW1fY2xpZW50ZS0xIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSIyNDAuNjM5NiIgeDI9IjI0MC42Mzk2IiB5MT0iNzQ4LjY2MjMiIHkyPSI3MzYuOTk1NiIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjI0NS4wMTQ2IiB4Mj0iMjQ1LjAxNDYiIHkxPSI3NDguNjYyMyIgeTI9IjczNi45OTU2Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iMjQ2LjQ3MjkiIHgyPSIyMzQuODA2MiIgeTE9Ijc0Mi44MjkiIHkyPSI3NDIuODI5Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iMjc0LjEyMjkiIHgyPSIyODUuNzg5NiIgeTE9Ijc0Mi44MjkiIHkyPSI3MzQuMDc5Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iMjc0LjEyMjkiIHgyPSIyODUuNzg5NiIgeTE9Ijc0Mi44MjkiIHkyPSI3NTEuNTc5Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iMjc0LjEyMjkiIHgyPSIyODUuNzg5NiIgeTE9Ijc0Mi44MjkiIHkyPSI3NDIuODI5Ii8+PGVsbGlwc2UgY3g9IjI2NS4zNzI5IiBjeT0iNzQyLjgyOSIgZmlsbD0ibm9uZSIgcng9IjUuODMzMyIgcnk9IjUuODMzMyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PC9nPjwhLS1saW5rIGRpbV9jbGllbnRlIHRvIGhlY2hvLS0+PCEtLWxpbmsgZGltX2NsaWVudGUgdG8gaGVjaG8tLT48ZyBpZD0ibGlua19kaW1fY2xpZW50ZV9oZWNobyI+PHBhdGggY29kZUxpbmU9IjEwMCIgZD0iTTUyMS44NzkyLDc1OC44NzA2IEM1MzguOTQxNyw3NTguODcwNiA1MTguNTgzMyw3NTguODcwNiA1MzUuNTI5Miw3NTguODcwNiAiIGZpbGw9Im5vbmUiIGlkPSJkaW1fY2xpZW50ZS1oZWNoby0xIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI1MTYuMDQ1OCIgeDI9IjUxNi4wNDU4IiB5MT0iNzY0LjcwNCIgeTI9Ijc1My4wMzczIi8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iNTIwLjQyMDgiIHgyPSI1MjAuNDIwOCIgeTE9Ijc2NC43MDQiIHkyPSI3NTMuMDM3MyIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjUyMS44NzkyIiB4Mj0iNTEwLjIxMjUiIHkxPSI3NTguODcwNiIgeTI9Ijc1OC44NzA2Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iNTUwLjExMjUiIHgyPSI1NjEuNzc5MiIgeTE9Ijc1OC44NzA2IiB5Mj0iNzUwLjEyMDYiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI1NTAuMTEyNSIgeDI9IjU2MS43NzkyIiB5MT0iNzU4Ljg3MDYiIHkyPSI3NjcuNjIwNiIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjU1MC4xMTI1IiB4Mj0iNTYxLjc3OTIiIHkxPSI3NTguODcwNiIgeTI9Ijc1OC44NzA2Ii8+PGVsbGlwc2UgY3g9IjU0MS4zNjI1IiBjeT0iNzU4Ljg3MDYiIGZpbGw9Im5vbmUiIHJ4PSI1LjgzMzMiIHJ5PSI1LjgzMzMiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIvPjwvZz48IS0tbGluayBoZWNobyB0byBkaW1fcHJvZHVjdG8tLT48IS0tbGluayBkaW1fcHJvZHVjdG8gdG8gaGVjaG8tLT48ZyBpZD0ibGlua19kaW1fcHJvZHVjdG9faGVjaG8iPjxwYXRoIGNvZGVMaW5lPSIxMDEiIGQ9Ik04MTYuMzE2Nyw3NTguODcwNiBDNzk5LjM3MDgsNzU4Ljg3MDYgODE5Ljc4NzUsNzU4Ljg3MDYgODAyLjg3MDgsNzU4Ljg3MDYgIiBmaWxsPSJub25lIiBpZD0iZGltX3Byb2R1Y3RvLWhlY2hvIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI4MjIuMTUiIHgyPSI4MjIuMTUiIHkxPSI3NTMuMDM3MyIgeTI9Ijc2NC43MDQiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI4MTcuNzc1IiB4Mj0iODE3Ljc3NSIgeTE9Ijc1My4wMzczIiB5Mj0iNzY0LjcwNCIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjgxNi4zMTY3IiB4Mj0iODI3Ljk4MzMiIHkxPSI3NTguODcwNiIgeTI9Ijc1OC44NzA2Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iNzg4LjI4NzUiIHgyPSI3NzYuNjIwOCIgeTE9Ijc1OC44NzA2IiB5Mj0iNzY3LjYyMDYiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI3ODguMjg3NSIgeDI9Ijc3Ni42MjA4IiB5MT0iNzU4Ljg3MDYiIHkyPSI3NTAuMTIwNiIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9Ijc4OC4yODc1IiB4Mj0iNzc2LjYyMDgiIHkxPSI3NTguODcwNiIgeTI9Ijc1OC44NzA2Ii8+PGVsbGlwc2UgY3g9Ijc5Ny4wMzc1IiBjeT0iNzU4Ljg3MDYiIGZpbGw9Im5vbmUiIHJ4PSI1LjgzMzMiIHJ5PSI1LjgzMzMiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIvPjwvZz48IS0tbGluayBkaW1fcHJvZHVjdG8gdG8gZGltX2NhdGVnb3JpYS0tPjwhLS1saW5rIGRpbV9jYXRlZ29yaWEgdG8gZGltX3Byb2R1Y3RvLS0+PGcgaWQ9ImxpbmtfZGltX2NhdGVnb3JpYV9kaW1fcHJvZHVjdG8iPjxwYXRoIGNvZGVMaW5lPSIxMDIiIGQ9Ik0xMDg3LjE1ODMsNzUwLjEyMDYgQzEwNzAuMTI1LDc1MC4xMjA2IDEwOTAuNDM5Niw3NTAuMTIwNiAxMDczLjQyMDgsNzUwLjEyMDYgIiBmaWxsPSJub25lIiBpZD0iZGltX2NhdGVnb3JpYS1kaW1fcHJvZHVjdG8iIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjEwOTIuOTkxNyIgeDI9IjEwOTIuOTkxNyIgeTE9Ijc0NC4yODczIiB5Mj0iNzU1Ljk1NCIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjEwODguNjE2NyIgeDI9IjEwODguNjE2NyIgeTE9Ijc0NC4yODczIiB5Mj0iNzU1Ljk1NCIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjEwODcuMTU4MyIgeDI9IjEwOTguODI1IiB5MT0iNzUwLjEyMDYiIHkyPSI3NTAuMTIwNiIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjEwNTguODM3NSIgeDI9IjEwNDcuMTcwOCIgeTE9Ijc1MC4xMjA2IiB5Mj0iNzU4Ljg3MDYiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSIxMDU4LjgzNzUiIHgyPSIxMDQ3LjE3MDgiIHkxPSI3NTAuMTIwNiIgeTI9Ijc0MS4zNzA2Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iMTA1OC44Mzc1IiB4Mj0iMTA0Ny4xNzA4IiB5MT0iNzUwLjEyMDYiIHkyPSI3NTAuMTIwNiIvPjxlbGxpcHNlIGN4PSIxMDY3LjU4NzUiIGN5PSI3NTAuMTIwNiIgZmlsbD0ibm9uZSIgcng9IjUuODMzMyIgcnk9IjUuODMzMyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PC9nPjwhLS1saW5rIGRpbV9jYXRlZ29yaWEgdG8gZGltX2ZhbWlsaWEtLT48IS0tbGluayBkaW1fZmFtaWxpYSB0byBkaW1fY2F0ZWdvcmlhLS0+PGcgaWQ9ImxpbmtfZGltX2ZhbWlsaWFfZGltX2NhdGVnb3JpYSI+PHBhdGggY29kZUxpbmU9IjEwMyIgZD0iTTEzNTguMTc1LDc0Mi44MjkgQzEzNDEuNTM1NCw3NDIuODI5IDEzNjIuMDgzMyw3NDIuODI5IDEzNDUuMTgxMiw3NDIuODI5ICIgZmlsbD0ibm9uZSIgaWQ9ImRpbV9mYW1pbGlhLWRpbV9jYXRlZ29yaWEiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjEzNjQuMDA4MyIgeDI9IjEzNjQuMDA4MyIgeTE9IjczNi45OTU2IiB5Mj0iNzQ4LjY2MjMiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSIxMzU5LjYzMzMiIHgyPSIxMzU5LjYzMzMiIHkxPSI3MzYuOTk1NiIgeTI9Ijc0OC42NjIzIi8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iMTM1OC4xNzUiIHgyPSIxMzY5Ljg0MTciIHkxPSI3NDIuODI5IiB5Mj0iNzQyLjgyOSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjEzMzAuNTk3OSIgeDI9IjEzMTguOTMxMiIgeTE9Ijc0Mi44MjkiIHkyPSI3NTEuNTc5Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iMTMzMC41OTc5IiB4Mj0iMTMxOC45MzEyIiB5MT0iNzQyLjgyOSIgeTI9IjczNC4wNzkiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSIxMzMwLjU5NzkiIHgyPSIxMzE4LjkzMTIiIHkxPSI3NDIuODI5IiB5Mj0iNzQyLjgyOSIvPjxlbGxpcHNlIGN4PSIxMzM5LjM0NzkiIGN5PSI3NDIuODI5IiBmaWxsPSJub25lIiByeD0iNS44MzMzIiByeT0iNS44MzMzIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48L2c+PCEtLWxpbmsgaGVjaG8gdG8gZGltX2NpdWRhZC0tPjwhLS1saW5rIGRpbV9jaXVkYWQgdG8gaGVjaG8tLT48ZyBpZD0ibGlua19kaW1fY2l1ZGFkX2hlY2hvIj48cGF0aCBjb2RlTGluZT0iMTA0IiBkPSJNNjM2LjM4NzUsMTAxNi44MjA2IEM2MzYuMzg3NSw5OTYuOTQzNiA2MzYuMzg3NSwxMDEzLjQyMjcgNjM2LjM4NzUsOTkxLjQwMTkgIiBmaWxsPSJub25lIiBpZD0iZGltX2NpdWRhZC1oZWNobyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iNjQyLjIyMDgiIHgyPSI2MzAuNTU0MiIgeTE9IjEwMjIuNjU0IiB5Mj0iMTAyMi42NTQiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI2NDIuMjIwOCIgeDI9IjYzMC41NTQyIiB5MT0iMTAxOC4yNzkiIHkyPSIxMDE4LjI3OSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjYzNi4zODc1IiB4Mj0iNjM2LjM4NzUiIHkxPSIxMDE2LjgyMDYiIHkyPSIxMDI4LjQ4NzMiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI2MzYuMzg3NSIgeDI9IjYyNy42Mzc1IiB5MT0iOTc2LjgxODYiIHkyPSI5NjUuMTUxOSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjYzNi4zODc1IiB4Mj0iNjQ1LjEzNzUiIHkxPSI5NzYuODE4NiIgeTI9Ijk2NS4xNTE5Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iNjM2LjM4NzUiIHgyPSI2MzYuMzg3NSIgeTE9Ijk3Ni44MTg2IiB5Mj0iOTY1LjE1MTkiLz48ZWxsaXBzZSBjeD0iNjM2LjM4NzUiIGN5PSI5ODUuNTY4NiIgZmlsbD0ibm9uZSIgcng9IjUuODMzMyIgcnk9IjUuODMzMyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7Ii8+PC9nPjwhLS1saW5rIGRpbV9jaXVkYWQgdG8gZGltX3pvbmEtLT48IS0tbGluayBkaW1fem9uYSB0byBkaW1fY2l1ZGFkLS0+PGcgaWQ9ImxpbmtfZGltX3pvbmFfZGltX2NpdWRhZCI+PHBhdGggY29kZUxpbmU9IjEwNSIgZD0iTTUzMC4yNzkyLDExMDguODcwNiBDNTQ3LjE1MjEsMTEwOC44NzA2IDUyNi45MjUsMTEwOC44NzA2IDU0NC4wMDIxLDExMDguODcwNiAiIGZpbGw9Im5vbmUiIGlkPSJkaW1fem9uYS1kaW1fY2l1ZGFkIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI1MjQuNDQ1OCIgeDI9IjUyNC40NDU4IiB5MT0iMTExNC43MDQiIHkyPSIxMTAzLjAzNzMiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI1MjguODIwOCIgeDI9IjUyOC44MjA4IiB5MT0iMTExNC43MDQiIHkyPSIxMTAzLjAzNzMiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI1MzAuMjc5MiIgeDI9IjUxOC42MTI1IiB5MT0iMTEwOC44NzA2IiB5Mj0iMTEwOC44NzA2Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjQ1ODM7IiB4MT0iNTU4LjU4NTQiIHgyPSI1NzAuMjUyMSIgeTE9IjExMDguODcwNiIgeTI9IjExMDAuMTIwNiIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS40NTgzOyIgeDE9IjU1OC41ODU0IiB4Mj0iNTcwLjI1MjEiIHkxPSIxMTA4Ljg3MDYiIHkyPSIxMTE3LjYyMDYiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiIHgxPSI1NTguNTg1NCIgeDI9IjU3MC4yNTIxIiB5MT0iMTEwOC44NzA2IiB5Mj0iMTEwOC44NzA2Ii8+PGVsbGlwc2UgY3g9IjU0OS44MzU0IiBjeT0iMTEwOC44NzA2IiBmaWxsPSJub25lIiByeD0iNS44MzMzIiByeT0iNS44MzMzIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuNDU4MzsiLz48L2c+PHJlY3QgZmlsbD0ibm9uZSIgaGVpZ2h0PSIxMDguMzQ4MiIgaWQ9Il9sZWdlbmQiIHJ4PSI1LjgzMzMiIHJ5PSI1LjgzMzMiIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS40NTgzOyIgd2lkdGg9IjY3NS43NjgiIHg9IjQ0MC4xMTQyIiB5PSIxMjczLjY2OTUiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjAuNDE2NyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI0NjcuNjE5NCIgeD0iNDU5LjA3MjUiIHk9IjEzMTEuNzc4NCI+RWwgaGVjaG8gc2lndWUgZW4gZWwgY2VudHJvLCBpZ3VhbCBxdWUgZW4gbGEgZXN0cmVsbGEuPC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMC40MTY3IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjYzNy44NTE0IiB4PSI0NTkuMDcyNSIgeT0iMTMzNS4yNTU2Ij5MYXMgdGFibGFzIGF6dWxlcyB0b2NhbiBlbCBoZWNobzsgbGFzIGJsYW5jYXMgc29uIG5pdmVsZXMgZGUgamVyYXJxdSYjMjM3O2EuPC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMC40MTY3IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjU0Ny4wMTMxIiB4PSI0NTkuMDcyNSIgeT0iMTM1OC43MzI4Ij5QYXJhIGxsZWdhciBhIGZhbWlsaWEgaGF5IHF1ZSBhdHJhdmVzYXIgcHJvZHVjdG8geSBjYXRlZ29yJiMyMzc7YS48L3RleHQ+PCEtLVNSQz1bVExOMVJqaW0zQnR4QXhac0xZcDVzV1BSV0hLNXJnNi1SOFMwRW12M2U1WVNlcU1NTkNkRWFCUnhmOXJ0dHR2aWI2cDlTa3BjTzRVRnIyRnZJNWNsWDJmYW9uN0dEYUJneXhnalBEUThIWUJTc3VTTUFtUWVlRDJyMWQ5STBsUzhWX18wNWVrakhfUWU2ZlBqMVZxalgyYWFQZE9kTENxQ2dxMEFYU3NYSGoyY3NVaDRtNmkxNXlpdDJROHFIdWlyTkJyREdDRktwZTdCUEdBazZFVDJiTjJURWtmTXlPX1FBM0k0OW1QQUpaRzdVQ2UweGJZbkF0ajdnR3NTdmx4ZEJEZm1EM3J3VU5NUE56cUpjY2xMcDY1Vm4yRjJuTU5zQXlqd3pYQ2tnbEx0NGVJVDBCQ0dMbkhZY1JfQkZfWm1QczF0Rk5ucGlfZnFVcWxPT2E0Rlp6NlJBUTdmTFE2YjluVGlSS2J4bk94Wk0ybWhNa2lPQVcyWGUyNVFqOG0zMWxZT2tQMjJiWFk5LV9NcVljME9xbWVVM0JIR2tqZU9kNGFhVHBrSW03d0VyZHc4VkUxa2hheHBrX213YmFCQ0ROQjFhcUJFR0JOTHNpdE5pUG1aZFZGV0ZTZXdITWtaVUxpQ2dHTGRxTkI2MXoxSjV1b0k5aldMTXpLcXF3eDBHamtmYjg0clFYZDNKQ0hDNFhXclFUVXdDSzFSNjU0Tkdna082TWttcjRRbTZKNXpydTl6dzZGU0NQY0diNm1yZ2hKN2V3Mmk0bEI1Y0JycmNGeFVVbjlsZTFjVFcwd1RMRTl4QzlKSGpNR3daUTVMZW04eTY1bVVqTmVmVE1VQThScFY5RWItVHFobGUzTWdsVjJUN214eXVZanoyM2NnUnJwX0w4amtjQkZIOE9xVUhmSlJQZjRVajJtelRDVC03TEx0RWtPdW1YWGJlc2NSWkhQeEVud0VFVF9HY1FFdU5OTDNLeEFhRnRDcUpndktma1Zkbks4X3BTZEpNcnZJUFI4bkxaZ24zOEtiZDJFTG1aMmNDU1ZRVDFMRGdGcjBmQml3NEpBOTlJZUU2enFxa2c4ZmtQVnp2eW9BaWFMdFpRQTRXV2VuLVpLR24yR3lUQlhheGxlckEyS3hmdXNWUUh1UmpmN3FPZS1qSDVmZi1sWXV4UHhtRkpXSnNMTDFSd2lMdFNqeFQ3dnEyX3owbXluMy0gLSAtdGZyaEhER1lJQ2NDNk0zWGZpNks3N3ZlclhrdEhhWXFBVUdZN3RuREdGTHJMc055MF0tLT48L2c+PC9zdmc+" alt="Esquema en copo de nieve del hecho de venta">
+<figcaption>
+Figura 3. Copo de nieve de ventas. El hecho sigue en el centro; cliente,
+producto y ciudad se abren en tablas de jerarquía. Fuente editable:
+<code>diagramas/uml/olap-copo.puml</code>.
+</figcaption>
+</figure>
+<p>El copo <strong>acerca la dimensión al modelo lógico</strong> de la
+guía ER: menos texto repetido y una fila por categoría o por zona. El
+costo lo paga la consulta: más <code>JOIN</code>, más claves y un
+diagrama más difícil de leer para negocio.</p>
+<p>Usa copo cuando la jerarquía es profunda y se comparte fuera del
+hecho, cuando el espacio o el mantenimiento de un atributo repetido sí
+importan, o cuando Silver ya publica esas entidades y Gold solo las
+referencia. No uses copo solo porque el OLTP estaba en 3NF.</p>
+<p>DDL de las ramas que la estrella dejaba dentro de la dimensión:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> dim_segmento (</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  sk_segmento <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  segmento    <span class="dt">VARCHAR</span>(<span class="dv">40</span>) <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> dim_cliente (</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  sk_cliente  <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  id_cliente  BIGINT       <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  nombre      <span class="dt">VARCHAR</span>(<span class="dv">120</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  sk_segmento <span class="dt">INT</span>          <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> dim_familia (</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  sk_familia  <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  familia     <span class="dt">VARCHAR</span>(<span class="dv">80</span>) <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> dim_categoria (</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  sk_categoria <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  categoria    <span class="dt">VARCHAR</span>(<span class="dv">80</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  sk_familia   <span class="dt">INT</span>         <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> dim_producto (</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  sk_producto  <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  sku          <span class="dt">VARCHAR</span>(<span class="dv">32</span>)  <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  descripcion  <span class="dt">VARCHAR</span>(<span class="dv">200</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  sk_categoria <span class="dt">INT</span>          <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> dim_zona (</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  sk_zona    <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  zona_envio <span class="dt">VARCHAR</span>(<span class="dv">40</span>) <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> dim_ciudad (</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  sk_ciudad <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  ciudad    <span class="dt">VARCHAR</span>(<span class="dv">80</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  sk_zona   <span class="dt">INT</span>         <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<p>La misma pregunta de venta por categoría, en copo, añade un
+<code>JOIN</code>:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  f.anio,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  f.mes,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  c.categoria,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">SUM</span>(v.importe) <span class="kw">AS</span> venta</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> hecho_venta <span class="kw">AS</span> v</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> dim_fecha <span class="kw">AS</span> f <span class="kw">ON</span> f.sk_fecha <span class="op">=</span> v.sk_fecha</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> dim_producto <span class="kw">AS</span> p <span class="kw">ON</span> p.sk_producto <span class="op">=</span> v.sk_producto</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> dim_categoria <span class="kw">AS</span> c <span class="kw">ON</span> c.sk_categoria <span class="op">=</span> p.sk_categoria</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> f.anio <span class="op">=</span> <span class="dv">2026</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> f.anio, f.mes, c.categoria</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> f.anio, f.mes, c.categoria;</span></code></pre></div>
+<p>Si el reporte pide familia, el copo añade otro <code>JOIN</code> a
+<code>dim_familia</code>. En la estrella, <code>familia</code> ya es una
+columna de <code>dim_producto</code>.</p>
+<h3 id="estrella-frente-a-copo-de-nieve">Estrella frente a copo de
+nieve</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Estrella</th>
+<th>Copo de nieve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tablas por eje</td>
+<td>Una dimensión ancha.</td>
+<td>Varias tablas de jerarquía.</td>
+</tr>
+<tr>
+<td><code>JOIN</code> de un corte típico</td>
+<td>Hecho + dimensión.</td>
+<td>Hecho + cada nivel de la jerarquía.</td>
+</tr>
+<tr>
+<td>Redundancia</td>
+<td>La categoría se repite en cada producto.</td>
+<td>La categoría vive en una sola fila.</td>
+</tr>
+<tr>
+<td>Lectura de negocio</td>
+<td>El diagrama se parece a la pregunta.</td>
+<td>Hay que seguir la cadena de claves.</td>
+</tr>
+<tr>
+<td>SCD de un atributo alto</td>
+<td>Se actualiza en la dimensión ancha.</td>
+<td>Se actualiza en la tabla del nivel.</td>
+</tr>
+<tr>
+<td>Espacio</td>
+<td>Mayor, casi nunca decisivo.</td>
+<td>Menor.</td>
+</tr>
+<tr>
+<td>Capa recomendada</td>
+<td>Gold de consumo y BI.</td>
+<td>Silver, o Gold si la jerarquía es profunda.</td>
+</tr>
+</tbody>
+</table>
+<p>Las dos formas pueden convivir. Un diseño habitual es
+<strong>estrella híbrida</strong>: <code>dim_fecha</code> y
+<code>dim_cliente</code> anchas, y <code>dim_producto</code> en copo
+porque familia, categoría y producto ya existen como entidades
+mantenidas. El hecho no cambia. Cambia solo cómo se llega al
+atributo.</p>
+<p>La herramienta de BI puede aplanar el copo en una vista de estrella.
+El almacén guarda la jerarquía normalizada; el consumo ve columnas
+<code>categoria</code> y <code>familia</code> como si fueran de la
+dimensión. Esa vista es Gold de lectura. No sustituye declarar el grano
+ni las claves.</p>
+<p>Una dimensión <strong>conforme</strong> se comparte entre hechos, en
+estrella o en copo. <code>dim_fecha</code> sirve a ventas y a
+devoluciones. Si cada mart inventa su propia fecha, o su propia
+jerarquía de producto, los reportes dejan de cuadrar.</p>
+<h3 id="cambios-lentos">Cambios lentos</h3>
+<p>Un cliente cambia de segmento. El análisis histórico tiene que
+decidir si las ventas viejas siguen con el segmento de entonces.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué hace</th>
+<th>Cuándo usarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SCD 1</td>
+<td>Sobrescribe el atributo.</td>
+<td>El valor anterior no importa.</td>
+</tr>
+<tr>
+<td>SCD 2</td>
+<td>Cierra la fila vigente y abre otra con nueva <code>sk_*</code>.</td>
+<td>Hay que reportar el valor que tenía en la fecha del hecho.</td>
+</tr>
+<tr>
+<td>SCD 3</td>
+<td>Guarda el valor actual y el anterior en columnas.</td>
+<td>Solo importa un cambio, no toda la historia.</td>
+</tr>
+</tbody>
+</table>
+<p>SCD 2 es el patrón habitual cuando el negocio pregunta “ventas por
+segmento en marzo” y el segmento de un cliente cambió en abril. El hecho
+apunta a la <code>sk_cliente</code> vigente en la fecha de la venta.</p>
+<h2 id="crear-el-data-warehouse">Crear el data warehouse</h2>
+<p>Crear el warehouse es publicar un modelo de consumo, no copiar el
+OLTP tabla a tabla.</p>
+<ol type="1">
+<li><strong>Elegir el proceso de negocio.</strong> Aquí, la venta por
+línea de pedido.</li>
+<li><strong>Declarar el grano.</strong> Una fila por línea.</li>
+<li><strong>Elegir las dimensiones.</strong> Fecha, cliente, producto,
+ciudad.</li>
+<li><strong>Elegir la forma.</strong> Estrella para el consumo; copo
+solo en la jerarquía que lo justifique.</li>
+<li><strong>Elegir las medidas.</strong> Cantidad, importe, costo.</li>
+<li><strong>Diseñar las claves.</strong> Sustitutas en dimensiones; el
+hecho guarda esas claves y el identificador degenerado del pedido si
+hace falta rastrear el origen.</li>
+<li><strong>Definir la historia.</strong> SCD 1 o SCD 2 por
+atributo.</li>
+<li><strong>Cargar desde Silver</strong>, no desde el CSV crudo.</li>
+<li><strong>Publicar</strong> tablas o vistas con nombres de negocio y
+permisos de lectura.</li>
+</ol>
+<p>DDL mínimo de la estrella:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> dim_fecha (</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  sk_fecha     <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  fecha        <span class="dt">DATE</span>        <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  anio         <span class="dt">SMALLINT</span>    <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  mes          <span class="dt">SMALLINT</span>    <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  dia_semana   <span class="dt">VARCHAR</span>(<span class="dv">12</span>) <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> dim_cliente (</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  sk_cliente   <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  id_cliente   BIGINT      <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  nombre       <span class="dt">VARCHAR</span>(<span class="dv">120</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  segmento     <span class="dt">VARCHAR</span>(<span class="dv">40</span>)  <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  vigente_desde <span class="dt">DATE</span>       <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  vigente_hasta <span class="dt">DATE</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  es_vigente   <span class="dt">BOOLEAN</span>     <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> dim_producto (</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  sk_producto  <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  sku          <span class="dt">VARCHAR</span>(<span class="dv">32</span>)  <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  descripcion  <span class="dt">VARCHAR</span>(<span class="dv">200</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  categoria    <span class="dt">VARCHAR</span>(<span class="dv">80</span>)  <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  familia      <span class="dt">VARCHAR</span>(<span class="dv">80</span>)  <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> dim_ciudad (</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  sk_ciudad    <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  ciudad       <span class="dt">VARCHAR</span>(<span class="dv">80</span>)  <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  zona_envio   <span class="dt">VARCHAR</span>(<span class="dv">40</span>)  <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> hecho_venta (</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>  sk_fecha     <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>  sk_cliente   <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>  sk_producto  <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  sk_ciudad    <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  id_pedido    BIGINT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>  num_linea    <span class="dt">SMALLINT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>  cantidad     <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">3</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>  importe      <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>  costo        <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>  <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (id_pedido, num_linea)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<p><code>id_pedido</code> y <code>num_linea</code> son dimensiones
+degeneradas: identifican el origen y no merecen tabla propia. El grano
+queda protegido por esa PK. <code>BOOLEAN</code> es de PostgreSQL; en
+SQL Server el equivalente habitual es <code>BIT</code>. El
+<code>MERGE</code> de más abajo es T-SQL y SQL estándar; en PostgreSQL
+el mismo efecto se escribe con <code>INSERT ... ON CONFLICT</code>.</p>
+<p>Una consulta OLAP típica no recorre el operativo. Agrupa el
+hecho:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  f.anio,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  f.mes,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  p.categoria,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">SUM</span>(v.importe) <span class="kw">AS</span> venta,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">SUM</span>(v.importe) <span class="op">-</span> <span class="fu">SUM</span>(v.costo) <span class="kw">AS</span> margen</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> hecho_venta <span class="kw">AS</span> v</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> dim_fecha <span class="kw">AS</span> f <span class="kw">ON</span> f.sk_fecha <span class="op">=</span> v.sk_fecha</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> dim_producto <span class="kw">AS</span> p <span class="kw">ON</span> p.sk_producto <span class="op">=</span> v.sk_producto</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> f.anio <span class="op">=</span> <span class="dv">2026</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> f.anio, f.mes, p.categoria</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> f.anio, f.mes, p.categoria;</span></code></pre></div>
+<p>El warehouse puede vivir en un motor relacional (PostgreSQL, SQL
+Server, Azure SQL) o en un motor columnar. Lo que no cambia es el
+contrato: grano, dimensiones y medidas. Los índices del operativo no se
+copian tal cual. En OLAP pesan más el particionado por fecha, las
+estadísticas y, si el motor lo ofrece, el almacenamiento columnar.</p>
+<p>Un <strong>data mart</strong> es un recorte del warehouse para un
+área: ventas, inventario, cobranza. Varios marts que comparten
+dimensiones conformes forman el warehouse. Un mart aislado, con su
+propia definición de cliente, es un silo.</p>
+<h2 id="crear-el-data-lake">Crear el data lake</h2>
+<p>Crear el lake es decidir zonas, formato, partición y linaje. El lake
+no nace como “una carpeta para todo”.</p>
+<ol type="1">
+<li><strong>Landing.</strong> El origen deposita archivos o el CDC
+escribe cambios. Landing no es Bronze: el socio todavía considera suyo
+ese archivo.</li>
+<li><strong>Bronze.</strong> Copia gobernada, inmutable por lote, con
+<code>_source_path</code>, <code>_loaded_at_utc</code> y
+<code>batch_id</code>. Formato habitual: Parquet.</li>
+<li><strong>Silver.</strong> Tipos corregidos, duplicados resueltos,
+claves naturales alineadas, nulos tratados. Es la capa que otros
+procesos pueden reutilizar.</li>
+<li><strong>Partición.</strong> Casi siempre por fecha de evento o de
+llegada: <code>anio=2026/mes=03</code>. Evita leer el lake entero para
+un mes.</li>
+<li><strong>Catálogo.</strong> Cada tabla Silver tiene dueño, grano y
+regla de calidad. Sin catálogo, el lake se vuelve un pantano.</li>
+<li><strong>Retención.</strong> Bronze se guarda el tiempo que haga
+falta para reprocesar y auditar. Landing puede vaciarse cuando Bronze
+confirma el lote.</li>
+</ol>
+<p>Convención de rutas del caso:</p>
+<pre class="text"><code>landing/pedidos/2026/03/01/pedidos.csv
+bronze/pedidos/anio=2026/mes=03/lote=20260301T0200/
+silver/linea_pedido/anio=2026/mes=03/
+gold/hecho_venta/</code></pre>
+<p>Bronze no corrige el negocio. Si el CSV trae <code>cantidad</code>
+como texto, Bronze lo conserva y anota el lote. Silver convierte el tipo
+y rechaza o aparta la fila inválida. Gold solo ve líneas que ya pasaron
+esa regla.</p>
+<p>El lake admite datos que el warehouse no quiere en el hecho: el JSON
+original del pedido, el log de la pasarela, el evento de clic. Esos
+datos sirven a reproceso, auditoría y ciencia de datos. El tablero de
+margen no los lee.</p>
+<p><strong>Esquema al leer</strong> significa que un archivo puede
+aterrizar sin el modelo final. Eso no autoriza a no documentar el
+esquema. Silver sí declara columnas y tipos. Gold sí declara el
+grano.</p>
+<h2 id="carga-hacia-gold">Carga hacia Gold</h2>
+<p>La carga de Gold lee Silver, no landing.</p>
+<ol type="1">
+<li>Cargar o actualizar dimensiones. Un cliente nuevo abre fila. Un
+cambio SCD 2 cierra la vigente y abre otra.</li>
+<li>Resolver las <code>sk_*</code> de cada línea Silver contra las
+dimensiones vigentes en la fecha del hecho.</li>
+<li>Insertar o fusionar el hecho por el grano
+<code>(id_pedido, num_linea)</code>.</li>
+<li>Reconciliar: conteo de líneas Silver frente a filas del hecho, suma
+de importes frente al origen.</li>
+<li>Publicar la fecha de corte. El tablero muestra hasta qué momento
+está completo el día.</li>
+</ol>
+<p>Una fusión incremental del hecho, en SQL genérico:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">MERGE</span> <span class="kw">INTO</span> hecho_venta <span class="kw">AS</span> d</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">USING</span> silver_linea_resuelta <span class="kw">AS</span> s</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> d.id_pedido <span class="op">=</span> s.id_pedido</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a> <span class="kw">AND</span> d.num_linea <span class="op">=</span> s.num_linea</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="cf">WHEN</span> MATCHED <span class="cf">THEN</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">UPDATE</span> <span class="kw">SET</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    cantidad <span class="op">=</span> s.cantidad,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    importe <span class="op">=</span> s.importe,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    costo <span class="op">=</span> s.costo</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="cf">WHEN</span> <span class="kw">NOT</span> MATCHED <span class="cf">THEN</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">INSERT</span> (</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    sk_fecha, sk_cliente, sk_producto, sk_ciudad,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    id_pedido, num_linea, cantidad, importe, costo</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="kw">VALUES</span> (</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    s.sk_fecha, s.sk_cliente, s.sk_producto, s.sk_ciudad,</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    s.id_pedido, s.num_linea, s.cantidad, s.importe, s.costo</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  );</span></code></pre></div>
+<p>Si una línea no encuentra dimensión, no se inventa la clave. Se
+aparta a una tabla de rechazo y se corrige Silver o la dimensión. Un
+hecho con <code>sk_cliente</code> nula rompe los cortes por cliente y
+esconde el error.</p>
+<p>La reconciliación es parte de la carga, no un informe posterior. Si
+Silver tiene 1 200 líneas del día y el hecho tiene 1 180, faltan 20. El
+tablero no se da por cerrado.</p>
+<h2 id="consumo-olap">Consumo OLAP</h2>
+<p>El consumidor habitual es una herramienta de BI o un modelo semántico
+encima de Gold. Esa capa define medidas (<code>venta</code>,
+<code>margen</code>), jerarquías (<code>año &gt; mes &gt; día</code>) y
+permisos. No vuelve a limpiar el CSV.</p>
+<p>Operaciones OLAP clásicas, dichas en el caso:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Qué hace</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slice</td>
+<td>Fija un valor de una dimensión.</td>
+<td>Ventas de marzo.</td>
+</tr>
+<tr>
+<td>Dice</td>
+<td>Fija varios valores.</td>
+<td>Marzo, zona Norte, categoría teclados.</td>
+</tr>
+<tr>
+<td>Drill-down</td>
+<td>Baja de un nivel a otro más fino.</td>
+<td>De mes a día.</td>
+</tr>
+<tr>
+<td>Roll-up</td>
+<td>Sube a un nivel más agregado.</td>
+<td>De ciudad a zona.</td>
+</tr>
+<tr>
+<td>Pivot</td>
+<td>Cambia el eje que va en filas o columnas.</td>
+<td>Categorías en columnas, meses en filas.</td>
+</tr>
+</tbody>
+</table>
+<p>Esas operaciones piden dimensiones con jerarquías limpias. Si
+<code>dim_fecha</code> no tiene mes, el drill-down se improvisa en cada
+reporte.</p>
+<p>El warehouse sirve a preguntas repetibles. El lake sirve a preguntas
+nuevas sobre el detalle. Un científico que necesita el JSON original lee
+Bronze o Silver. Un director que pregunta el margen del mes lee
+Gold.</p>
+<h2 id="calidad-y-gobierno-mínimo">Calidad y gobierno mínimo</h2>
+<p>OLAP hereda la calidad de la carga. Cuatro controles bastan para
+empezar:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Control</th>
+<th>Qué comprueba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Completitud</td>
+<td>El lote del día llegó a Bronze y se promovió.</td>
+</tr>
+<tr>
+<td>Unicidad</td>
+<td>El grano del hecho no se duplica.</td>
+</tr>
+<tr>
+<td>Integridad</td>
+<td>Toda <code>sk_*</code> del hecho existe en su dimensión.</td>
+</tr>
+<tr>
+<td>Cuadre</td>
+<td>La suma de <code>importe</code> coincide con Silver y, si aplica,
+con el origen.</td>
+</tr>
+</tbody>
+</table>
+<p>Cada tabla Gold tiene dueño de negocio: quién define qué es un
+cliente activo, qué es una venta, qué día cierra el corte. Sin esa
+definición, dos tableros miden cosas distintas con el mismo nombre.</p>
+<p>Los datos personales del OLTP no se copian al lake “por si acaso”.
+Silver y Gold llevan solo lo que el análisis necesita. El detalle
+identificable, si debe conservarse, queda en una zona con acceso más
+estrecho.</p>
+<h2 id="antipatrones-frecuentes">Antipatrones frecuentes</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Antipatrón</th>
+<th>Por qué duele</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reportar contra el OLTP</td>
+<td>Frena la operación y mezcla modelos.</td>
+<td>Copiar a lake o warehouse y leer ahí.</td>
+</tr>
+<tr>
+<td>Copiar el ER 3NF al warehouse</td>
+<td>El BI reconstruye el negocio con muchos JOIN.</td>
+<td>Modelar hechos y dimensiones.</td>
+</tr>
+<tr>
+<td>Lake sin capas</td>
+<td>Nadie sabe qué archivo es el bueno.</td>
+<td>Landing, Bronze, Silver y Gold.</td>
+</tr>
+<tr>
+<td>Gold leído desde el CSV</td>
+<td>Cada reporte limpia a su manera.</td>
+<td>Gold solo desde Silver.</td>
+</tr>
+<tr>
+<td>Hecho sin grano declarado</td>
+<td>Unas filas son pedidos y otras, líneas.</td>
+<td>Una frase: una fila es…</td>
+</tr>
+<tr>
+<td>Dimensión no conforme</td>
+<td>Ventas y devoluciones no cuadran.</td>
+<td>Compartir <code>dim_fecha</code>, <code>dim_cliente</code>,
+<code>dim_producto</code>.</td>
+</tr>
+<tr>
+<td>SCD 1 en un atributo histórico</td>
+<td>Marzo cambia cuando el cliente cambia en abril.</td>
+<td>SCD 2 en ese atributo.</td>
+</tr>
+<tr>
+<td>Carga sin cuadre</td>
+<td>El tablero publica un día incompleto.</td>
+<td>Reconciliar conteos e importes antes de publicar.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="checklist-de-creación">Checklist de creación</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Procesos de negocio y granos
+declarados.</label></li>
+<li><label><input type="checkbox"></input>Forma estrella, copo o híbrida
+elegida y documentada.</label></li>
+<li><label><input type="checkbox"></input>Dimensiones conformes y política SCD
+por atributo.</label></li>
+<li><label><input type="checkbox"></input>Lake con landing, Bronze y Silver,
+partición y linaje.</label></li>
+<li><label><input type="checkbox"></input>Gold cargado desde Silver, no desde
+landing.</label></li>
+<li><label><input type="checkbox"></input>Rechazos visibles cuando falta una
+dimensión.</label></li>
+<li><label><input type="checkbox"></input>Cuadre de conteos e importes antes
+de publicar el corte.</label></li>
+<li><label><input type="checkbox"></input>Consumo OLAP sobre Gold, con medidas
+y jerarquías acordadas.</label></li>
+<li><label><input type="checkbox"></input>Dueño de negocio para cada medida
+publicada.</label></li>
+</ul>
+<h2 id="glosario">Glosario</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Término</th>
+<th>En este documento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OLTP</td>
+<td>Carga transaccional: registrar pedidos, cobros y stock.</td>
+</tr>
+<tr>
+<td>OLAP</td>
+<td>Carga analítica: agregar y cortar historia por dimensiones.</td>
+</tr>
+<tr>
+<td>ROLAP</td>
+<td>OLAP calculado sobre tablas relacionales.</td>
+</tr>
+<tr>
+<td>MOLAP</td>
+<td>OLAP sobre cubos preagregados.</td>
+</tr>
+<tr>
+<td>HOLAP</td>
+<td>Combinación de ROLAP y MOLAP.</td>
+</tr>
+<tr>
+<td>Data warehouse</td>
+<td>Almacén integrado e histórico, modelado para análisis.</td>
+</tr>
+<tr>
+<td>Data lake</td>
+<td>Repositorio de detalle original o poco transformado.</td>
+</tr>
+<tr>
+<td>Lakehouse</td>
+<td>Lake con tablas y modelo de consumo encima de archivos
+abiertos.</td>
+</tr>
+<tr>
+<td>Data mart</td>
+<td>Recorte del warehouse para un área, con dimensiones
+compartidas.</td>
+</tr>
+<tr>
+<td>Landing</td>
+<td>Zona donde aterriza el archivo o el CDC, antes del lake
+gobernado.</td>
+</tr>
+<tr>
+<td>Bronze</td>
+<td>Capa cruda e inmutable, con linaje de lote.</td>
+</tr>
+<tr>
+<td>Silver</td>
+<td>Capa limpia y conforme, reutilizable.</td>
+</tr>
+<tr>
+<td>Gold</td>
+<td>Capa de consumo: hechos, dimensiones y agregados.</td>
+</tr>
+<tr>
+<td>Hecho</td>
+<td>Tabla del evento medible. Aquí, la línea de venta.</td>
+</tr>
+<tr>
+<td>Dimensión</td>
+<td>Eje descriptivo del análisis: fecha, cliente, producto, ciudad.</td>
+</tr>
+<tr>
+<td>Grano</td>
+<td>Qué representa una fila del hecho.</td>
+</tr>
+<tr>
+<td>Estrella</td>
+<td>Hecho en el centro y dimensiones en un solo nivel, con la jerarquía
+dentro de cada tabla.</td>
+</tr>
+<tr>
+<td>Copo de nieve</td>
+<td>Hecho en el centro y jerarquías partidas en tablas
+normalizadas.</td>
+</tr>
+<tr>
+<td>Estrella híbrida</td>
+<td>Unas dimensiones anchas y otras en copo, sobre el mismo hecho.</td>
+</tr>
+<tr>
+<td>Clave sustituta</td>
+<td>Identificador propio del warehouse, <code>sk_*</code>.</td>
+</tr>
+<tr>
+<td>Dimensión conforme</td>
+<td>Dimensión compartida por varios hechos o marts.</td>
+</tr>
+<tr>
+<td>SCD</td>
+<td>Tratamiento de un atributo que cambia con el tiempo.</td>
+</tr>
+<tr>
+<td>ETL</td>
+<td>Extraer, transformar y cargar.</td>
+</tr>
+<tr>
+<td>ELT</td>
+<td>Extraer, cargar y transformar en el destino.</td>
+</tr>
+<tr>
+<td>CDC</td>
+<td>Captura de cambios del sistema origen.</td>
+</tr>
+<tr>
+<td>Medida aditiva</td>
+<td>Número que se puede sumar por cualquier dimensión.</td>
+</tr>
+<tr>
+<td>Drill-down</td>
+<td>Bajar de un agregado a un detalle, de mes a día.</td>
+</tr>
+</tbody>
+</table>
+<section id="regenerar-el-pdf" class="unlisted fuera-del-pdf">
+<h2 class="unlisted">Regenerar el PDF</h2>
+<p>La fuente es este Markdown. El PDF se imprime desde el HTML que
+produce Pandoc. El script también regenera los SVG de PlantUML.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/build-olap-warehouse-lake-pdf.sh</span></code></pre></div>
+<p>Hacen falta Java, Graphviz (<code>dot</code>), Pandoc, Google Chrome
+y <code>puppeteer-core</code>. El PDF queda en
+<code>docs/olap-warehouse-lake.pdf</code>.</p>
+</section>
+</body>
+</html>

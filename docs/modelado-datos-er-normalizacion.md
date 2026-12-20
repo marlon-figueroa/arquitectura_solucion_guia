@@ -42,6 +42,7 @@ Orden recomendado:
 4. Normalización de 1NF a 5NF sobre el ejemplo.
 5. Índices físicos y comparativa breve PostgreSQL / SQL Server.
 6. Checklist y antipatrones.
+7. Glosario de términos.
 
 No sustituye el tuning de un motor concreto ni el gobierno de datos del banco; sirve como **marco de trabajo** antes de abrir un diseñador gráfico o escribir DDL.
 
@@ -484,3 +485,44 @@ El modelo **relacional normalizado** de esta guía sirve para **transacciones** 
 ## Referencias de herramientas
 
 Puedes dibujar ER con draw.io, dbdiagram.io, Data Modeler del vendor o extensiones de IDE; la notación importa menos que **acordar cardinalidades y nombres** con el equipo. Las fuentes PlantUML de las figuras viven en [diagramas/uml](../diagramas/uml/) y se pueden regenerar con el JAR de PlantUML del repositorio (`tools/plantuml.jar`), igual que la guía de arquitectura bancaria.
+
+## Glosario
+
+| Término | En este documento |
+| --- | --- |
+| Modelo de datos | Vocabulario y reglas: qué existe y cómo se relaciona. |
+| Esquema | Tablas, columnas, tipos, claves e índices en un SGBD. |
+| SGBD | Motor que almacena, valida y ejecuta SQL. Aquí, PostgreSQL o SQL Server. |
+| Modelo conceptual | Entidades, relaciones y cardinalidades, sin tipos ni índices. |
+| Modelo lógico | Tablas, PK, FK, UNIQUE y CHECK. |
+| Modelo físico | DDL, tipos del motor, índices y acciones de borrado. |
+| Entidad | Conjunto de instancias con identidad propia. En el caso, Cliente o Pedido. |
+| Atributo | Propiedad de una entidad o columna de una tabla. |
+| Relación | Vínculo entre entidades, con cardinalidad mínima y máxima. |
+| Cardinalidad | Cuántas instancias de un lado se enlazan con el otro. |
+| Pata de cuervo | Notación ER de las figuras: `1`, `0..*`, `1..*`. |
+| Chen | Notación ER con entidades en rectángulo y relaciones en rombo. |
+| PK | Clave primaria: identifica cada fila de la tabla. |
+| FK | Clave foránea: apunta a la PK de otra tabla. |
+| Clave sustituta | Identificador artificial. Aquí, las columnas `id_*`. |
+| Clave natural | Identificador de negocio. Aquí, `email` o `sku`. |
+| Tabla asociativa | Tabla que resuelve un N:M. Aquí, `linea_pedido`. |
+| 1NF | Valores atómicos: un solo valor por celda, sin listas. |
+| 2NF | Está en 1NF y no hay dependencia parcial de una PK compuesta. |
+| 3NF | Está en 2NF y no hay dependencia transitiva entre atributos no clave. |
+| BCNF | Toda dependencia funcional determinante es clave candidata. |
+| 4NF | Sin dependencias multivaluadas independientes en la misma tabla. |
+| 5NF | La reunión de proyecciones no inventa filas que el negocio no admite. |
+| Dependencia funcional | Un atributo determina el valor de otro. |
+| MVD | Dependencia multivaluada: una clave determina un conjunto de valores. |
+| Índice | Estructura auxiliar que acelera la búsqueda por clave. |
+| B-árbol | Estructura habitual de los índices en PostgreSQL y SQL Server. |
+| Clustered | En SQL Server, los datos de la tabla quedan ordenados por esa clave. |
+| Heap | En PostgreSQL, la tabla no queda ordenada por la PK. |
+| Índice compuesto | Índice sobre varias columnas. El orden de las columnas importa. |
+| Índice parcial | Índice solo sobre un subconjunto de filas, con `WHERE`. |
+| Covering | Índice que incluye columnas extra para no leer la tabla. En SQL Server, `INCLUDE`. |
+| DDL | Sentencias que crean o alteran el esquema, como `CREATE TABLE`. |
+| OLTP | Carga transaccional: pedidos, pagos e inventario operativo. |
+| OLAP | Carga analítica: hechos y dimensiones para BI. |
+| Normalización | Descomponer tablas para reducir redundancia y proteger la integridad. |
