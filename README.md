@@ -91,3 +91,16 @@ bash scripts/build-ollama-vscode-pdf.sh
 ```
 
 Mismos requisitos que el PDF de servicios en Linux (Pandoc, Chrome, `puppeteer-core`).
+
+## Qwen3.5 9B
+
+Guía de uso y configuración de `qwen3.5:9b` con Ollama: descarga, memoria, ventana de contexto, razonamiento, imágenes y la API local.
+
+- Fuente: [docs/qwen3.5-9b.md](docs/qwen3.5-9b.md)
+- PDF: [docs/qwen3.5-9b.pdf](docs/qwen3.5-9b.pdf)
+
+```bash
+bash scripts/build-qwen35-9b-pdf.sh
+```
+
+Mismos requisitos que el PDF de servicios en Linux (Pandoc, Chrome, `puppeteer-core`).
