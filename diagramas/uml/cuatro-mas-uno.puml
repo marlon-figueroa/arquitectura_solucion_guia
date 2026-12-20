@@ -1,0 +1,31 @@
+@startuml cuatro-mas-uno
+!include estilo.puml
+title Modelo 4+1 · cuatro vistas y los escenarios
+skinparam dpi 140
+skinparam nodesep 48
+skinparam ranksep 28
+skinparam Padding 6
+skinparam roundCorner 8
+skinparam defaultFontSize 12
+
+rectangle "Vista lógica\nfunciones y conceptos" as logica #F4F7FA
+rectangle "Vista de desarrollo\nmódulos y capas" as desarrollo #F4F7FA
+rectangle "Escenarios\nunen las cuatro vistas" as escenarios #FBF8FF
+rectangle "Vista de proceso\nejecución y fallos" as proceso #F4F7FA
+rectangle "Vista física\nnodos y despliegue" as fisica #F4F7FA
+
+logica -[hidden]down- escenarios
+desarrollo -[hidden]right- escenarios
+proceso -[hidden]left- escenarios
+fisica -[hidden]up- escenarios
+
+logica --> escenarios
+desarrollo --> escenarios
+proceso --> escenarios
+fisica --> escenarios
+
+legend bottom
+  Las cuatro vistas describen el mismo sistema desde un interés distinto.
+  Los escenarios, en el centro, recorren esas vistas y comprueban que encajan.
+endlegend
+@enduml

@@ -341,6 +341,52 @@ body.doc-olap-warehouse-lake figure.apaisada img {
   max-height: 162mm;
 }
 
+@page arquitectura-4-mas-1 {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "Arquitectura 4+1 · Banco Horizonte";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-arquitectura-4-mas-1 {
+  page: arquitectura-4-mas-1;
+}
+
+@page cuatro-mas-uno-apaisada {
+  size: A4 landscape;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "Arquitectura 4+1 · Banco Horizonte";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-arquitectura-4-mas-1 figure.apaisada {
+  page: cuatro-mas-uno-apaisada;
+}
+
+body.doc-arquitectura-4-mas-1 figure.apaisada img {
+  max-height: 162mm;
+}
+
 @page migracion-apaisada {
   size: A4 landscape;
   margin: 14mm 12mm 16mm 12mm;

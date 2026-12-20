@@ -144,3 +144,17 @@ bash scripts/build-olap-warehouse-lake-pdf.sh
 ```
 
 El script regenera los SVG y luego el PDF. Hacen falta Java, Graphviz (`dot`), Pandoc, Google Chrome y `puppeteer-core`.
+
+## Arquitectura 4+1
+
+Guía para documentar una arquitectura de solución con el modelo 4+1: vista lógica, de proceso, de desarrollo y física, unidas por escenarios. El caso es el canal de Banco Horizonte.
+
+- Fuente: [docs/arquitectura-4-mas-1.md](docs/arquitectura-4-mas-1.md)
+- PDF: [docs/arquitectura-4-mas-1.pdf](docs/arquitectura-4-mas-1.pdf)
+- Diagramas: [diagramas/export/cuatro-mas-uno.svg](diagramas/export/cuatro-mas-uno.svg), [diagramas/export/cuatro-mas-uno-escenarios.svg](diagramas/export/cuatro-mas-uno-escenarios.svg), [diagramas/export/cuatro-mas-uno-logica.svg](diagramas/export/cuatro-mas-uno-logica.svg), [diagramas/export/cuatro-mas-uno-proceso.svg](diagramas/export/cuatro-mas-uno-proceso.svg), [diagramas/export/cuatro-mas-uno-desarrollo.svg](diagramas/export/cuatro-mas-uno-desarrollo.svg), [diagramas/export/cuatro-mas-uno-fisica.svg](diagramas/export/cuatro-mas-uno-fisica.svg), [diagramas/export/cuatro-mas-uno-secuencia.svg](diagramas/export/cuatro-mas-uno-secuencia.svg)
+
+```bash
+bash scripts/build-arquitectura-4-mas-1-pdf.sh
+```
+
+El script regenera los SVG y luego el PDF. Hacen falta Java, Graphviz (`dot`), Pandoc, Google Chrome y `puppeteer-core`.

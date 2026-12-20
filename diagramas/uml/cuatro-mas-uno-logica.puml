@@ -1,0 +1,100 @@
+@startuml cuatro-mas-uno-logica
+!include estilo.puml
+title Vista lógica · vocabulario de la orden de pago
+skinparam dpi 140
+skinparam classAttributeIconSize 0
+skinparam nodesep 28
+skinparam ranksep 44
+skinparam defaultFontSize 12
+skinparam padding 4
+skinparam classFontStyle bold
+skinparam classFontSize 13
+skinparam classAttributeFontSize 12
+skinparam classStereotypeFontSize 11
+skinparam linetype polyline
+hide circle
+hide empty members
+
+enum TipoOrden {
+  INTERNA
+  INTERBANCARIA
+}
+
+enum EstadoOrden {
+  VALIDADA
+  FONDOS_RESERVADOS
+  ENVIADA
+  LIQUIDADA
+  RECHAZADA
+}
+
+class OrdenDePago {
+  +id
+  +claveIdempotencia
+  --
+  +validar()
+  +reservar()
+  +liquidar()
+  +rechazar()
+}
+
+class Dinero {
+  +monto
+  +moneda
+}
+
+class CuentaVista {
+  +numeroEnmascarado
+}
+
+class Beneficiario {
+  +alias
+  +bancoDestino
+}
+
+class ReferenciaDeAsiento {
+  +idAsientoCore
+}
+
+class CoreBancario <<externo>> {
+  +reservarFondos()
+  +confirmarDebito()
+}
+
+class Camara <<externo>> {
+  +enviarOrden()
+}
+
+TipoOrden -[hidden]right- OrdenDePago
+OrdenDePago -[hidden]right- EstadoOrden
+together {
+  class CoreBancario
+  class Dinero
+  class CuentaVista
+  class Beneficiario
+  class ReferenciaDeAsiento
+  class Camara
+}
+CoreBancario -[hidden]right- Dinero
+Dinero -[hidden]right- CuentaVista
+CuentaVista -[hidden]right- Beneficiario
+Beneficiario -[hidden]right- ReferenciaDeAsiento
+ReferenciaDeAsiento -[hidden]right- Camara
+TipoOrden -[hidden]down- CoreBancario
+OrdenDePago -[hidden]down- CuentaVista
+EstadoOrden -[hidden]down- Camara
+
+OrdenDePago -left-> TipoOrden
+OrdenDePago -right-> EstadoOrden
+OrdenDePago "1" *-- "1" Dinero : monto
+OrdenDePago "1" --> "1" CuentaVista : origen
+OrdenDePago "1" --> "0..1" Beneficiario : destino
+OrdenDePago "1" --> "0..*" ReferenciaDeAsiento : asiento
+OrdenDePago ..> CoreBancario : reserva
+OrdenDePago ..> Camara : envío
+
+legend bottom
+  CuentaVista es una proyección: el saldo vive en el core.
+  El diamante indica que el monto pertenece a la orden.
+endlegend
+@enduml

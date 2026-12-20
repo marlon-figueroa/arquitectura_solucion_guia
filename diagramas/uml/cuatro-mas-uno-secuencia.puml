@@ -1,0 +1,46 @@
+@startuml cuatro-mas-uno-secuencia
+!include estilo.puml
+title Escenario · pago a otro banco
+autonumber
+skinparam dpi 130
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam ParticipantPadding 8
+skinparam BoxPadding 4
+skinparam sequenceMessagePadding 2
+
+actor "Cliente" as cliente
+participant "App / BFF" as canal
+participant "Transferencias" as tr
+participant "Core" as core
+queue "Cola" as cola
+participant "Adaptador" as ad
+participant "Cámara" as cam
+
+== Aceptación síncrona ==
+cliente -> canal : pide el pago
+canal -> tr : orden + clave\nde idempotencia
+tr -> tr : valida en el dominio
+tr -> core : reserva fondos
+core --> tr : reserva aceptada
+tr -> cola : envío pendiente
+tr --> canal : 202 aceptada
+canal --> cliente : orden en curso
+
+== Envío asíncrono ==
+cola -> ad : entrega el pendiente
+ad -> cam : envía con la misma clave
+cam --> ad : acuse
+
+== Resultado ==
+alt la cámara liquida
+  cam -> ad : liquidada
+  ad -> core : confirma el débito
+  ad -> tr : estado liquidada
+else la cámara rechaza
+  cam -> ad : rechazada
+  ad -> core : libera la reserva
+  ad -> tr : estado rechazada
+end
+@enduml

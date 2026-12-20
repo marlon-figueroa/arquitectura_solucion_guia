@@ -1,0 +1,67 @@
+@startuml cuatro-mas-uno-desarrollo
+!include estilo.puml
+title Vista de desarrollo · módulos y capas del canal
+skinparam dpi 140
+skinparam nodesep 12
+skinparam ranksep 16
+skinparam componentStyle uml2
+skinparam linetype ortho
+skinparam defaultFontSize 12
+
+package "Presentación" as pres {
+  [app-movil] as app
+  [bff-movil] as bff
+}
+
+package "Aplicación" as apl {
+  [consulta-saldo] as saldo
+  [transferencias] as tr
+  [adaptador-camara] as ad
+  saldo -[hidden]right- tr
+  tr -[hidden]right- ad
+}
+
+package "Dominio" as dom {
+  [orden-de-pago] as orden
+}
+
+package "Infraestructura" as inf {
+  [clientes-core-idp] as cli
+  [persistencia-ordenes] as pers
+  [mensajeria] as msg
+}
+
+package "Entrega" as ent {
+  [pipeline] as pipe
+  [registro de imágenes] as reg
+}
+
+app -right-> bff
+bff -down-> saldo
+bff -down-> tr
+saldo -down-> cli
+tr -down-> orden
+tr -down-> pers
+tr -down-> msg
+ad -down-> msg
+ad -down-> cli
+pipe -right-> reg : publica
+reg ..> apl : imagen
+
+app -[hidden]right- bff
+saldo -[hidden]right- tr
+tr -[hidden]right- ad
+cli -[hidden]right- pers
+pers -[hidden]right- msg
+pipe -[hidden]right- reg
+pres -[hidden]down- apl
+apl -[hidden]down- dom
+dom -[hidden]right- inf
+dom -[hidden]down- ent
+inf -[hidden]down- ent
+
+legend bottom
+  Presentación llama a aplicación.
+  Aplicación usa dominio e infraestructura.
+endlegend
+@enduml

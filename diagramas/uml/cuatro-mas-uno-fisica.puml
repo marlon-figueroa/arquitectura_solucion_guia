@@ -1,0 +1,66 @@
+@startuml cuatro-mas-uno-fisica
+!include estilo.puml
+title Vista física · dónde corre cada pieza
+left to right direction
+skinparam dpi 140
+skinparam nodesep 12
+skinparam ranksep 22
+skinparam defaultFontSize 12
+
+node "Teléfono" as tel {
+  artifact "App móvil" as app
+}
+
+node "AWS" as aws {
+  node "Borde" as borde {
+    artifact "CloudFront, WAF\ny API Gateway" as gw
+  }
+  node "ECS Fargate · 2 zonas" as ecs {
+    artifact "BFF" as bff
+    artifact "Saldo" as saldo
+    artifact "Transferencias" as tr
+    artifact "Adaptador" as ad
+  }
+  together {
+    database "Órdenes\nMulti-AZ" as db
+    queue "Cola" as cola
+  }
+}
+
+node "Centro de datos" as dc {
+  node "IdP" as idp
+  node "Core" as core
+}
+
+node "Cámara" as camara
+
+app --> gw : HTTPS
+gw --> bff
+bff --> saldo
+bff --> tr
+bff --> idp : OIDC
+saldo --> core : privado
+tr --> db
+tr --> cola
+tr --> core : privado
+cola --> ad
+ad --> camara
+ad --> core : privado
+
+tel -[hidden]right- borde
+borde -[hidden]right- ecs
+ecs -[hidden]right- db
+db -[hidden]down- cola
+db -[hidden]right- camara
+ecs -[hidden]down- dc
+idp -[hidden]right- core
+bff -[hidden]down- saldo
+tr -[hidden]down- ad
+bff -[hidden]right- tr
+saldo -[hidden]right- ad
+
+legend bottom
+  El core y el IdP siguen fuera de AWS.
+  El canal no escribe el libro mayor.
+endlegend
+@enduml

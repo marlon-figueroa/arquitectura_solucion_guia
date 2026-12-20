@@ -1,0 +1,57 @@
+@startuml cuatro-mas-uno-escenarios
+!include estilo.puml
+title Vista +1 · escenarios de Banco Horizonte
+left to right direction
+skinparam dpi 140
+skinparam nodesep 14
+skinparam ranksep 32
+skinparam Padding 4
+skinparam defaultFontSize 12
+
+actor "Cliente" as cliente
+
+rectangle "Canal de banca digital" {
+  rectangle "Escenarios" {
+    usecase "Autenticarse" as UC_AUTH
+    usecase "Consultar saldo" as UC_SALDO
+    usecase "Transferir\ninternamente" as UC_INT
+    usecase "Pagar a\notro banco" as UC_EXT
+  }
+  rectangle "Pasos incluidos" {
+    usecase "Validar token" as UC_TOK
+    usecase "Reservar fondos" as UC_RES
+  }
+}
+
+actor "IdP del banco" as idp
+actor "Core bancario" as core
+actor "Cámara" as camara
+
+cliente -- UC_AUTH
+cliente -- UC_SALDO
+cliente -- UC_INT
+cliente -- UC_EXT
+
+UC_AUTH ..> UC_TOK : <<include>>
+UC_SALDO ..> UC_TOK : <<include>>
+UC_INT ..> UC_TOK : <<include>>
+UC_EXT ..> UC_TOK : <<include>>
+UC_INT ..> UC_RES : <<include>>
+UC_EXT ..> UC_RES : <<include>>
+
+UC_TOK -- idp
+UC_SALDO -- core
+UC_RES -- core
+UC_EXT -- camara
+
+idp -[hidden]down- core
+core -[hidden]down- camara
+UC_TOK -[hidden]right- idp
+UC_RES -[hidden]right- core
+UC_EXT -[hidden]right- camara
+
+legend bottom
+  <<include>> marca un paso obligatorio. Todos validan el token.
+  Transferir y pagar reservan fondos. Solo el pago a otro banco habla con la cámara.
+endlegend
+@enduml

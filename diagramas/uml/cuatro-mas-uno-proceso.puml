@@ -1,0 +1,47 @@
+@startuml cuatro-mas-uno-proceso
+!include estilo.puml
+title Vista de proceso · pago interbancario en ejecución
+skinparam dpi 140
+skinparam nodesep 14
+skinparam ranksep 18
+skinparam Padding 5
+skinparam defaultFontSize 12
+
+rectangle "Síncrono · el cliente espera" as sync {
+  rectangle "App móvil" as app
+  rectangle "BFF" as bff
+  rectangle "Transferencias" as tr
+  rectangle "Core\nreserva" as core
+}
+
+rectangle "Asíncrono · sigue tras el 202" as async {
+  database "Órdenes\ny outbox" as ordenes
+  queue "Cola de envío" as cola
+  rectangle "Adaptador" as ad
+  rectangle "Cámara" as camara
+  queue "Mensajes\nagotados" as dlq
+}
+
+app -right-> bff : HTTPS
+bff -right-> tr
+tr -right-> core : reserva
+tr -down-> ordenes : estado +\npendiente
+ordenes -right-> cola : publica
+cola -right-> ad : entrega
+ad -right-> camara : envío
+ad -up-> core : confirma\no libera
+cola -down-> dlq : agotados
+
+app -[hidden]right- bff
+bff -[hidden]right- tr
+tr -[hidden]right- core
+ordenes -[hidden]right- cola
+cola -[hidden]right- ad
+ad -[hidden]right- camara
+sync -[hidden]down- async
+
+legend bottom
+  Lo síncrono termina cuando el cliente recibe 202.
+  El envío a la cámara vive en otro proceso, con reintentos.
+endlegend
+@enduml
