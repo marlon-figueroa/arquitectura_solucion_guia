@@ -9,7 +9,8 @@
     "pdf:migracion-medallon": "bash scripts/build-migracion-medallon-pdf.sh",
     "pdf:modelado-datos": "bash scripts/build-modelado-datos-pdf.sh",
     "pdf:ollama-vscode": "bash scripts/build-ollama-vscode-pdf.sh",
-    "pdf:qwen35-9b": "bash scripts/build-qwen35-9b-pdf.sh"
+    "pdf:qwen35-9b": "bash scripts/build-qwen35-9b-pdf.sh",
+    "pdf:gemma4-e4b-it-qat": "bash scripts/build-gemma4-e4b-it-qat-pdf.sh"
   },
   "devDependencies": {
     "puppeteer-core": "^24.15.0"

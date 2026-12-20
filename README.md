@@ -104,3 +104,16 @@ bash scripts/build-qwen35-9b-pdf.sh
 ```
 
 Mismos requisitos que el PDF de servicios en Linux (Pandoc, Chrome, `puppeteer-core`).
+
+## Gemma 4 E4B QAT
+
+Guía de uso y configuración de `gemma4:e4b-it-qat` con Ollama: descarga, memoria, ventana de contexto, razonamiento, imágenes, rol `system`, herramientas y la API local.
+
+- Fuente: [docs/gemma4-e4b-it-qat.md](docs/gemma4-e4b-it-qat.md)
+- PDF: [docs/gemma4-e4b-it-qat.pdf](docs/gemma4-e4b-it-qat.pdf)
+
+```bash
+bash scripts/build-gemma4-e4b-it-qat-pdf.sh
+```
+
+Mismos requisitos que el PDF de servicios en Linux (Pandoc, Chrome, `puppeteer-core`).

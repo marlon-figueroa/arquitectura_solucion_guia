@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>gemma4-e4b-it-qat</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">@page {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+@page portada {
+size: A4 portrait;
+margin: 0;
+@bottom-left { content: none; }
+@bottom-right { content: none; }
+}
+@page servicio-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Servicio en Linux · systemd";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-servicio-linux {
+page: servicio-linux;
+}
+@page nginx-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "NGINX en Linux";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-nginx-linux {
+page: nginx-linux;
+}
+@page ollama-vscode {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Ollama · modelos locales · VS Code";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-ollama-vscode {
+page: ollama-vscode;
+}
+body.doc-ollama-vscode pre,
+body.doc-ollama-vscode pre code,
+body.doc-ollama-vscode pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-ollama-vscode div.sourceCode,
+body.doc-ollama-vscode pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page qwen35-9b {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Qwen3.5 · qwen3.5:9b · Ollama";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-qwen35-9b {
+page: qwen35-9b;
+}
+body.doc-qwen35-9b pre,
+body.doc-qwen35-9b pre code,
+body.doc-qwen35-9b pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-qwen35-9b div.sourceCode,
+body.doc-qwen35-9b pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page gemma4-e4b-it-qat {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Gemma 4 · gemma4:e4b-it-qat · Ollama";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-gemma4-e4b-it-qat {
+page: gemma4-e4b-it-qat;
+}
+body.doc-gemma4-e4b-it-qat pre,
+body.doc-gemma4-e4b-it-qat pre code,
+body.doc-gemma4-e4b-it-qat pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-gemma4-e4b-it-qat div.sourceCode,
+body.doc-gemma4-e4b-it-qat pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page migracion-medallon {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon {
+page: migracion-medallon;
+}
+@page modelado-datos {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos {
+page: modelado-datos;
+}
+@page modelado-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos figure.apaisada {
+page: modelado-apaisada;
+}
+@page migracion-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon figure.apaisada {
+page: migracion-apaisada;
+}
+@page apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+html {
+font-size: 10pt;
+}
+body {
+font-family: "ITC New Baskerville", Baskerville, "Libre Baskerville", serif;
+color: #232f3e;
+line-height: 1.45;
+margin: 0;
+hyphens: auto;
+-webkit-hyphens: auto;
+}
+h1, h2, h3, h4 {
+position: relative;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 700;
+line-height: 1.25;
+color: #1b2838;
+page-break-after: avoid;
+}
+h1 {
+font-size: 22pt;
+margin-bottom: 0.2em;
+}
+h2 {
+font-size: 16pt;
+margin-top: 1.3em;
+border-bottom: 1px solid #d5dde5;
+padding-bottom: 0.15em;
+}
+h3, h4 {
+font-weight: 500;
+font-size: 13pt;
+margin-top: 1.1em;
+}
+p, li {
+orphans: 3;
+widows: 3;
+}
+p {
+text-align: justify;
+}
+a {
+color: #1f4e79;
+text-decoration: none;
+}
+figure {
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+break-inside: avoid;
+}
+figure img {
+display: block;
+max-width: 100%;
+max-height: 220mm;
+width: auto;
+height: auto;
+margin: 0 auto;
+object-fit: contain;
+}
+figure.apaisada {
+page: apaisada;
+break-before: page;
+break-after: page;
+}
+figure.apaisada img {
+max-height: 155mm;
+width: 100%;
+}
+figcaption {
+font-style: italic;
+font-size: 10pt;
+margin-top: 0.35em;
+}
+table {
+border-collapse: collapse;
+width: calc(100% - 1pt);
+border-right: 1pt solid #5c6b78;
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+font-size: 10pt;
+}
+th, td {
+border: 1pt solid #5c6b78;
+padding: 6px 8px;
+vertical-align: top;
+text-align: left;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+th {
+background: #f4f7fa;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 500;
+}
+code {
+font-family: Courier, "Courier New", monospace;
+font-size: 0.92em;
+}
+code b,
+code strong,
+b code,
+strong code {
+font-family: Courier, "Courier New", monospace;
+font-weight: 700;
+}
+@media print {
+.fuera-del-pdf {
+display: none;
+}
+}
+#TOC {
+break-after: page;
+margin: 0;
+padding: 0;
+background: none;
+border: none;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC::before {
+content: "Índice";
+display: block;
+margin: 0 0 5mm;
+padding-bottom: 2.4mm;
+border-bottom: 0.8mm solid #5a2d9a;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 22pt;
+font-weight: 700;
+line-height: 1.2;
+color: #1b2838;
+}
+#TOC ul {
+list-style: none;
+margin: 0;
+padding: 0;
+}
+#TOC li {
+margin: 0;
+padding: 0;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC > ul > li > a {
+display: none;
+}
+#TOC a {
+display: flex;
+align-items: baseline;
+gap: 2.5mm;
+color: #1b2838;
+text-decoration: none;
+text-align: left;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+#TOC > ul > li > ul > li {
+padding: 1.25mm 0 1mm;
+}
+#TOC > ul > li > ul > li > a {
+font-size: 11pt;
+font-weight: 500;
+}
+#TOC ul ul ul {
+margin-top: 0.4mm;
+}
+#TOC li li li {
+padding: 0.2mm 0 0.2mm 6mm;
+}
+#TOC li li li a {
+font-size: 10pt;
+font-weight: 400;
+color: #33414f;
+}
+#TOC a::after {
+content: "";
+order: 1;
+flex: 1 1 auto;
+border-bottom: 0.25mm dotted #c5ced6;
+transform: translateY(-0.45mm);
+}
+#TOC .toc-pagina {
+order: 2;
+flex: 0 0 auto;
+font-variant-numeric: tabular-nums;
+font-weight: 500;
+font-size: 10pt;
+color: #5a2d9a;
+}
+#TOC li li li .toc-pagina {
+font-weight: 400;
+color: #5c6b78;
+}
+.toc-ancla {
+position: absolute;
+left: 0;
+top: 0;
+color: #ffffff;
+font-size: 4pt;
+line-height: 1;
+white-space: nowrap;
+}
+blockquote {
+margin-left: 0;
+padding-left: 12px;
+border-left: 3px solid #8c4fff;
+color: #33414f;
+}
+.portada {
+page: portada;
+break-after: page;
+box-sizing: border-box;
+width: 210mm;
+height: 297mm;
+margin: 0;
+background: #ffffff;
+color: #2c3338;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+.portada-banda {
+position: relative;
+flex: 1.15;
+display: flex;
+flex-direction: column;
+justify-content: center;
+box-sizing: border-box;
+padding: 22mm 18mm 12mm;
+background: #ffffff;
+color: #2c3338;
+border-bottom: 0.3mm solid #d5dbe0;
+}
+.portada-banda::before {
+content: "";
+position: absolute;
+top: 14mm;
+left: 18mm;
+width: 18mm;
+height: 0.45mm;
+background: #5f6b76;
+}
+.portada-kicker {
+margin: 0 0 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-titulo {
+margin: 0;
+font-family: Baskerville, "ITC New Baskerville", "Libre Baskerville", serif;
+font-size: 34pt;
+line-height: 1.08;
+font-weight: 700;
+letter-spacing: -0.015em;
+color: #243038;
+}
+.portada-caso {
+margin: 7mm 0 0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 12pt;
+font-weight: 500;
+color: #3e4a53;
+}
+.portada-capas {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 7mm;
+margin: 12mm 0 0;
+}
+.portada-capas p {
+margin: 0;
+padding-top: 3.5mm;
+border-top: 0.3mm solid #c5ced6;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+line-height: 1.25;
+color: #243038;
+}
+.portada-capas span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-cuerpo {
+flex: 1;
+display: flex;
+flex-direction: column;
+box-sizing: border-box;
+padding: 12mm 18mm 16mm;
+}
+.portada-autor {
+margin: 0 0 6mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 13pt;
+font-weight: 500;
+color: #243038;
+}
+.portada-autor span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8.5pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada p {
+text-align: left;
+hyphens: manual;
+}
+.portada-lead {
+margin: 0;
+max-width: 158mm;
+font-size: 11pt;
+line-height: 1.45;
+color: #3e4a53;
+}
+.portada-lista {
+list-style: none;
+margin: 8mm 0 0;
+padding: 0;
+counter-reset: pieza;
+}
+.portada-lista li {
+counter-increment: pieza;
+display: grid;
+grid-template-columns: 12mm 1fr;
+gap: 3mm;
+align-items: baseline;
+margin: 0;
+padding: 3.2mm 0;
+border-top: 0.25mm solid #d5dbe0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+color: #243038;
+}
+.portada-lista li:last-child {
+border-bottom: 0.25mm solid #d5dbe0;
+}
+.portada-lista li::before {
+content: counter(pieza, decimal-leading-zero);
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.04em;
+color: #5f6b76;
+}
+.portada-nota {
+margin: auto 0 0;
+padding-top: 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 9pt;
+color: #5c6b78;
+}
+</style>
+</head>
+<body class="doc-gemma4-e4b-it-qat">
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#uso-de-gemma4e4b-it-qat" id="toc-uso-de-gemma4e4b-it-qat">Uso de gemma4:e4b-it-qat</a>
+<ul>
+<li><a href="#qué-es-este-modelo" id="toc-qué-es-este-modelo">Qué es
+este modelo</a></li>
+<li><a href="#qué-hace-falta-en-la-máquina" id="toc-qué-hace-falta-en-la-máquina">Qué hace falta en la
+máquina</a></li>
+<li><a href="#descargar-y-comprobar" id="toc-descargar-y-comprobar">Descargar y comprobar</a></li>
+<li><a href="#uso-en-la-terminal" id="toc-uso-en-la-terminal">Uso en la
+terminal</a></li>
+<li><a href="#configuración-requerida" id="toc-configuración-requerida">Configuración requerida</a></li>
+<li><a href="#razonamiento" id="toc-razonamiento">Razonamiento</a></li>
+<li><a href="#imágenes" id="toc-imágenes">Imágenes</a></li>
+<li><a href="#api-y-editor" id="toc-api-y-editor">API y editor</a></li>
+<li><a href="#cuando-no-responde" id="toc-cuando-no-responde">Cuando no
+responde</a></li>
+<li><a href="#ejemplo-reunido" id="toc-ejemplo-reunido">Ejemplo
+reunido</a></li>
+<li><a href="#glosario" id="toc-glosario">Glosario</a></li>
+</ul></li>
+</ul>
+</nav>
+<section class="portada">
+<div class="portada-banda">
+<p class="portada-kicker">
+Ollama · Gemma 4
+</p>
+<p class="portada-titulo">
+Uso de<br>gemma4:e4b-it-qat
+</p>
+<p class="portada-caso">
+Modelo E4B con cuantización QAT
+</p>
+<div class="portada-capas">
+<p>
+<span>Disco</span>Unos 6,1 GB
+</p>
+<p>
+<span>Contexto</span>Hasta 128K
+</p>
+<p>
+<span>Entrada</span>Texto e imagen
+</p>
+</div>
+</div>
+<div class="portada-cuerpo">
+<p class="portada-autor">
+<span>Autor</span>Marlon Figueroa
+</p>
+<p class="portada-lead">
+Cómo descargar, configurar y usar gemma4:e4b-it-qat con Ollama: memoria,
+ventana de contexto, razonamiento, imágenes, rol system y la API en
+localhost.
+</p>
+<ul class="portada-lista">
+<li>
+Qué es el tag E4B y qué ocupa
+</li>
+<li>
+Parámetros de muestreo y de contexto
+</li>
+<li>
+Chat, imagen, herramientas y OpenAI-compatible
+</li>
+</ul>
+<p class="portada-nota">
+Documento didáctico. Los tamaños son los que publica la biblioteca de
+Ollama; confírmalos con ollama show tras el pull. Hace falta Ollama
+0.30.5 o superior.
+</p>
+</div>
+</section>
+<h1 id="uso-de-gemma4e4b-it-qat">Uso de gemma4:e4b-it-qat</h1>
+<p><strong>gemma4:e4b-it-qat</strong> es el artefacto
+<em>instruction-tuned</em> y <strong>QAT</strong> (entrenado con
+cuantización en mente) del tamaño <strong>E4B</strong> de la familia
+Gemma 4, servido en local por Ollama. Acepta texto e imagen y responde
+en texto. Soporta razonamiento configurable, mensajes de rol
+<code>system</code> y llamadas a herramientas.</p>
+<p>Este texto cubre el uso de ese tag: descarga, memoria, ventana,
+muestreo, razonamiento, imagen y la API en <code>127.0.0.1:11434</code>.
+La instalación del daemon, el servicio y el editor están en la guía de
+Ollama para VS Code. Quedan fuera el entrenamiento, los tamaños 12B en
+adelante y el despliegue fuera de Ollama.</p>
+<h2 id="qué-es-este-modelo">Qué es este modelo</h2>
+<p>La ficha de Ollama publica <strong>E4B</strong> («effective 4B»):
+unos <strong>4,5 mil millones de parámetros activos</strong> por token
+(unos 8 mil millones contando embeddings), pensado para portátiles y
+puestos con poca VRAM. El tag <code>gemma4:e4b-it-qat</code> fija la
+variante <strong>QAT</strong> en lugar del <code>q4_K_M</code> por
+defecto de <code>gemma4:e4b</code> y <code>gemma4:latest</code>.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor publicado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tag</td>
+<td><code>gemma4:e4b-it-qat</code>.</td>
+</tr>
+<tr>
+<td>Relación con otros nombres</td>
+<td><code>gemma4:e4b</code>, <code>gemma4</code> y
+<code>gemma4:latest</code> apuntan al E4B con cuantización explícita
+<code>q4_K_M</code>, no al QAT.</td>
+</tr>
+<tr>
+<td>Disco del tag</td>
+<td><strong>6,1 GB</strong> (modelo de texto más proyector de
+visión).</td>
+</tr>
+<tr>
+<td><code>gemma4:e4b-it-q4_K_M</code></td>
+<td>6,6 GB. Misma familia, cuantización clásica de 4 bits.</td>
+</tr>
+<tr>
+<td><code>gemma4:e4b-it-q8_0</code></td>
+<td>9,0 GB. Más precisión y más memoria.</td>
+</tr>
+<tr>
+<td><code>gemma4:e4b-it-bf16</code></td>
+<td>16 GB.</td>
+</tr>
+<tr>
+<td><code>gemma4:e4b-mlx</code></td>
+<td>9,5 GB. Variante MLX para Apple Silicon.</td>
+</tr>
+<tr>
+<td>Ventana del modelo</td>
+<td>128K tokens (131 072). Ollama reserva 4096 si nadie pide más.</td>
+</tr>
+<tr>
+<td>Capacidades en biblioteca</td>
+<td>Texto, imagen, razonamiento (<em>thinking</em>) y herramientas.</td>
+</tr>
+<tr>
+<td>Ollama mínimo</td>
+<td><strong>0.30.5</strong> (lo exige el manifiesto del artefacto).</td>
+</tr>
+<tr>
+<td>Licencia</td>
+<td>Gemma Terms of Use (Google). El pull incluye el texto de
+licencia.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>QAT</strong> frente a <strong>Q4_K_M</strong>: el QAT suele
+conservar mejor la calidad que una cuantización aplicada después del
+entrenamiento, con un archivo algo más pequeño que el
+<code>q4_K_M</code> del mismo tamaño (aquí, ~6,1 GB frente a 6,6
+GB).</p>
+<p><code>ollama show gemma4:e4b-it-qat</code> confirma arquitectura,
+cuantización, ventana y el objeto <code>thinking</code> (valores
+admitidos y valor por defecto). Ese dato manda sobre esta tabla si la
+biblioteca cambia el artefacto.</p>
+<h2 id="qué-hace-falta-en-la-máquina">Qué hace falta en la máquina</h2>
+<p>Hace falta <strong>Ollama 0.30.5 o más reciente</strong>, el daemon
+escuchando en <code>127.0.0.1:11434</code>, y sitio en disco para el
+tag. El peso de <strong>6,1 GB</strong> es el mínimo de memoria para
+cargarlo. Encima va la caché de la ventana que se reserve.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unos 8 GB libres en disco</td>
+<td>El tag de 6,1 GB y un margen. Las variantes <code>q8_0</code> o
+<code>bf16</code> piden más.</td>
+</tr>
+<tr>
+<td>Unos 8 GB de VRAM</td>
+<td>El QAT cabe entero con una ventana corta en muchas GPUs de consumo.
+La caché de una ventana larga empuja capas a RAM o CPU.</td>
+</tr>
+<tr>
+<td>16 GB de RAM, o memoria unificada</td>
+<td>Sitio si el modelo se reparte o va por CPU, más sistema y
+editor.</td>
+</tr>
+<tr>
+<td>32 GB de RAM</td>
+<td>Permite subir <code>num_ctx</code> por encima de 8K–16K sin partir
+el modelo de inmediato.</td>
+</tr>
+</tbody>
+</table>
+<p>En un puesto con <strong>8 GB de VRAM y 32 GB de RAM</strong>, este
+tag es comparable a <code>qwen3.5:9b</code>: el archivo entra en la GPU
+con <code>num_ctx</code> modesto; para 128K reales hace falta mucha más
+caché KV de la que cabe en 8 GB. Parte de <strong>8192</strong> u
+<strong>8192–16384</strong>, mira <code>ollama ps</code> y sube solo si
+la columna de procesador sigue en <code>100% GPU</code>.</p>
+<p>En Mac con memoria unificada, los 6,1 GB salen del mismo depósito que
+el sistema. Un equipo de 16 GB puede cargarlo y deja poco margen si la
+ventana o una imagen grande crecen.</p>
+<p>Opcional, para alargar contexto en GPU justa:</p>
+<ul>
+<li><code>OLLAMA_FLASH_ATTENTION=1</code></li>
+<li><code>OLLAMA_KV_CACHE_TYPE=q8_0</code> (menos VRAM en la caché,
+impacto leve en calidad)</li>
+</ul>
+<h2 id="descargar-y-comprobar">Descargar y comprobar</h2>
+<p>El daemon tiene que estar activo antes del pull. En Linux,
+<code>systemctl status ollama</code>. En macOS y en Windows 11, el icono
+de la bandeja.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull gemma4:e4b-it-qat</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> list</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> show gemma4:e4b-it-qat</span></code></pre></div>
+<p><code>ollama list</code> debe mostrar <code>gemma4:e4b-it-qat</code>
+y un tamaño cercano a <strong>6,1 GB</strong>. Si el nombre no aparece,
+el editor y la API responden que el modelo no está. Para el E4B en
+<code>q4_K_M</code> sin QAT:
+<code>ollama pull gemma4:e4b-it-q4_K_M</code> (6,6 GB).</p>
+<p>Comprueba capacidades y razonamiento:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sf</span> http://127.0.0.1:11434/api/show <span class="dt">\</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;model&quot;:&quot;gemma4:e4b-it-qat&quot;}&#39;</span> <span class="kw">|</span> <span class="ex">jq</span> <span class="st">&#39;.capabilities, .thinking&#39;</span></span></code></pre></div>
+<p>Para dejarlo cargado y ver dónde quedó:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sf</span> http://127.0.0.1:11434/api/generate <span class="dt">\</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;model&quot;:&quot;gemma4:e4b-it-qat&quot;,&quot;keep_alive&quot;:&quot;30m&quot;,&quot;stream&quot;:false}&#39;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> ps</span></code></pre></div>
+<p>En PowerShell el ejecutable es <code>curl.exe</code>.
+<code>curl</code> a secas llama a <code>Invoke-WebRequest</code>.</p>
+<h2 id="uso-en-la-terminal">Uso en la terminal</h2>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run gemma4:e4b-it-qat</span></code></pre></div>
+<p>La sesión abre un chat. El razonamiento depende del valor por defecto
+que declare <code>ollama show</code> en <code>thinking.default</code>;
+puedes pedir respuesta directa en la API con <code>&quot;think&quot;: false</code>
+(véase más abajo). <code>/bye</code> cierra la sesión. El modelo sigue
+en memoria el tiempo de <code>keep_alive</code>, cinco minutos si no se
+cambió.</p>
+<p>Una pregunta suelta, sin quedarse en la sesión:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run gemma4:e4b-it-qat <span class="st">&quot;Resume en tres frases qué es una cola de mensajes.&quot;</span></span></code></pre></div>
+<p>Una imagen se pasa por la ruta del archivo. Gemma 4 rinde mejor si el
+contenido visual va <strong>antes</strong> del texto en el prompt:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run gemma4:e4b-it-qat ./captura.png <span class="st">&quot;Qué error muestra esta captura?&quot;</span></span></code></pre></div>
+<h2 id="configuración-requerida">Configuración requerida</h2>
+<p>Hay cuatro ajustes que cambian el resultado. Los tres primeros viven
+en el modelo o en la petición. El cuarto es la memoria de la
+máquina.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Dónde</th>
+<th>Valor de partida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre</td>
+<td>Toda petición</td>
+<td><code>gemma4:e4b-it-qat</code>, igual que en
+<code>ollama list</code>.</td>
+</tr>
+<tr>
+<td>Ventana</td>
+<td><code>PARAMETER num_ctx</code> o <code>options.num_ctx</code></td>
+<td>8192 en un puesto con 8 GB de VRAM. Súbela solo si
+<code>ollama ps</code> sigue en GPU.</td>
+</tr>
+<tr>
+<td>Razonamiento</td>
+<td>Campo <code>think</code> en la raíz de la petición</td>
+<td>Confirma el default con <code>ollama show</code>. <code>false</code>
+pide respuesta sin traza; <code>true</code> la incluye.</td>
+</tr>
+<tr>
+<td>Muestreo</td>
+<td>Parámetros del tag o <code>options</code></td>
+<td>Los del tag: temperatura <strong>1</strong>, <code>top_p</code>
+<strong>0,95</strong>, <code>top_k</code> <strong>64</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>Gemma 4 admite mensajes de rol <strong><code>system</code></strong>
+de forma nativa (a diferencia de familias que solo usan un prefijo en el
+primer turno). En la API, incluye un mensaje
+<code>{&quot;role&quot;:&quot;system&quot;,&quot;content&quot;:&quot;...&quot;}</code> antes del usuario.</p>
+<p>Un alias fija la ventana y el muestreo para que el editor pida
+siempre el mismo nombre. <code>Modelfile</code>:</p>
+<pre class="text"><code>FROM gemma4:e4b-it-qat
+PARAMETER num_ctx 8192
+PARAMETER temperature 1
+PARAMETER top_p 0.95
+PARAMETER top_k 64</code></pre>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> create gemma-local <span class="at">-f</span> Modelfile</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> list</span></code></pre></div>
+<p>A partir de ahí las peticiones usan <code>gemma-local</code>. Si
+cambia el tag de origen, edita el <code>FROM</code> y vuelve a crear el
+alias.</p>
+<p><code>num_ctx</code> de 8192 es una ventana de trabajo en GPU justa.
+No es el máximo del modelo (128K). Para un documento largo, sube el
+valor, recrea el alias y mira <code>ollama ps</code>.</p>
+<h3 id="muestreo">Muestreo</h3>
+<p>Google publica para Gemma 4 un juego único de referencia. Ollama
+acepta los mismos nombres dentro de <code>options</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Uso</th>
+<th>Temperatura</th>
+<th>top_p</th>
+<th>top_k</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General (alineado con la ficha)</td>
+<td>1,0</td>
+<td>0,95</td>
+<td>64</td>
+</tr>
+<tr>
+<td>Código o respuesta más determinista</td>
+<td>0,6–0,7</td>
+<td>0,95</td>
+<td>64</td>
+</tr>
+</tbody>
+</table>
+<p>El tag que publica Ollama para <code>e4b-it-qat</code> ya trae
+temperatura 1, <code>top_p</code> 0,95 y <code>top_k</code> 64. Para
+tareas de extracción o clasificación con <code>think: false</code>,
+bajar temperatura a 0,7 suele bastar.</p>
+<p>En una petición, <code>options</code> pisa el parámetro del modelo
+solo en esa llamada:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://127.0.0.1:11434/api/chat <span class="dt">\</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;model&quot;:&quot;gemma-local&quot;,&quot;stream&quot;:false,&quot;think&quot;:false,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Di hola en una línea.&quot;}],&quot;options&quot;:{&quot;temperature&quot;:0.7,&quot;top_p&quot;:0.95,&quot;top_k&quot;:64}}&#39;</span></span></code></pre></div>
+<h2 id="razonamiento">Razonamiento</h2>
+<p>Gemma 4 es un modelo <strong>thinking</strong>: el rastro puede salir
+aparte de la respuesta. Ollama traduce eso con el campo
+<strong><code>think</code></strong> en la raíz de <code>/api/chat</code>
+y <code>/api/generate</code>, al mismo nivel que <code>model</code>.
+Dentro de <code>options</code> no sirve.</p>
+<p>Los valores habituales son <code>true</code> y <code>false</code>. El
+valor por defecto si omites <code>think</code> lo define el modelo;
+<strong><code>ollama show gemma4:e4b-it-qat</code></strong> lista
+<code>thinking.values</code> y <code>thinking.default</code>.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://127.0.0.1:11434/api/chat <span class="dt">\</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;model&quot;:&quot;gemma4:e4b-it-qat&quot;,&quot;stream&quot;:false,&quot;think&quot;:false,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Di hola en una línea.&quot;}]}&#39;</span></span></code></pre></div>
+<p>Con <code>&quot;think&quot;: true</code> la respuesta trae
+<code>message.thinking</code> y <code>message.content</code>. Con
+<code>&quot;think&quot;: false</code>, el contenido es la respuesta final.
+<code>&quot;stream&quot;: false</code> devuelve un solo JSON, cómodo para
+comprobar.</p>
+<p>En conversaciones de varios turnos, el historial que reenvías al
+modelo debe llevar <strong>solo la respuesta final</strong> del
+asistente, no el bloque de pensamiento de turnos anteriores.</p>
+<p>El razonamiento gasta tokens y tiempo. Para clasificar, extraer un
+dato o contestar en una línea, <code>think: false</code> deja el
+presupuesto para la respuesta. Para código o varios pasos, activa el
+razonamiento y sube <code>num_predict</code> si la respuesta se
+corta.</p>
+<h2 id="imágenes">Imágenes</h2>
+<p>El tag acepta imagen y texto. En la API nativa la imagen va en el
+mensaje, en base64, dentro de <code>images</code>. El CLI de Ollama
+acepta la ruta del archivo; la API HTTP pide el contenido
+codificado.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="va">IMG</span><span class="op">=</span><span class="va">$(</span><span class="fu">base64</span> <span class="op">&lt;</span> captura.png <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">&#39;\n&#39;</span><span class="va">)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://127.0.0.1:11434/api/chat <span class="dt">\</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&quot;{</span><span class="dt">\&quot;</span><span class="st">model</span><span class="dt">\&quot;</span><span class="st">:</span><span class="dt">\&quot;</span><span class="st">gemma4:e4b-it-qat</span><span class="dt">\&quot;</span><span class="st">,</span><span class="dt">\&quot;</span><span class="st">stream</span><span class="dt">\&quot;</span><span class="st">:false,</span><span class="dt">\&quot;</span><span class="st">think</span><span class="dt">\&quot;</span><span class="st">:false,</span><span class="dt">\&quot;</span><span class="st">messages</span><span class="dt">\&quot;</span><span class="st">:[{</span><span class="dt">\&quot;</span><span class="st">role</span><span class="dt">\&quot;</span><span class="st">:</span><span class="dt">\&quot;</span><span class="st">user</span><span class="dt">\&quot;</span><span class="st">,</span><span class="dt">\&quot;</span><span class="st">content</span><span class="dt">\&quot;</span><span class="st">:</span><span class="dt">\&quot;</span><span class="st">Qué se ve en esta imagen?</span><span class="dt">\&quot;</span><span class="st">,</span><span class="dt">\&quot;</span><span class="st">images</span><span class="dt">\&quot;</span><span class="st">:[</span><span class="dt">\&quot;</span><span class="va">$IMG</span><span class="dt">\&quot;</span><span class="st">]}]}&quot;</span></span></code></pre></div>
+<p>En macOS, <code>base64 &lt; captura.png | tr -d &#39;\n&#39;</code> vale
+también en Linux. Una imagen grande ocupa contexto: los tokens visuales
+se suman a los del texto. Si la petición falla por memoria, baja
+<code>num_ctx</code> o reduce la resolución de la imagen.</p>
+<p>Gemma 4 permite presupuestos de tokens visuales (70, 140, 280, 560,
+1120) en implementaciones que lo expongan; en el uso habitual con Ollama
+basta con no enviar capturas enormes sin necesidad.</p>
+<h2 id="api-y-editor">API y editor</h2>
+<p>La base nativa es <code>http://127.0.0.1:11434</code>. La compatible
+con OpenAI es <code>http://127.0.0.1:11434/v1</code>. El nombre del
+modelo en ambas es <code>gemma4:e4b-it-qat</code> o el alias
+<code>gemma-local</code>.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://127.0.0.1:11434/api/tags</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://127.0.0.1:11434/api/chat <span class="dt">\</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;model&quot;:&quot;gemma4:e4b-it-qat&quot;,&quot;stream&quot;:false,&quot;think&quot;:false,&quot;messages&quot;:[{&quot;role&quot;:&quot;system&quot;,&quot;content&quot;:&quot;Respondes en español, en frases cortas.&quot;},{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Hola&quot;}]}&#39;</span></span></code></pre></div>
+<p><code>/api/tags</code> tiene que listar el tag antes de la segunda
+llamada.</p>
+<p>En el endpoint <strong>OpenAI-compatible</strong>, el campo
+<code>think</code> <strong>no</strong> se interpreta. Para apagar el
+razonamiento usa <code>reasoning_effort: &quot;none&quot;</code> (o
+<code>reasoning: {&quot;effort&quot;:&quot;none&quot;}</code> según el cliente).</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://127.0.0.1:11434/v1/chat/completions <span class="dt">\</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;model&quot;:&quot;gemma4:e4b-it-qat&quot;,&quot;reasoning_effort&quot;:&quot;none&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Nombra tres colores primarios.&quot;}]}&#39;</span></span></code></pre></div>
+<p>En VS Code, con la extensión Ollama, el tag aparece en el selector
+del chat después de <code>ollama pull</code> y de <strong>Ollama:
+Refresh Models</strong>. El nombre tiene que coincidir con
+<code>ollama list</code>. Continue usa el mismo nombre en
+<code>model</code> y <code>apiBase</code>
+<code>http://127.0.0.1:11434</code>. Si el cliente pide una ventana
+mayor que la memoria, baja <code>contextLength</code> en ese cliente o
+<code>num_ctx</code> en el alias.</p>
+<p>Las herramientas se envían en el campo <code>tools</code> de
+<code>/api/chat</code>, con el esquema de la función. El modelo devuelve
+<code>tool_calls</code> cuando decide usar una. El cliente ejecuta la
+función y manda el resultado en un mensaje de rol <code>tool</code>. Un
+cliente que no reenvía ese resultado deja la conversación a medias.</p>
+<h2 id="cuando-no-responde">Cuando no responde</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Qué mirar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>connection refused</code></td>
+<td>El daemon está parado. Arranca Ollama y repite <code>curl</code> a
+<code>/api/tags</code>.</td>
+</tr>
+<tr>
+<td><code>model not found</code></td>
+<td>El nombre no coincide con <code>ollama list</code>. Haz
+<code>pull</code> de <code>gemma4:e4b-it-qat</code> o usa el alias que
+creaste.</td>
+</tr>
+<tr>
+<td>Error de versión o familia desconocida</td>
+<td>Ollama anterior a 0.30.5. Actualiza Ollama y repite el pull.</td>
+</tr>
+<tr>
+<td>La respuesta llega vacía y hubo razonamiento</td>
+<td><code>think</code> fue dentro de <code>options</code>, o
+<code>num_predict</code> se agotó pensando. Pon <code>think</code> en la
+raíz y sube el tope, o apaga el razonamiento.</td>
+</tr>
+<tr>
+<td>Sigue razonando en un cliente OpenAI</td>
+<td>Falta <code>reasoning_effort: &quot;none&quot;</code>;
+<code>think: false</code> en <code>/v1</code> no tiene efecto.</td>
+</tr>
+<tr>
+<td>Error de memoria</td>
+<td>La ventana no cabe con el peso. Baja <code>num_ctx</code> y mira
+<code>ollama ps</code>.</td>
+</tr>
+<tr>
+<td><code>ollama ps</code> muestra CPU o un reparto</td>
+<td>El modelo no cupo entero en la GPU. Baja la ventana o cierra el otro
+modelo cargado.</td>
+</tr>
+<tr>
+<td>La imagen no se comenta</td>
+<td>El mensaje no llevó <code>images</code>, o el base64 incluye saltos
+de línea.</td>
+</tr>
+<tr>
+<td>La primera respuesta tarda</td>
+<td>El modelo estaba frío. La siguiente, dentro de
+<code>keep_alive</code>, ya lo encuentra cargado.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ejemplo-reunido">Ejemplo reunido</h2>
+<p>Puesto con Ollama ya instalado (0.30.5+). Se descarga el tag, se fija
+un alias de 8K con respuestas cortas sin razonamiento, y se comprueba
+por la API.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull gemma4:e4b-it-qat</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> show gemma4:e4b-it-qat</span></code></pre></div>
+<p><code>Modelfile</code>:</p>
+<pre class="text"><code>FROM gemma4:e4b-it-qat
+PARAMETER num_ctx 8192
+PARAMETER temperature 0.7
+PARAMETER top_p 0.95
+PARAMETER top_k 64</code></pre>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> create gemma-local <span class="at">-f</span> Modelfile</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> http://127.0.0.1:11434/api/chat <span class="dt">\</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;model&quot;:&quot;gemma-local&quot;,&quot;stream&quot;:false,&quot;think&quot;:false,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Explica en dos frases qué hace keep_alive.&quot;}]}&#39;</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> ps</span></code></pre></div>
+<p>La respuesta trae <code>message.content</code>.
+<code>ollama ps</code> muestra <code>gemma-local</code> y si quedó en
+GPU. En el editor se elige <code>gemma-local</code> o
+<code>gemma4:e4b-it-qat</code>. Para una tarea de código con
+razonamiento, usa <code>&quot;think&quot;: true</code> (o omítelo según el default
+del show) y temperatura algo más baja si hace falta.</p>
+<h2 id="glosario">Glosario</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Término</th>
+<th>En este documento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tag</td>
+<td>Nombre descargable. Aquí, <code>gemma4:e4b-it-qat</code>.</td>
+</tr>
+<tr>
+<td>E4B</td>
+<td>Tamaño «effective 4B» de Gemma 4, orientado a borde y
+portátiles.</td>
+</tr>
+<tr>
+<td>QAT</td>
+<td>Cuantización entrenada con conciencia de precisión reducida; tag más
+liviano que el <code>q4_K_M</code> del mismo E4B.</td>
+</tr>
+<tr>
+<td><code>num_ctx</code></td>
+<td>Tokens de contexto que Ollama reserva en esa carga.</td>
+</tr>
+<tr>
+<td><code>think</code></td>
+<td>Campo de la petición nativa. <code>false</code> pide la respuesta
+sin el trazo de razonamiento.</td>
+</tr>
+<tr>
+<td><code>reasoning_effort</code></td>
+<td>En <code>/v1/chat/completions</code>, <code>&quot;none&quot;</code> equivale a
+desactivar thinking.</td>
+</tr>
+<tr>
+<td>Alias</td>
+<td>Nombre local, <code>gemma-local</code>, creado con un
+Modelfile.</td>
+</tr>
+<tr>
+<td>Proyector</td>
+<td>Pieza de visión (<code>mmproj</code>) que acompaña al modelo de
+texto en este tag.</td>
+</tr>
+<tr>
+<td><code>keep_alive</code></td>
+<td>Tiempo que el modelo sigue cargado tras la última petición.</td>
+</tr>
+</tbody>
+</table>
+<section id="regenerar-el-pdf" class="unlisted fuera-del-pdf">
+<h2 class="unlisted">Regenerar el PDF</h2>
+<p>La fuente es este Markdown. El PDF se imprime desde el HTML que
+produce Pandoc.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/build-gemma4-e4b-it-qat-pdf.sh</span></code></pre></div>
+<p>Hacen falta Pandoc, Google Chrome y <code>puppeteer-core</code>. El
+PDF queda en <code>docs/gemma4-e4b-it-qat.pdf</code>.</p>
+</section>
+</body>
+</html>
