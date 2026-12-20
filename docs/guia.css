@@ -169,6 +169,41 @@ body.doc-gemma4-e4b-it-qat pre.text {
   margin: 0.4em 0 0.7em;
 }
 
+@page laravel-pulse {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "Laravel Pulse · métricas y servicio";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-laravel-pulse {
+  page: laravel-pulse;
+}
+
+body.doc-laravel-pulse pre,
+body.doc-laravel-pulse pre code,
+body.doc-laravel-pulse pre code span {
+  font-family: Courier, "Courier New", monospace;
+  font-size: 7pt;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+body.doc-laravel-pulse div.sourceCode,
+body.doc-laravel-pulse pre.text {
+  margin: 0.4em 0 0.7em;
+}
+
 @page migracion-medallon {
   size: A4 portrait;
   margin: 14mm 12mm 16mm 12mm;

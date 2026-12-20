@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>laravel-pulse</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">@page {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+@page portada {
+size: A4 portrait;
+margin: 0;
+@bottom-left { content: none; }
+@bottom-right { content: none; }
+}
+@page servicio-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Servicio en Linux · systemd";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-servicio-linux {
+page: servicio-linux;
+}
+@page nginx-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "NGINX en Linux";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-nginx-linux {
+page: nginx-linux;
+}
+@page ollama-vscode {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Ollama · modelos locales · VS Code";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-ollama-vscode {
+page: ollama-vscode;
+}
+body.doc-ollama-vscode pre,
+body.doc-ollama-vscode pre code,
+body.doc-ollama-vscode pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-ollama-vscode div.sourceCode,
+body.doc-ollama-vscode pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page qwen35-9b {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Qwen3.5 · qwen3.5:9b · Ollama";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-qwen35-9b {
+page: qwen35-9b;
+}
+body.doc-qwen35-9b pre,
+body.doc-qwen35-9b pre code,
+body.doc-qwen35-9b pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-qwen35-9b div.sourceCode,
+body.doc-qwen35-9b pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page gemma4-e4b-it-qat {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Gemma 4 · gemma4:e4b-it-qat · Ollama";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-gemma4-e4b-it-qat {
+page: gemma4-e4b-it-qat;
+}
+body.doc-gemma4-e4b-it-qat pre,
+body.doc-gemma4-e4b-it-qat pre code,
+body.doc-gemma4-e4b-it-qat pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-gemma4-e4b-it-qat div.sourceCode,
+body.doc-gemma4-e4b-it-qat pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page laravel-pulse {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Laravel Pulse · métricas y servicio";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-laravel-pulse {
+page: laravel-pulse;
+}
+body.doc-laravel-pulse pre,
+body.doc-laravel-pulse pre code,
+body.doc-laravel-pulse pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-laravel-pulse div.sourceCode,
+body.doc-laravel-pulse pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page migracion-medallon {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon {
+page: migracion-medallon;
+}
+@page modelado-datos {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos {
+page: modelado-datos;
+}
+@page modelado-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos figure.apaisada {
+page: modelado-apaisada;
+}
+@page migracion-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon figure.apaisada {
+page: migracion-apaisada;
+}
+@page apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+html {
+font-size: 10pt;
+}
+body {
+font-family: "ITC New Baskerville", Baskerville, "Libre Baskerville", serif;
+color: #232f3e;
+line-height: 1.45;
+margin: 0;
+hyphens: auto;
+-webkit-hyphens: auto;
+}
+h1, h2, h3, h4 {
+position: relative;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 700;
+line-height: 1.25;
+color: #1b2838;
+page-break-after: avoid;
+}
+h1 {
+font-size: 22pt;
+margin-bottom: 0.2em;
+}
+h2 {
+font-size: 16pt;
+margin-top: 1.3em;
+border-bottom: 1px solid #d5dde5;
+padding-bottom: 0.15em;
+}
+h3, h4 {
+font-weight: 500;
+font-size: 13pt;
+margin-top: 1.1em;
+}
+p, li {
+orphans: 3;
+widows: 3;
+}
+p {
+text-align: justify;
+}
+a {
+color: #1f4e79;
+text-decoration: none;
+}
+figure {
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+break-inside: avoid;
+}
+figure img {
+display: block;
+max-width: 100%;
+max-height: 220mm;
+width: auto;
+height: auto;
+margin: 0 auto;
+object-fit: contain;
+}
+figure.apaisada {
+page: apaisada;
+break-before: page;
+break-after: page;
+}
+figure.apaisada img {
+max-height: 155mm;
+width: 100%;
+}
+figcaption {
+font-style: italic;
+font-size: 10pt;
+margin-top: 0.35em;
+}
+table {
+border-collapse: collapse;
+width: calc(100% - 1pt);
+border-right: 1pt solid #5c6b78;
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+font-size: 10pt;
+}
+th, td {
+border: 1pt solid #5c6b78;
+padding: 6px 8px;
+vertical-align: top;
+text-align: left;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+th {
+background: #f4f7fa;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 500;
+}
+code {
+font-family: Courier, "Courier New", monospace;
+font-size: 0.92em;
+}
+code b,
+code strong,
+b code,
+strong code {
+font-family: Courier, "Courier New", monospace;
+font-weight: 700;
+}
+@media print {
+.fuera-del-pdf {
+display: none;
+}
+}
+#TOC {
+break-after: page;
+margin: 0;
+padding: 0;
+background: none;
+border: none;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC::before {
+content: "Índice";
+display: block;
+margin: 0 0 5mm;
+padding-bottom: 2.4mm;
+border-bottom: 0.8mm solid #5a2d9a;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 22pt;
+font-weight: 700;
+line-height: 1.2;
+color: #1b2838;
+}
+#TOC ul {
+list-style: none;
+margin: 0;
+padding: 0;
+}
+#TOC li {
+margin: 0;
+padding: 0;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC > ul > li > a {
+display: none;
+}
+#TOC a {
+display: flex;
+align-items: baseline;
+gap: 2.5mm;
+color: #1b2838;
+text-decoration: none;
+text-align: left;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+#TOC > ul > li > ul > li {
+padding: 1.25mm 0 1mm;
+}
+#TOC > ul > li > ul > li > a {
+font-size: 11pt;
+font-weight: 500;
+}
+#TOC ul ul ul {
+margin-top: 0.4mm;
+}
+#TOC li li li {
+padding: 0.2mm 0 0.2mm 6mm;
+}
+#TOC li li li a {
+font-size: 10pt;
+font-weight: 400;
+color: #33414f;
+}
+#TOC a::after {
+content: "";
+order: 1;
+flex: 1 1 auto;
+border-bottom: 0.25mm dotted #c5ced6;
+transform: translateY(-0.45mm);
+}
+#TOC .toc-pagina {
+order: 2;
+flex: 0 0 auto;
+font-variant-numeric: tabular-nums;
+font-weight: 500;
+font-size: 10pt;
+color: #5a2d9a;
+}
+#TOC li li li .toc-pagina {
+font-weight: 400;
+color: #5c6b78;
+}
+.toc-ancla {
+position: absolute;
+left: 0;
+top: 0;
+color: #ffffff;
+font-size: 4pt;
+line-height: 1;
+white-space: nowrap;
+}
+blockquote {
+margin-left: 0;
+padding-left: 12px;
+border-left: 3px solid #8c4fff;
+color: #33414f;
+}
+.portada {
+page: portada;
+break-after: page;
+box-sizing: border-box;
+width: 210mm;
+height: 297mm;
+margin: 0;
+background: #ffffff;
+color: #2c3338;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+.portada-banda {
+position: relative;
+flex: 1.15;
+display: flex;
+flex-direction: column;
+justify-content: center;
+box-sizing: border-box;
+padding: 22mm 18mm 12mm;
+background: #ffffff;
+color: #2c3338;
+border-bottom: 0.3mm solid #d5dbe0;
+}
+.portada-banda::before {
+content: "";
+position: absolute;
+top: 14mm;
+left: 18mm;
+width: 18mm;
+height: 0.45mm;
+background: #5f6b76;
+}
+.portada-kicker {
+margin: 0 0 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-titulo {
+margin: 0;
+font-family: Baskerville, "ITC New Baskerville", "Libre Baskerville", serif;
+font-size: 34pt;
+line-height: 1.08;
+font-weight: 700;
+letter-spacing: -0.015em;
+color: #243038;
+}
+.portada-caso {
+margin: 7mm 0 0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 12pt;
+font-weight: 500;
+color: #3e4a53;
+}
+.portada-capas {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 7mm;
+margin: 12mm 0 0;
+}
+.portada-capas p {
+margin: 0;
+padding-top: 3.5mm;
+border-top: 0.3mm solid #c5ced6;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+line-height: 1.25;
+color: #243038;
+}
+.portada-capas span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-cuerpo {
+flex: 1;
+display: flex;
+flex-direction: column;
+box-sizing: border-box;
+padding: 12mm 18mm 16mm;
+}
+.portada-autor {
+margin: 0 0 6mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 13pt;
+font-weight: 500;
+color: #243038;
+}
+.portada-autor span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8.5pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada p {
+text-align: left;
+hyphens: manual;
+}
+.portada-lead {
+margin: 0;
+max-width: 158mm;
+font-size: 11pt;
+line-height: 1.45;
+color: #3e4a53;
+}
+.portada-lista {
+list-style: none;
+margin: 8mm 0 0;
+padding: 0;
+counter-reset: pieza;
+}
+.portada-lista li {
+counter-increment: pieza;
+display: grid;
+grid-template-columns: 12mm 1fr;
+gap: 3mm;
+align-items: baseline;
+margin: 0;
+padding: 3.2mm 0;
+border-top: 0.25mm solid #d5dbe0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+color: #243038;
+}
+.portada-lista li:last-child {
+border-bottom: 0.25mm solid #d5dbe0;
+}
+.portada-lista li::before {
+content: counter(pieza, decimal-leading-zero);
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.04em;
+color: #5f6b76;
+}
+.portada-nota {
+margin: auto 0 0;
+padding-top: 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 9pt;
+color: #5c6b78;
+}
+</style>
+</head>
+<body class="doc-laravel-pulse">
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#laravel-pulse" id="toc-laravel-pulse">Laravel Pulse</a>
+<ul>
+<li><a href="#qué-es-pulse" id="toc-qué-es-pulse">Qué es Pulse</a></li>
+<li><a href="#qué-hace-falta" id="toc-qué-hace-falta">Qué hace
+falta</a></li>
+<li><a href="#instalación" id="toc-instalación">Instalación</a></li>
+<li><a href="#autorización-del-tablero" id="toc-autorización-del-tablero">Autorización del tablero</a></li>
+<li><a href="#uso-del-tablero" id="toc-uso-del-tablero">Uso del
+tablero</a></li>
+<li><a href="#recorders-y-umbrales" id="toc-recorders-y-umbrales">Recorders y umbrales</a></li>
+<li><a href="#el-proceso-pulsecheck" id="toc-el-proceso-pulsecheck">El
+proceso pulse:check</a></li>
+<li><a href="#servicio-con-systemd" id="toc-servicio-con-systemd">Servicio con systemd</a></li>
+<li><a href="#tablero-de-control-del-servicio" id="toc-tablero-de-control-del-servicio">Tablero de control del
+servicio</a></li>
+<li><a href="#operación-diaria" id="toc-operación-diaria">Operación
+diaria</a></li>
+<li><a href="#rendimiento" id="toc-rendimiento">Rendimiento</a></li>
+<li><a href="#problemas-frecuentes" id="toc-problemas-frecuentes">Problemas frecuentes</a></li>
+<li><a href="#buenas-prácticas" id="toc-buenas-prácticas">Buenas
+prácticas</a></li>
+<li><a href="#puesta-en-marcha" id="toc-puesta-en-marcha">Puesta en
+marcha</a></li>
+<li><a href="#glosario" id="toc-glosario">Glosario</a></li>
+</ul></li>
+</ul>
+</nav>
+<section class="portada">
+<div class="portada-banda">
+<p class="portada-kicker">
+Laravel · Pulse
+</p>
+<p class="portada-titulo">
+Laravel Pulse
+</p>
+<p class="portada-caso">
+Métricas, servicio y panel de control
+</p>
+<div class="portada-capas">
+<p>
+<span>Tablero</span>Ruta /pulse
+</p>
+<p>
+<span>Servicio</span>pulse:check con systemd
+</p>
+<p>
+<span>Control</span>Arrancar, detener, reiniciar
+</p>
+</div>
+</div>
+<div class="portada-cuerpo">
+<p class="portada-autor">
+<span>Autor</span>Marlon Figueroa
+</p>
+<p class="portada-lead">
+Cómo instalar y usar Laravel Pulse, dejar el proceso de comprobación
+como servicio del sistema y operar ese servicio desde un tablero propio:
+activar, detener y reiniciar.
+</p>
+<ul class="portada-lista">
+<li>
+Instalación, autorización y lectura de tarjetas
+</li>
+<li>
+Unidad systemd de pulse:check y pulse:work
+</li>
+<li>
+Tablero de control con sudoers acotado
+</li>
+</ul>
+<p class="portada-nota">
+Documento didáctico. El caso Portal Horizonte y las rutas de ejemplo no
+corresponden a un sistema real.
+</p>
+</div>
+</section>
+<h1 id="laravel-pulse">Laravel Pulse</h1>
+<p><strong>Laravel Pulse</strong> es el paquete de primera parte que
+muestra, en un tablero, el rendimiento y el uso de una aplicación
+Laravel. Recoge peticiones lentas, trabajos lentos, consultas lentas,
+excepciones, colas, caché y, si corre el proceso de comprobación, el uso
+de CPU, memoria y disco de cada servidor.</p>
+<p>Este texto cubre la implementación y el uso de Pulse en una
+aplicación Laravel, el servicio que mantiene <code>pulse:check</code> en
+marcha y un tablero propio que activa, detiene y reinicia ese servicio.
+El caso de ejemplo es <strong>Portal Horizonte</strong>, una aplicación
+ficticia en un servidor Linux con systemd. Quedan fuera Laravel
+Telescope como depurador evento a evento, Laravel Nightwatch como
+servicio alojado y un clúster de Kubernetes.</p>
+<h2 id="qué-es-pulse">Qué es Pulse</h2>
+<p>Pulse observa la aplicación mientras atiende tráfico. No sustituye el
+log de errores ni un APM de trazas distribuidas. Su trabajo es
+responder, de un vistazo, dónde se atasca el sistema y quién lo usa
+más.</p>
+<p>Hay tres piezas, y conviene no mezclarlas:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recorders</td>
+<td>Clases que escuchan eventos del framework y anotan entradas: una
+petición, un trabajo, una consulta, una excepción.</td>
+</tr>
+<tr>
+<td>Almacén</td>
+<td>Tablas en MySQL, MariaDB o PostgreSQL. En tráfico alto, un flujo de
+Redis delante de esas tablas.</td>
+</tr>
+<tr>
+<td>Tablero <code>/pulse</code></td>
+<td>Vista Livewire con tarjetas. Lee agregados y los muestra por ventana
+de tiempo.</td>
+</tr>
+</tbody>
+</table>
+<p>La tarjeta <strong>Servers</strong> pide una cuarta pieza: el comando
+<code>php artisan pulse:check</code>. Ese comando es un proceso de larga
+duración. En cada servidor que se quiera ver en la tarjeta hay que
+dejarlo corriendo. Si se cierra la terminal, la tarjeta deja de
+actualizar CPU, memoria y disco.</p>
+<p>Pulse y Telescope resuelven preguntas distintas. Pulse agrega: las
+diez rutas más lentas de la última hora. Telescope guarda el evento
+concreto: esta petición, con estas consultas y este usuario. En un
+servidor de producción suele bastar Pulse. Telescope, si se usa, se
+reserva a un entorno acotado.</p>
+<h2 id="qué-hace-falta">Qué hace falta</h2>
+<p>Pulse se instala dentro de la aplicación Laravel. El almacén de
+primera parte pide MySQL, MariaDB o PostgreSQL. Si la aplicación usa
+SQLite u otro motor, las tablas de Pulse van a una base aparte de uno de
+esos tres.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laravel 11 o posterior, PHP 8.2 o posterior</td>
+<td>El paquete <code>laravel/pulse</code> de la línea actual.</td>
+</tr>
+<tr>
+<td>Composer</td>
+<td>Instalar el paquete.</td>
+</tr>
+<tr>
+<td>MySQL, MariaDB o PostgreSQL</td>
+<td>Tablas <code>pulse_*</code>.</td>
+</tr>
+<tr>
+<td>Caché configurada</td>
+<td><code>pulse:restart</code> deja la señal de reinicio en la
+caché.</td>
+</tr>
+<tr>
+<td>systemd</td>
+<td>Supervisar <code>pulse:check</code> en el servidor Linux.</td>
+</tr>
+<tr>
+<td>Un usuario autenticado con permiso</td>
+<td>El tablero <code>/pulse</code> y el tablero de control del
+servicio.</td>
+</tr>
+</tbody>
+</table>
+<p>En desarrollo local basta <code>php artisan serve</code> o el
+servidor de la máquina, más una terminal con <code>pulse:check</code>.
+En el servidor, PHP-FPM o el worker que ya sirve la aplicación, y
+systemd para el proceso de Pulse.</p>
+<h2 id="instalación">Instalación</h2>
+<p>En la raíz de Portal Horizonte:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">composer</span> require laravel/pulse</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan vendor:publish <span class="at">--provider</span><span class="op">=</span><span class="st">&quot;Laravel\Pulse\PulseServiceProvider&quot;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan migrate</span></code></pre></div>
+<p><code>vendor:publish</code> deja <code>config/pulse.php</code> y las
+migraciones. <code>migrate</code> crea las tablas. Después, con la
+aplicación en marcha, el tablero está en <code>/pulse</code>.</p>
+<p>Si solo hace falta el archivo de configuración, sin volver a publicar
+migraciones:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan vendor:publish <span class="at">--tag</span><span class="op">=</span>pulse-config</span></code></pre></div>
+<p>Muchas opciones se controlan con variables de entorno. Las que más se
+tocan al poner Pulse en marcha son estas:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">PULSE_ENABLED</span><span class="ot">=</span><span class="kw">true</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">PULSE_PATH</span><span class="ot">=</span><span class="st">pulse</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="dt">PULSE_SERVER_NAME</span><span class="ot">=</span><span class="st">portal-horizonte-1</span></span></code></pre></div>
+<p><code>PULSE_ENABLED=false</code> apaga la captura sin desinstalar el
+paquete. <code>PULSE_PATH</code> cambia la ruta del tablero.
+<code>PULSE_SERVER_NAME</code> es el nombre que verá la tarjeta Servers.
+Si no se declara, Pulse usa el valor de <code>gethostname()</code>. Cada
+servidor que ejecute <code>pulse:check</code> necesita un nombre
+distinto.</p>
+<p>Si la configuración de caché define
+<code>serializable_classes</code>, las tarjetas por defecto piden estas
+clases en esa lista:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;serializable_classes&#39;</span> =&gt; [</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">// ...</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    Carbon\CarbonImmutable::<span class="kw">class</span><span class="ot">,</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    Illuminate\Support\Collection::<span class="kw">class</span><span class="ot">,</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">stdClass</span>::<span class="kw">class</span><span class="ot">,</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>]<span class="ot">,</span></span></code></pre></div>
+<p>Comprueba el tablero en local, con <code>APP_ENV=local</code>:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan serve</span></code></pre></div>
+<p>Abre <code>http://127.0.0.1:8000/pulse</code>. En <code>local</code>,
+Pulse deja entrar sin el gate de producción. Fuera de
+<code>local</code>, la misma URL responde 403 hasta que se defina
+<code>viewPulse</code>.</p>
+<h2 id="autorización-del-tablero">Autorización del tablero</h2>
+<p>En producción el tablero no queda abierto. El gate
+<code>viewPulse</code> decide quién entra. Se declara en
+<code>app/Providers/AppServiceProvider.php</code>:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Providers<span class="ot">;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Models\User<span class="ot">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Support\Facades\Gate<span class="ot">;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Support\ServiceProvider<span class="ot">;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> AppServiceProvider <span class="kw">extends</span> ServiceProvider</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> boot()<span class="ot">:</span> <span class="dt">void</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>        Gate::<span class="fu">define</span>(<span class="st">&#39;viewPulse&#39;</span><span class="ot">,</span> <span class="kw">function</span> (User <span class="va">$user</span>) {</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">$user</span>-&gt;isAdmin()<span class="ot">;</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        })<span class="ot">;</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><code>isAdmin()</code> es el criterio de Portal Horizonte.
+Sustitúyelo por el rol, el permiso o la lista de correos que use la
+aplicación. El usuario tiene que estar autenticado: el gate recibe el
+modelo <code>User</code>, no una visita anónima.</p>
+<p>El mismo archivo puede resolver cómo se muestra cada usuario en las
+tarjetas de uso. Pulse guarda el identificador. Al pintar el tablero
+busca <code>name</code> y <code>email</code> en el modelo autenticable y
+pide el avatar a Gravatar. Para cambiar esos campos:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Laravel\Pulse\Facades\Pulse<span class="ot">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>Pulse::user(<span class="kw">fn</span> (<span class="va">$user</span>) =&gt; [</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$user</span>-&gt;name<span class="ot">,</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;extra&#39;</span> =&gt; <span class="va">$user</span>-&gt;email<span class="ot">,</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;avatar&#39;</span> =&gt; <span class="va">$user</span>-&gt;avatar_url<span class="ot">,</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>Quien entra a <code>/pulse</code> ve métricas de toda la aplicación:
+rutas, trabajos, consultas y, a veces, identificadores de usuario. Ese
+permiso es de operación, no de cualquier cuenta del portal.</p>
+<h2 id="uso-del-tablero">Uso del tablero</h2>
+<p>El tablero se abre en <code>/pulse</code>. Arriba se elige la
+ventana: 1 hora, 6 horas, 24 horas o 7 días. Cada tarjeta se actualiza
+sola. El uso diario es leer, no configurar.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tarjeta</th>
+<th>Qué muestra</th>
+<th>Cuándo mirarla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servers</td>
+<td>CPU, memoria y disco de cada servidor con
+<code>pulse:check</code>.</td>
+<td>Un pico de carga, un disco que se llena, un nodo que dejó de
+reportar.</td>
+</tr>
+<tr>
+<td>Application Usage</td>
+<td>Los usuarios con más peticiones, más trabajos o más peticiones
+lentas.</td>
+<td>Un usuario o un proceso que concentra el tráfico.</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>Frecuencia y recencia de excepciones, agrupadas por clase y
+origen.</td>
+<td>Tras un despliegue o un aviso de error.</td>
+</tr>
+<tr>
+<td>Queues</td>
+<td>Trabajos encolados, en proceso, procesados, liberados y
+fallidos.</td>
+<td>Una cola que crece o un worker parado.</td>
+</tr>
+<tr>
+<td>Slow Requests</td>
+<td>Peticiones por encima del umbral, 1000 ms por defecto.</td>
+<td>Una ruta que el usuario percibe lenta.</td>
+</tr>
+<tr>
+<td>Slow Jobs</td>
+<td>Trabajos de cola por encima del umbral.</td>
+<td>Un job que bloquea al worker.</td>
+</tr>
+<tr>
+<td>Slow Queries</td>
+<td>Consultas SQL por encima del umbral.</td>
+<td>Un listado o un informe que dispara el tiempo de respuesta.</td>
+</tr>
+<tr>
+<td>Slow Outgoing Requests</td>
+<td>Llamadas del cliente HTTP de Laravel por encima del umbral.</td>
+<td>Una API externa que retrasa la petición propia.</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>Aciertos y fallos, en global y por clave.</td>
+<td>Una caché que no acierta y deja pasar la carga a la base.</td>
+</tr>
+</tbody>
+</table>
+<p>La tarjeta Servers permanece vacía o congelada si
+<code>pulse:check</code> no corre. El resto de tarjetas se alimenta del
+tráfico de la aplicación: una petición HTTP o un trabajo de cola basta
+para que los recorders anoten.</p>
+<p>Para cambiar el mosaico se publica la vista:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan vendor:publish <span class="at">--tag</span><span class="op">=</span>pulse-dashboard</span></code></pre></div>
+<p>Queda <code>resources/views/vendor/pulse/dashboard.blade.php</code>.
+El componente <code>&lt;x-pulse&gt;</code> arma una rejilla de 12
+columnas. <code>full-width</code> usa todo el ancho. Cada tarjeta acepta
+<code>cols</code> y <code>rows</code>. <code>expand</code> muestra la
+tarjeta entera, sin desplazamiento interno.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">x-pulse</span><span class="dt">&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">livewire:pulse.servers</span><span class="ot"> cols</span><span class="op">=</span><span class="st">&quot;full&quot;</span><span class="ot"> ignore-after</span><span class="op">=</span><span class="st">&quot;3 hours&quot;</span><span class="ot"> </span><span class="dt">/&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">livewire:pulse.usage</span><span class="ot"> cols</span><span class="op">=</span><span class="st">&quot;4&quot;</span><span class="ot"> rows</span><span class="op">=</span><span class="st">&quot;2&quot;</span><span class="ot"> </span><span class="dt">/&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">livewire:pulse.slow-queries</span><span class="ot"> expand </span><span class="dt">/&gt;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">x-pulse</span><span class="dt">&gt;</span></span></code></pre></div>
+<p><code>ignore-after</code> oculta un servidor que dejó de reportar
+hace más de ese tiempo. Sirve cuando se sustituye una máquina y el
+nombre viejo ya no debe ocupar la tarjeta.</p>
+<p>Si una consulta SQL es tan larga que el resaltado atasca el
+navegador:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">livewire:pulse.slow-queries</span><span class="ot"> without-highlighting </span><span class="dt">/&gt;</span></span></code></pre></div>
+<h2 id="recorders-y-umbrales">Recorders y umbrales</h2>
+<p>Los recorders viven en <code>config/pulse.php</code>, dentro de
+<code>recorders</code>. Cada uno puede llevar <code>enabled</code>,
+<code>sample_rate</code>, umbral e <code>ignore</code>. El umbral por
+defecto de peticiones, trabajos, consultas y llamadas salientes es 1000
+milisegundos.</p>
+<p>Un umbral distinto para una ruta que ya se sabe lenta:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>Recorders\SlowRequests::<span class="kw">class</span> =&gt; [</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;threshold&#39;</span> =&gt; [</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;#^/admin/#&#39;</span> =&gt; <span class="dv">5000</span><span class="ot">,</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;default&#39;</span> =&gt; env(<span class="st">&#39;PULSE_SLOW_REQUESTS_THRESHOLD&#39;</span><span class="ot">,</span> <span class="dv">1000</span>)<span class="ot">,</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    ]<span class="ot">,</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>]<span class="ot">,</span></span></code></pre></div>
+<p>La primera expresión regular que coincide gana. Si ninguna coincide,
+se usa <code>default</code>. El mismo patrón vale para
+<code>SlowJobs</code>, <code>SlowQueries</code> y
+<code>SlowOutgoingRequests</code>.</p>
+<p>Para no anotar el tráfico de Pulse ni el de comprobación de
+salud:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;ignore&#39;</span> =&gt; [</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;#^/pulse$#&#39;</span><span class="ot">,</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;#^/up$#&#39;</span><span class="ot">,</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>]<span class="ot">,</span></span></code></pre></div>
+<p>Algunos recorders agrupan claves parecidas con <code>groups</code>:
+una expresión regular busca y sustituye. Así <code>/pedidos/1842</code>
+y <code>/pedidos/1843</code> pueden verse como <code>/pedidos/*</code>.
+El primer patrón que coincide es el que se aplica.</p>
+<p>Hay un filtro de aplicación, aparte del <code>ignore</code> de cada
+recorder. Sirve para no registrar la actividad de quien opera el
+tablero:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Support\Facades\Auth<span class="ot">;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Laravel\Pulse\Entry<span class="ot">;</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Laravel\Pulse\Facades\Pulse<span class="ot">;</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Laravel\Pulse\Value<span class="ot">;</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>Pulse::filter(<span class="kw">function</span> (Entry<span class="op">|</span>Value <span class="va">$entry</span>) {</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Auth::user()<span class="ot">?</span>-&gt;isNotAdmin() <span class="op">??</span> <span class="kw">true</span><span class="ot">;</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<p>El filtro se declara en <code>boot</code> de
+<code>AppServiceProvider</code>. Si la función devuelve verdadero, Pulse
+guarda la entrada.</p>
+<p>El recorder <strong>Servers</strong> mide CPU, memoria y los
+directorios declarados en la configuración. Sin <code>pulse:check</code>
+en ese servidor, la tarjeta no tiene muestras nuevas.</p>
+<h2 id="el-proceso-pulsecheck">El proceso pulse:check</h2>
+<p><code>php artisan pulse:check</code> sondea el servidor y escribe las
+muestras que lee la tarjeta Servers. Es un proceso de larga duración. En
+una terminal de desarrollo:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan pulse:check</span></code></pre></div>
+<p>La terminal queda ocupada. Al cerrarla, el proceso muere. En el
+servidor hace falta un supervisor que lo mantenga vivo y lo vuelva a
+lanzar si cae. La documentación de Pulse nombra Supervisor. En un Linux
+actual el mismo papel lo cumple una unidad systemd, que es el camino de
+esta guía.</p>
+<p><code>pulse:check</code> carga el código al arrancar. Un despliegue
+que cambia recorders, umbrales o el propio Pulse no entra en el proceso
+viejo. Hay dos reinicios distintos:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>php artisan pulse:restart</code></td>
+<td>Deja una señal en la caché. El proceso termina con orden y el
+supervisor lo vuelve a lanzar. Es el reinicio del despliegue.</td>
+</tr>
+<tr>
+<td><code>systemctl restart pulse-check.service</code></td>
+<td>systemd para la unidad y arranca otra. Corta el proceso aunque la
+caché no responda.</td>
+</tr>
+</tbody>
+</table>
+<p><code>pulse:restart</code> pide una caché que funcione. Si
+<code>CACHE_STORE</code> apunta a un driver mal configurado, la señal no
+llega y el proceso sigue con el código anterior.</p>
+<p>Cuando el ingest es Redis, aparece un segundo proceso de larga
+duración: <code>php artisan pulse:work</code>. Mueve las entradas del
+flujo de Redis a las tablas. También hay que supervisarlo, y
+<code>pulse:restart</code> lo alcanza igual.</p>
+<h2 id="servicio-con-systemd">Servicio con systemd</h2>
+<p>La unidad convierte <code>pulse:check</code> en un servicio del
+sistema: arranca con la máquina, se puede parar y reiniciar, y deja
+rastro en el journal. El detalle de unidades y de <code>systemctl</code>
+está en la guía de servicios en Linux. Aquí va la unidad concreta de
+Pulse.</p>
+<p>Archivo <code>/etc/systemd/system/pulse-check.service</code>:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[Unit]</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="dt">Description</span><span class="ot">=</span><span class="st">Laravel Pulse check (Portal Horizonte)</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="dt">Documentation</span><span class="ot">=</span><span class="st">https://laravel.com/docs/pulse</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="dt">After</span><span class="ot">=</span><span class="st">network-online.target</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="dt">Wants</span><span class="ot">=</span><span class="st">network-online.target</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="kw">[Service]</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="dt">Type</span><span class="ot">=</span><span class="st">simple</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="dt">User</span><span class="ot">=</span><span class="st">www-data</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="dt">Group</span><span class="ot">=</span><span class="st">www-data</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="dt">WorkingDirectory</span><span class="ot">=</span><span class="st">/var/www/portal-horizonte</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="dt">ExecStart</span><span class="ot">=</span><span class="st">/usr/bin/php artisan pulse:check</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="dt">Restart</span><span class="ot">=</span><span class="st">on-failure</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="dt">RestartSec</span><span class="ot">=</span><span class="dv">5</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="dt">KillSignal</span><span class="ot">=</span><span class="st">SIGTERM</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="dt">TimeoutStopSec</span><span class="ot">=</span><span class="dv">30</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="dt">StandardOutput</span><span class="ot">=</span><span class="st">journal</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="dt">StandardError</span><span class="ot">=</span><span class="st">journal</span></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a><span class="kw">[Install]</span></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a><span class="dt">WantedBy</span><span class="ot">=</span><span class="st">multi-user.target</span></span></code></pre></div>
+<p>Ajusta tres valores a la máquina real: el usuario del pool de PHP
+(<code>www-data</code> en Debian y Ubuntu; en RHEL suele ser
+<code>nginx</code> o <code>apache</code>), la ruta de la aplicación y la
+ruta de <code>php</code> (<code>command -v php</code>).
+<code>WorkingDirectory</code> tiene que ser la raíz de Laravel, donde
+está <code>artisan</code>. El proceso corre con el mismo usuario que la
+aplicación, no como root.</p>
+<p>Si el ingest es Redis, una segunda unidad
+<code>pulse-work.service</code> copia el mismo esquema y cambia
+<code>Description</code> y <code>ExecStart</code> a
+<code>/usr/bin/php artisan pulse:work</code>.</p>
+<p>Alta y comprobación:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemd-analyze verify /etc/systemd/system/pulse-check.service</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl daemon-reload</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable <span class="at">--now</span> pulse-check.service</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> status pulse-check.service</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="ex">journalctl</span> <span class="at">-u</span> pulse-check.service <span class="at">-n</span> 50 <span class="at">--no-pager</span></span></code></pre></div>
+<p><code>enable --now</code> deja la unidad en el arranque y la pone en
+marcha ahora. <code>status</code> debe mostrar
+<code>active (running)</code> y <code>enabled</code>. En el journal
+aparece el arranque de Artisan. Si la unidad queda <code>failed</code>,
+el journal dice si faltó <code>WorkingDirectory</code>, si
+<code>php</code> no está en esa ruta o si la aplicación no pudo conectar
+a la base.</p>
+<p>Comandos de operación en la terminal:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>systemctl status pulse-check.service</code></td>
+<td>Estado, PID y últimas líneas del journal.</td>
+</tr>
+<tr>
+<td><code>sudo systemctl start pulse-check.service</code></td>
+<td>Arranca el proceso si estaba parado.</td>
+</tr>
+<tr>
+<td><code>sudo systemctl stop pulse-check.service</code></td>
+<td>Para el proceso. La tarjeta Servers deja de recibir muestras.</td>
+</tr>
+<tr>
+<td><code>sudo systemctl restart pulse-check.service</code></td>
+<td>Para y vuelve a arrancar. Recarga el código de la aplicación.</td>
+</tr>
+<tr>
+<td><code>sudo systemctl enable pulse-check.service</code></td>
+<td>Lo pide en el próximo arranque. No lo inicia ahora.</td>
+</tr>
+<tr>
+<td><code>journalctl -u pulse-check.service -e</code></td>
+<td>Sigue el registro de la unidad.</td>
+</tr>
+</tbody>
+</table>
+<p>Tras editar el archivo de la unidad: <code>daemon-reload</code> y
+después <code>restart</code>. Sin <code>daemon-reload</code>, systemd
+sigue con la definición anterior.</p>
+<p><code>Restart=on-failure</code> vuelve a lanzar el proceso si termina
+con error. Un <code>stop</code> explícito lo deja parado: systemd no lo
+interpreta como fallo. Eso importa para el tablero de control: detener
+el servicio desde el panel tiene que ser un <code>stop</code>, no un
+<code>kill</code> suelto.</p>
+<h2 id="tablero-de-control-del-servicio">Tablero de control del
+servicio</h2>
+<p>El tablero <code>/pulse</code> muestra métricas. No arranca ni para
+unidades de systemd. Para operar el servicio desde el navegador, Portal
+Horizonte añade un segundo tablero: <code>/operacion/pulse</code>. Esa
+pantalla muestra el estado de <code>pulse-check.service</code> y ofrece
+tres acciones: activar, detener y reiniciar.</p>
+<p>El flujo es este:</p>
+<ol type="1">
+<li>Un administrador autenticado abre
+<code>/operacion/pulse</code>.</li>
+<li>Laravel consulta <code>systemctl show</code> y pinta si la unidad
+está activa, inactiva o en fallo.</li>
+<li>El administrador pulsa Activar, Detener o Reiniciar.</li>
+<li>Laravel ejecuta solo ese verbo, solo sobre esa unidad, con
+<code>sudo -n</code>.</li>
+<li>La pantalla vuelve a leer el estado y deja constancia de quién pidió
+la acción.</li>
+</ol>
+<p>La aplicación web no recibe permiso para mandar en systemd en
+general. Recibe permiso para tres verbos sobre un nombre de unidad
+fijo.</p>
+<h3 id="permiso-en-sudoers">Permiso en sudoers</h3>
+<p>El usuario de PHP-FPM, aquí <code>www-data</code>, puede leer el
+estado de la unidad sin privilegio. Arrancar, detener y reiniciar piden
+root. Se concede solo eso, en
+<code>/etc/sudoers.d/pulse-check</code>:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Cmnd_Alias</span> PULSE_CHECK_CTL = <span class="dt">\</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    /usr/bin/systemctl start pulse-check.service, <span class="dt">\</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    /usr/bin/systemctl stop pulse-check.service, <span class="dt">\</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    /usr/bin/systemctl restart pulse-check.service</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="ex">www-data</span> ALL=<span class="er">(</span><span class="ex">root</span><span class="kw">)</span> <span class="ex">NOPASSWD:</span> PULSE_CHECK_CTL</span></code></pre></div>
+<p>Comprueba la ruta real de <code>systemctl</code> con
+<code>command -v systemctl</code>. En algunas distribuciones es
+<code>/bin/systemctl</code>. El archivo se edita con
+<code>visudo -f /etc/sudoers.d/pulse-check</code> y queda con modo
+<code>0440</code>.</p>
+<p>Prueba desde la cuenta de la aplicación, no desde root:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> <span class="at">-u</span> www-data sudo <span class="at">-n</span> /usr/bin/systemctl is-active pulse-check.service</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> <span class="at">-u</span> www-data sudo <span class="at">-n</span> /usr/bin/systemctl restart pulse-check.service</span></code></pre></div>
+<p>La primera línea puede funcionar incluso sin sudoers, porque
+<code>is-active</code> no cambia el estado. La segunda tiene que
+terminar sin pedir contraseña. Si <code>sudo</code> pide clave, PHP-FPM
+no podrá operar el servicio: el tablero verá un error, no un reinicio a
+medias.</p>
+<p><code>NOPASSWD</code> aquí no abre la máquina. Abre tres comandos
+exactos. Un <code>systemctl restart nginx</code> o un
+<code>systemctl stop ssh</code> siguen denegados.</p>
+<h3 id="gate-rutas-y-controlador">Gate, rutas y controlador</h3>
+<p>El permiso de métricas y el permiso de mando se separan. Ver
+<code>/pulse</code> no implica poder parar el proceso.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>Gate::<span class="fu">define</span>(<span class="st">&#39;viewPulse&#39;</span><span class="ot">,</span> <span class="kw">function</span> (User <span class="va">$user</span>) {</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">$user</span>-&gt;isAdmin()<span class="ot">;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>Gate::<span class="fu">define</span>(<span class="st">&#39;managePulseService&#39;</span><span class="ot">,</span> <span class="kw">function</span> (User <span class="va">$user</span>) {</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">$user</span>-&gt;isAdmin()<span class="ot">;</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<p>En Portal Horizonte ambos gates usan <code>isAdmin()</code>. En un
+equipo más grande, <code>managePulseService</code> puede quedar en un
+rol de operación y <code>viewPulse</code> en un rol de solo lectura.</p>
+<p>Rutas en <code>routes/web.php</code>:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Http\Controllers\PulseServiceController<span class="ot">;</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Support\Facades\Route<span class="ot">;</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>Route::middleware([<span class="st">&#39;auth&#39;</span>])-&gt;prefix(<span class="st">&#39;operacion/pulse&#39;</span>)-&gt;group(<span class="kw">function</span> () {</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    Route::get(<span class="st">&#39;/&#39;</span><span class="ot">,</span> [PulseServiceController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;show&#39;</span>])</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>        -&gt;name(<span class="st">&#39;operacion.pulse&#39;</span>)<span class="ot">;</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    Route::post(<span class="st">&#39;/activar&#39;</span><span class="ot">,</span> [PulseServiceController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;start&#39;</span>])</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>        -&gt;name(<span class="st">&#39;operacion.pulse.start&#39;</span>)<span class="ot">;</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>    Route::post(<span class="st">&#39;/detener&#39;</span><span class="ot">,</span> [PulseServiceController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;stop&#39;</span>])</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>        -&gt;name(<span class="st">&#39;operacion.pulse.stop&#39;</span>)<span class="ot">;</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>    Route::post(<span class="st">&#39;/reiniciar&#39;</span><span class="ot">,</span> [PulseServiceController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;restart&#39;</span>])</span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>        -&gt;name(<span class="st">&#39;operacion.pulse.restart&#39;</span>)<span class="ot">;</span></span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<p>Las tres acciones van por POST, con el token CSRF del formulario. Un
+GET no cambia el estado del servicio.</p>
+<p>Controlador
+<code>app/Http/Controllers/PulseServiceController.php</code>:</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Http\Controllers<span class="ot">;</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Http\RedirectResponse<span class="ot">;</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Http\Request<span class="ot">;</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Support\Facades\Gate<span class="ot">;</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Support\Facades\<span class="fu">Log</span><span class="ot">;</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Support\Facades\Process<span class="ot">;</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\View\View<span class="ot">;</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> PulseServiceController <span class="kw">extends</span> Controller</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">const</span> <span class="cn">UNIT</span> <span class="op">=</span> <span class="st">&#39;pulse-check.service&#39;</span><span class="ot">;</span></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> show()<span class="ot">:</span> View</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>        Gate::authorize(<span class="st">&#39;managePulseService&#39;</span>)<span class="ot">;</span></span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> view(<span class="st">&#39;operacion.pulse&#39;</span><span class="ot">,</span> [</span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;status&#39;</span> =&gt; <span class="va">$this</span>-&gt;status()<span class="ot">,</span></span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> start(Request <span class="va">$request</span>)<span class="ot">:</span> RedirectResponse</span>
+<span id="cb21-26"><a href="#cb21-26" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb21-27"><a href="#cb21-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">$this</span>-&gt;run(<span class="va">$request</span><span class="ot">,</span> <span class="st">&#39;start&#39;</span><span class="ot">,</span> <span class="st">&#39;activar&#39;</span>)<span class="ot">;</span></span>
+<span id="cb21-28"><a href="#cb21-28" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb21-29"><a href="#cb21-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-30"><a href="#cb21-30" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> stop(Request <span class="va">$request</span>)<span class="ot">:</span> RedirectResponse</span>
+<span id="cb21-31"><a href="#cb21-31" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb21-32"><a href="#cb21-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">$this</span>-&gt;run(<span class="va">$request</span><span class="ot">,</span> <span class="st">&#39;stop&#39;</span><span class="ot">,</span> <span class="st">&#39;detener&#39;</span>)<span class="ot">;</span></span>
+<span id="cb21-33"><a href="#cb21-33" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb21-34"><a href="#cb21-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-35"><a href="#cb21-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> restart(Request <span class="va">$request</span>)<span class="ot">:</span> RedirectResponse</span>
+<span id="cb21-36"><a href="#cb21-36" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb21-37"><a href="#cb21-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">$this</span>-&gt;run(<span class="va">$request</span><span class="ot">,</span> <span class="st">&#39;restart&#39;</span><span class="ot">,</span> <span class="st">&#39;reiniciar&#39;</span>)<span class="ot">;</span></span>
+<span id="cb21-38"><a href="#cb21-38" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb21-39"><a href="#cb21-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-40"><a href="#cb21-40" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">function</span> run(Request <span class="va">$request</span><span class="ot">,</span> <span class="dt">string</span> <span class="va">$verb</span><span class="ot">,</span> <span class="dt">string</span> <span class="va">$label</span>)<span class="ot">:</span> RedirectResponse</span>
+<span id="cb21-41"><a href="#cb21-41" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb21-42"><a href="#cb21-42" aria-hidden="true" tabindex="-1"></a>        Gate::authorize(<span class="st">&#39;managePulseService&#39;</span>)<span class="ot">;</span></span>
+<span id="cb21-43"><a href="#cb21-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-44"><a href="#cb21-44" aria-hidden="true" tabindex="-1"></a>        <span class="va">$result</span> <span class="op">=</span> Process::timeout(<span class="dv">20</span>)-&gt;run([</span>
+<span id="cb21-45"><a href="#cb21-45" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;sudo&#39;</span><span class="ot">,</span> <span class="st">&#39;-n&#39;</span><span class="ot">,</span> <span class="st">&#39;/usr/bin/systemctl&#39;</span><span class="ot">,</span> <span class="va">$verb</span><span class="ot">,</span> <span class="kw">self</span>::<span class="cn">UNIT</span><span class="ot">,</span></span>
+<span id="cb21-46"><a href="#cb21-46" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb21-47"><a href="#cb21-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-48"><a href="#cb21-48" aria-hidden="true" tabindex="-1"></a>        <span class="fu">Log</span>::info(<span class="st">&#39;pulse.service.&#39;</span><span class="op">.</span><span class="va">$verb</span><span class="ot">,</span> [</span>
+<span id="cb21-49"><a href="#cb21-49" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;user_id&#39;</span> =&gt; <span class="va">$request</span>-&gt;user()-&gt;id<span class="ot">,</span></span>
+<span id="cb21-50"><a href="#cb21-50" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;ok&#39;</span> =&gt; <span class="va">$result</span>-&gt;successful()<span class="ot">,</span></span>
+<span id="cb21-51"><a href="#cb21-51" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;error&#39;</span> =&gt; <span class="va">$result</span>-&gt;errorOutput()<span class="ot">,</span></span>
+<span id="cb21-52"><a href="#cb21-52" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb21-53"><a href="#cb21-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-54"><a href="#cb21-54" aria-hidden="true" tabindex="-1"></a>        <span class="va">$message</span> <span class="op">=</span> <span class="va">$result</span>-&gt;successful()</span>
+<span id="cb21-55"><a href="#cb21-55" aria-hidden="true" tabindex="-1"></a>            <span class="ot">?</span> <span class="st">&#39;Se pidió &#39;</span><span class="op">.</span><span class="va">$label</span><span class="op">.</span><span class="st">&#39; el servicio de Pulse.&#39;</span></span>
+<span id="cb21-56"><a href="#cb21-56" aria-hidden="true" tabindex="-1"></a>            <span class="ot">:</span> <span class="st">&#39;No se pudo &#39;</span><span class="op">.</span><span class="va">$label</span><span class="op">.</span><span class="st">&#39; el servicio de Pulse.&#39;</span><span class="ot">;</span></span>
+<span id="cb21-57"><a href="#cb21-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-58"><a href="#cb21-58" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> redirect()</span>
+<span id="cb21-59"><a href="#cb21-59" aria-hidden="true" tabindex="-1"></a>            -&gt;route(<span class="st">&#39;operacion.pulse&#39;</span>)</span>
+<span id="cb21-60"><a href="#cb21-60" aria-hidden="true" tabindex="-1"></a>            -&gt;with(<span class="va">$result</span>-&gt;successful() <span class="ot">?</span> <span class="st">&#39;status&#39;</span> <span class="ot">:</span> <span class="st">&#39;error&#39;</span><span class="ot">,</span> <span class="va">$message</span>)<span class="ot">;</span></span>
+<span id="cb21-61"><a href="#cb21-61" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb21-62"><a href="#cb21-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-63"><a href="#cb21-63" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">function</span> status()<span class="ot">:</span> <span class="dt">array</span></span>
+<span id="cb21-64"><a href="#cb21-64" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb21-65"><a href="#cb21-65" aria-hidden="true" tabindex="-1"></a>        <span class="va">$result</span> <span class="op">=</span> Process::timeout(<span class="dv">10</span>)-&gt;run([</span>
+<span id="cb21-66"><a href="#cb21-66" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;/usr/bin/systemctl&#39;</span><span class="ot">,</span> <span class="st">&#39;show&#39;</span><span class="ot">,</span> <span class="kw">self</span>::<span class="cn">UNIT</span><span class="ot">,</span></span>
+<span id="cb21-67"><a href="#cb21-67" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;--property=ActiveState,SubState,MainPID,NRestarts,UnitFileState&#39;</span><span class="ot">,</span></span>
+<span id="cb21-68"><a href="#cb21-68" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;--no-pager&#39;</span><span class="ot">,</span></span>
+<span id="cb21-69"><a href="#cb21-69" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb21-70"><a href="#cb21-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-71"><a href="#cb21-71" aria-hidden="true" tabindex="-1"></a>        <span class="va">$values</span> <span class="op">=</span> []<span class="ot">;</span></span>
+<span id="cb21-72"><a href="#cb21-72" aria-hidden="true" tabindex="-1"></a>        <span class="cf">foreach</span> (<span class="fu">explode</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="ot">,</span> <span class="fu">trim</span>(<span class="va">$result</span>-&gt;output())) <span class="kw">as</span> <span class="va">$line</span>) {</span>
+<span id="cb21-73"><a href="#cb21-73" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> (<span class="fu">str_contains</span>(<span class="va">$line</span><span class="ot">,</span> <span class="st">&#39;=&#39;</span>)) {</span>
+<span id="cb21-74"><a href="#cb21-74" aria-hidden="true" tabindex="-1"></a>                [<span class="va">$key</span><span class="ot">,</span> <span class="va">$value</span>] <span class="op">=</span> <span class="fu">explode</span>(<span class="st">&#39;=&#39;</span><span class="ot">,</span> <span class="va">$line</span><span class="ot">,</span> <span class="dv">2</span>)<span class="ot">;</span></span>
+<span id="cb21-75"><a href="#cb21-75" aria-hidden="true" tabindex="-1"></a>                <span class="va">$values</span>[<span class="va">$key</span>] <span class="op">=</span> <span class="va">$value</span><span class="ot">;</span></span>
+<span id="cb21-76"><a href="#cb21-76" aria-hidden="true" tabindex="-1"></a>            }</span>
+<span id="cb21-77"><a href="#cb21-77" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb21-78"><a href="#cb21-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-79"><a href="#cb21-79" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> [</span>
+<span id="cb21-80"><a href="#cb21-80" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;active&#39;</span> =&gt; <span class="va">$values</span>[<span class="st">&#39;ActiveState&#39;</span>] <span class="op">??</span> <span class="st">&#39;unknown&#39;</span><span class="ot">,</span></span>
+<span id="cb21-81"><a href="#cb21-81" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;sub&#39;</span> =&gt; <span class="va">$values</span>[<span class="st">&#39;SubState&#39;</span>] <span class="op">??</span> <span class="st">&#39;unknown&#39;</span><span class="ot">,</span></span>
+<span id="cb21-82"><a href="#cb21-82" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;pid&#39;</span> =&gt; <span class="va">$values</span>[<span class="st">&#39;MainPID&#39;</span>] <span class="op">??</span> <span class="st">&#39;0&#39;</span><span class="ot">,</span></span>
+<span id="cb21-83"><a href="#cb21-83" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;restarts&#39;</span> =&gt; <span class="va">$values</span>[<span class="st">&#39;NRestarts&#39;</span>] <span class="op">??</span> <span class="st">&#39;0&#39;</span><span class="ot">,</span></span>
+<span id="cb21-84"><a href="#cb21-84" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;enabled&#39;</span> =&gt; <span class="va">$values</span>[<span class="st">&#39;UnitFileState&#39;</span>] <span class="op">??</span> <span class="st">&#39;unknown&#39;</span><span class="ot">,</span></span>
+<span id="cb21-85"><a href="#cb21-85" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;ok&#39;</span> =&gt; <span class="va">$result</span>-&gt;successful()<span class="ot">,</span></span>
+<span id="cb21-86"><a href="#cb21-86" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">;</span></span>
+<span id="cb21-87"><a href="#cb21-87" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb21-88"><a href="#cb21-88" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>El nombre de la unidad es una constante. El verbo sale de tres
+métodos, cada uno con su ruta. El cuerpo de la petición no elige ni la
+unidad ni el comando. <code>Process</code> recibe una lista de
+argumentos, no una cadena de shell: no hay interpolación que un
+formulario pueda desviar.</p>
+<p>Vista <code>resources/views/operacion/pulse.blade.php</code>:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;!DOCTYPE</span> html<span class="dt">&gt;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">html</span><span class="ot"> lang</span><span class="op">=</span><span class="st">&quot;es&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> charset</span><span class="op">=</span><span class="st">&quot;utf-8&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">title</span><span class="dt">&gt;</span>Servicio de Pulse · Portal Horizonte<span class="dt">&lt;/</span><span class="kw">title</span><span class="dt">&gt;</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">h1</span><span class="dt">&gt;</span>Servicio de Pulse<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Unidad <span class="dt">&lt;</span><span class="kw">code</span><span class="dt">&gt;</span>pulse-check.service<span class="dt">&lt;/</span><span class="kw">code</span><span class="dt">&gt;&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>    @if (session(&#39;status&#39;))</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>{{ session(&#39;status&#39;) }}<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>    @endif</span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>    @if (session(&#39;error&#39;))</span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>{{ session(&#39;error&#39;) }}<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>    @endif</span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">dl</span><span class="dt">&gt;</span></span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">dt</span><span class="dt">&gt;</span>Actividad<span class="dt">&lt;/</span><span class="kw">dt</span><span class="dt">&gt;</span></span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">dd</span><span class="dt">&gt;</span>{{ $status[&#39;active&#39;] }} / {{ $status[&#39;sub&#39;] }}<span class="dt">&lt;/</span><span class="kw">dd</span><span class="dt">&gt;</span></span>
+<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">dt</span><span class="dt">&gt;</span>PID<span class="dt">&lt;/</span><span class="kw">dt</span><span class="dt">&gt;</span></span>
+<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">dd</span><span class="dt">&gt;</span>{{ $status[&#39;pid&#39;] }}<span class="dt">&lt;/</span><span class="kw">dd</span><span class="dt">&gt;</span></span>
+<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">dt</span><span class="dt">&gt;</span>Reinicios de la unidad<span class="dt">&lt;/</span><span class="kw">dt</span><span class="dt">&gt;</span></span>
+<span id="cb22-24"><a href="#cb22-24" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">dd</span><span class="dt">&gt;</span>{{ $status[&#39;restarts&#39;] }}<span class="dt">&lt;/</span><span class="kw">dd</span><span class="dt">&gt;</span></span>
+<span id="cb22-25"><a href="#cb22-25" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">dt</span><span class="dt">&gt;</span>En el arranque<span class="dt">&lt;/</span><span class="kw">dt</span><span class="dt">&gt;</span></span>
+<span id="cb22-26"><a href="#cb22-26" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">dd</span><span class="dt">&gt;</span>{{ $status[&#39;enabled&#39;] }}<span class="dt">&lt;/</span><span class="kw">dd</span><span class="dt">&gt;</span></span>
+<span id="cb22-27"><a href="#cb22-27" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;/</span><span class="kw">dl</span><span class="dt">&gt;</span></span>
+<span id="cb22-28"><a href="#cb22-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-29"><a href="#cb22-29" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">form</span><span class="ot"> method</span><span class="op">=</span><span class="st">&quot;post&quot;</span><span class="ot"> action</span><span class="op">=</span><span class="st">&quot;{{ route(&#39;operacion.pulse.start&#39;) }}&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb22-30"><a href="#cb22-30" aria-hidden="true" tabindex="-1"></a>        @csrf</span>
+<span id="cb22-31"><a href="#cb22-31" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> type</span><span class="op">=</span><span class="st">&quot;submit&quot;</span><span class="dt">&gt;</span>Activar<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb22-32"><a href="#cb22-32" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;/</span><span class="kw">form</span><span class="dt">&gt;</span></span>
+<span id="cb22-33"><a href="#cb22-33" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">form</span><span class="ot"> method</span><span class="op">=</span><span class="st">&quot;post&quot;</span><span class="ot"> action</span><span class="op">=</span><span class="st">&quot;{{ route(&#39;operacion.pulse.stop&#39;) }}&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb22-34"><a href="#cb22-34" aria-hidden="true" tabindex="-1"></a>        @csrf</span>
+<span id="cb22-35"><a href="#cb22-35" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> type</span><span class="op">=</span><span class="st">&quot;submit&quot;</span><span class="dt">&gt;</span>Detener<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb22-36"><a href="#cb22-36" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;/</span><span class="kw">form</span><span class="dt">&gt;</span></span>
+<span id="cb22-37"><a href="#cb22-37" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">form</span><span class="ot"> method</span><span class="op">=</span><span class="st">&quot;post&quot;</span><span class="ot"> action</span><span class="op">=</span><span class="st">&quot;{{ route(&#39;operacion.pulse.restart&#39;) }}&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb22-38"><a href="#cb22-38" aria-hidden="true" tabindex="-1"></a>        @csrf</span>
+<span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> type</span><span class="op">=</span><span class="st">&quot;submit&quot;</span><span class="dt">&gt;</span>Reiniciar<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb22-40"><a href="#cb22-40" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;/</span><span class="kw">form</span><span class="dt">&gt;</span></span>
+<span id="cb22-41"><a href="#cb22-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-42"><a href="#cb22-42" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">&quot;{{ url(&#39;/pulse&#39;) }}&quot;</span><span class="dt">&gt;</span>Abrir el tablero de métricas<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb22-43"><a href="#cb22-43" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb22-44"><a href="#cb22-44" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div>
+<p>La vista de ejemplo es deliberadamente corta. En la aplicación real
+hereda el layout autenticado del portal. Lo que no cambia es el
+contrato: estado visible, tres formularios POST y enlace al tablero de
+métricas.</p>
+<p>Tras un <code>stop</code>, <code>ActiveState</code> pasa a
+<code>inactive</code>. La tarjeta Servers de <code>/pulse</code> deja de
+recibir muestras nuevas; las anteriores siguen visibles hasta que salen
+de la ventana. Tras un <code>start</code> o un <code>restart</code>,
+<code>ActiveState</code> vuelve a <code>active</code> y el PID
+cambia.</p>
+<p>Si también existe <code>pulse-work.service</code>, el mismo tablero
+puede listar las dos unidades. Cada verbo sigue acotado en sudoers a
+esos dos nombres. El controlador no acepta un nombre de unidad enviado
+por el navegador.</p>
+<h3 id="qué-no-hace-este-tablero">Qué no hace este tablero</h3>
+<p>El panel opera el ciclo de vida del proceso. No edita
+<code>config/pulse.php</code>, no publica vistas y no sustituye
+<code>php artisan migrate</code>. Tampoco habilita ni deshabilita la
+unidad en el arranque: <code>enable</code> y <code>disable</code> siguen
+en la terminal, con un administrador del sistema. Así un clic en Detener
+para el proceso de ahora y deja intacta la decisión de si debe volver en
+el próximo boot.</p>
+<h2 id="operación-diaria">Operación diaria</h2>
+<p>El día a día combina el tablero de métricas, el tablero de control y,
+cuando hace falta, la terminal.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Dónde se responde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Qué ruta o consulta va lenta?</td>
+<td><code>/pulse</code>, tarjetas Slow Requests y Slow Queries.</td>
+</tr>
+<tr>
+<td>¿El servidor está cargado?</td>
+<td><code>/pulse</code>, tarjeta Servers. Si está vacía, mira el
+servicio.</td>
+</tr>
+<tr>
+<td>¿<code>pulse:check</code> está vivo?</td>
+<td><code>/operacion/pulse</code> o
+<code>systemctl status pulse-check.service</code>.</td>
+</tr>
+<tr>
+<td>¿Hay que pararlo un rato?</td>
+<td>Detener en <code>/operacion/pulse</code>, o
+<code>systemctl stop</code>.</td>
+</tr>
+<tr>
+<td>¿Hubo un despliegue?</td>
+<td><code>php artisan pulse:restart</code>, o Reiniciar en el
+tablero.</td>
+</tr>
+<tr>
+<td>¿Por qué no arranca?</td>
+<td><code>journalctl -u pulse-check.service -e</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>En el despliegue de Portal Horizonte, después de
+<code>composer install</code>, <code>migrate</code> y el recambio de
+código:</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan pulse:restart</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan queue:restart</span></code></pre></div>
+<p><code>pulse:restart</code> cubre <code>pulse:check</code> y
+<code>pulse:work</code>. <code>queue:restart</code> es de los workers de
+cola, no de Pulse. Si la caché no está disponible, el tablero de control
+puede pedir Reiniciar, que pasa por systemd y no depende de la señal en
+caché.</p>
+<p>Parar Pulse no para la aplicación. El portal sigue atendiendo
+peticiones. Se pierde la captura nueva de métricas y, en particular, las
+muestras de servidor. Es una pausa de observación, no un modo de
+mantenimiento del sitio.</p>
+<h2 id="rendimiento">Rendimiento</h2>
+<p>Pulse está pensado para entrar en una aplicación existente sin otra
+pieza de infraestructura. En tráfico alto hay cuatro palancas.</p>
+<p><strong>Otra base.</strong> <code>PULSE_DB_CONNECTION=pulse</code>
+manda las tablas de Pulse a una conexión distinta de la de la
+aplicación. Así la captura no compite con el tráfico de negocio en el
+mismo esquema.</p>
+<p><strong>Ingest por Redis.</strong>
+<code>PULSE_INGEST_DRIVER=redis</code> escribe las entradas en un flujo
+de Redis. Hace falta Redis 6.2 o posterior y <code>phpredis</code> o
+<code>predis</code>. Entonces hay que correr <code>pulse:work</code>
+como servicio, igual que <code>pulse:check</code>. Esa conexión de Redis
+queda aparte de la cola de trabajos, si la cola también usa Redis.</p>
+<p><strong>Muestreo.</strong> <code>sample_rate</code> en
+<code>0.1</code> guarda alrededor del 10 % de las entradas de ese
+recorder. El tablero escala el valor y lo marca con <code>~</code>.
+Cuantas más entradas haya, más se puede bajar la tasa sin perder la
+forma de la métrica.</p>
+<p><strong>Recorte.</strong> Pulse borra las entradas que quedan fuera
+de la ventana del tablero. El recorte ocurre al ingerir, con una lotería
+configurable en <code>config/pulse.php</code>.</p>
+<p>Si Pulse no puede escribir, por defecto traga el error para no tumbar
+la petición del usuario. Para ver esos fallos en el log:</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Support\Facades\<span class="fu">Log</span><span class="ot">;</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Laravel\Pulse\Facades\Pulse<span class="ot">;</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>Pulse::handleExceptionsUsing(<span class="kw">function</span> (<span class="va">$e</span>) {</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">Log</span>::debug(<span class="st">&#39;Fallo al capturar datos de Pulse&#39;</span><span class="ot">,</span> [</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;message&#39;</span> =&gt; <span class="va">$e</span>-&gt;getMessage()<span class="ot">,</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<h2 id="problemas-frecuentes">Problemas frecuentes</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Qué revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/pulse</code> responde 403 fuera de local</td>
+<td>Falta el gate <code>viewPulse</code>, o el usuario no cumple la
+condición.</td>
+</tr>
+<tr>
+<td><code>/pulse</code> redirige al login</td>
+<td>El tablero pide sesión. Entra con una cuenta que pase el gate.</td>
+</tr>
+<tr>
+<td>La tarjeta Servers no se mueve</td>
+<td><code>pulse:check</code> no corre, o <code>PULSE_SERVER_NAME</code>
+se pisa entre dos máquinas.</td>
+</tr>
+<tr>
+<td><code>pulse:restart</code> no recarga el proceso</td>
+<td>La caché no guarda la señal. Comprueba <code>CACHE_STORE</code> y,
+si hace falta, reinicia la unidad.</td>
+</tr>
+<tr>
+<td>El tablero de control no cambia el estado</td>
+<td>sudoers, ruta de <code>systemctl</code>, o PHP-FPM corre con otro
+usuario distinto de <code>www-data</code>.</td>
+</tr>
+<tr>
+<td><code>sudo</code> pide contraseña desde PHP</td>
+<td>La regla no coincide: usuario, ruta o nombre de unidad. Prueba con
+<code>sudo -u www-data sudo -n</code>.</td>
+</tr>
+<tr>
+<td>La unidad queda <code>failed</code> al arrancar</td>
+<td><code>journalctl -u pulse-check.service</code>. Suele ser
+<code>WorkingDirectory</code>, <code>php</code> o la base.</td>
+</tr>
+<tr>
+<td>Tras Detener, systemd lo vuelve a lanzar</td>
+<td>La unidad tiene <code>Restart=always</code> y el proceso salió con
+código cero, o alguien hizo <code>kill</code> en lugar de
+<code>stop</code>. Usa <code>Restart=on-failure</code> y para con
+<code>systemctl stop</code>.</td>
+</tr>
+<tr>
+<td>Las tablas no existen</td>
+<td>Faltó <code>migrate</code> después de publicar las migraciones de
+Pulse.</td>
+</tr>
+<tr>
+<td>SQLite en la aplicación</td>
+<td>Pulse pide MySQL, MariaDB o PostgreSQL, aunque sea en una conexión
+aparte.</td>
+</tr>
+</tbody>
+</table>
+<p>Un 403 en <code>/operacion/pulse</code> es el gate
+<code>managePulseService</code>. Un 419 al pulsar Activar es el token
+CSRF: el formulario tiene que llevar <code>@csrf</code>.</p>
+<h2 id="buenas-prácticas">Buenas prácticas</h2>
+<p><strong>El tablero de métricas pide sesión y gate.</strong>
+<code>/pulse</code> enseña rutas, consultas y usuarios. En producción no
+queda abierto por estar en <code>local</code> en el <code>.env</code>
+del servidor.</p>
+<p><strong>El proceso de comprobación es un servicio.</strong> Una
+terminal con <code>pulse:check</code> vale en el puesto de desarrollo.
+En el servidor, systemd (o Supervisor) lo mantiene vivo y lo relanza si
+cae.</p>
+<p><strong>El mando del servicio está acotado.</strong> El tablero de
+control ejecuta <code>start</code>, <code>stop</code> y
+<code>restart</code> sobre <code>pulse-check.service</code>. El nombre
+de la unidad vive en el código y en sudoers. El navegador no lo
+elige.</p>
+<p><strong>Quien mira métricas y quien para el proceso pueden ser roles
+distintos.</strong> <code>viewPulse</code> y
+<code>managePulseService</code> se declaran por separado.</p>
+<p><strong>Cada servidor tiene su nombre.</strong>
+<code>PULSE_SERVER_NAME</code> evita que dos máquinas se pisen en la
+tarjeta Servers.</p>
+<p><strong>El despliegue reinicia Pulse.</strong>
+<code>pulse:restart</code> al final del release. Si la caché no es de
+fiar, <code>systemctl restart pulse-check.service</code>.</p>
+<p><strong>La captura no usa la cuenta root.</strong> La unidad lleva
+<code>User=</code> y <code>Group=</code> del pool de la aplicación.</p>
+<p><strong>Los umbrales se ajustan al tráfico real.</strong> 1000 ms es
+un punto de partida. Una ruta de informe puede declarar su propio umbral
+para no inundar la tarjeta.</p>
+<h2 id="puesta-en-marcha">Puesta en marcha</h2>
+<p>Orden recomendado en el servidor de Portal Horizonte:</p>
+<ol type="1">
+<li>Instalar el paquete, publicar configuración y migrar.</li>
+<li>Definir <code>viewPulse</code> y
+<code>managePulseService</code>.</li>
+<li>Declarar <code>PULSE_SERVER_NAME</code>.</li>
+<li>Crear <code>pulse-check.service</code>, <code>daemon-reload</code> y
+<code>enable --now</code>.</li>
+<li>Comprobar <code>/pulse</code> con un administrador y ver que Servers
+se actualiza.</li>
+<li>Instalar sudoers y el tablero <code>/operacion/pulse</code>.</li>
+<li>Probar Activar, Detener y Reiniciar, y confirmar el estado en la
+misma pantalla y con <code>systemctl status</code>.</li>
+<li>Añadir <code>pulse:restart</code> al script de despliegue.</li>
+</ol>
+<h2 id="glosario">Glosario</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Término</th>
+<th>En este documento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pulse</td>
+<td>Paquete de Laravel que agrega métricas de rendimiento y uso.</td>
+</tr>
+<tr>
+<td>Recorder</td>
+<td>Pieza que captura un tipo de evento y lo guarda.</td>
+</tr>
+<tr>
+<td>Tablero <code>/pulse</code></td>
+<td>Vista de tarjetas con las métricas.</td>
+</tr>
+<tr>
+<td><code>pulse:check</code></td>
+<td>Proceso que sondea CPU, memoria y disco del servidor.</td>
+</tr>
+<tr>
+<td><code>pulse:work</code></td>
+<td>Proceso que pasa entradas de Redis a las tablas, si el ingest es
+Redis.</td>
+</tr>
+<tr>
+<td><code>pulse:restart</code></td>
+<td>Señal en caché para que esos procesos terminen y el supervisor los
+relance.</td>
+</tr>
+<tr>
+<td><code>pulse-check.service</code></td>
+<td>Unidad systemd que supervisa <code>pulse:check</code> en Portal
+Horizonte.</td>
+</tr>
+<tr>
+<td>Tablero <code>/operacion/pulse</code></td>
+<td>Pantalla propia para activar, detener y reiniciar esa unidad.</td>
+</tr>
+<tr>
+<td><code>viewPulse</code></td>
+<td>Gate que autoriza el tablero de métricas.</td>
+</tr>
+<tr>
+<td><code>managePulseService</code></td>
+<td>Gate que autoriza el tablero de control del servicio.</td>
+</tr>
+<tr>
+<td>Ingest</td>
+<td>Camino por el que las entradas llegan al almacén: base directa o
+Redis.</td>
+</tr>
+<tr>
+<td>Sample rate</td>
+<td>Fracción de eventos que un recorder guarda.</td>
+</tr>
+</tbody>
+</table>
+<section id="regenerar-el-pdf" class="unlisted fuera-del-pdf">
+<h2 class="unlisted">Regenerar el PDF</h2>
+<p>La fuente es este Markdown. El PDF se imprime desde el HTML que
+produce Pandoc.</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/build-laravel-pulse-pdf.sh</span></code></pre></div>
+<p>Hacen falta Pandoc, Google Chrome y <code>puppeteer-core</code>. El
+PDF queda en <code>docs/laravel-pulse.pdf</code>.</p>
+</section>
+</body>
+</html>

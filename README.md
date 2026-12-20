@@ -117,3 +117,16 @@ bash scripts/build-gemma4-e4b-it-qat-pdf.sh
 ```
 
 Mismos requisitos que el PDF de servicios en Linux (Pandoc, Chrome, `puppeteer-core`).
+
+## Laravel Pulse
+
+Guía de implementación y uso de Laravel Pulse: instalación, autorización, tarjetas, recorders, el servicio systemd de `pulse:check` y un tablero propio para activar, detener y reiniciar ese servicio.
+
+- Fuente: [docs/laravel-pulse.md](docs/laravel-pulse.md)
+- PDF: [docs/laravel-pulse.pdf](docs/laravel-pulse.pdf)
+
+```bash
+bash scripts/build-laravel-pulse-pdf.sh
+```
+
+Mismos requisitos que el PDF de servicios en Linux (Pandoc, Chrome, `puppeteer-core`).
