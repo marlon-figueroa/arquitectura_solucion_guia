@@ -1,0 +1,131 @@
+@startuml agente-capas
+!include estilo.puml
+skinparam componentStyle uml2
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam ArrowColor #1F4E79
+skinparam ArrowFontColor #000000
+skinparam ArrowThickness 2.1
+skinparam defaultFontColor #000000
+skinparam titleFontColor #000000
+skinparam nodeBackgroundColor #FFFFFF
+skinparam nodeBorderColor #1F4E79
+skinparam nodeFontColor #000000
+skinparam nodeStereotypeFontColor #000000
+skinparam componentBackgroundColor #FFFFFF
+skinparam componentBorderColor #1F4E79
+skinparam componentFontColor #000000
+skinparam componentStereotypeFontColor #000000
+skinparam componentBorderThickness 2.1
+skinparam databaseBackgroundColor #FFFFFF
+skinparam databaseBorderColor #1F4E79
+skinparam databaseFontColor #000000
+skinparam actorBackgroundColor #FFFFFF
+skinparam actorBorderColor #1F4E79
+skinparam actorFontColor #000000
+skinparam legendBackgroundColor #FFFFFF
+skinparam legendBorderColor #1F4E79
+skinparam legendFontColor #000000
+skinparam legendBorderThickness 2.1
+<style>
+node {
+  BackgroundColor #FFFFFF
+  LineColor #1F4E79
+  LineThickness 2.1
+  FontColor #000000
+  RoundCorner 0
+}
+component {
+  BackgroundColor #FFFFFF
+  LineColor #1F4E79
+  LineThickness 2.1
+  FontColor #000000
+  RoundCorner 0
+}
+database {
+  BackgroundColor #FFFFFF
+  LineColor #1F4E79
+  LineThickness 2.1
+  FontColor #000000
+}
+actor {
+  BackgroundColor #FFFFFF
+  LineColor #1F4E79
+  LineThickness 2.1
+  FontColor #000000
+}
+arrow {
+  LineColor #1F4E79
+  LineThickness 2.1
+  FontColor #000000
+}
+legend {
+  BackgroundColor #FFFFFF
+  LineColor #1F4E79
+  LineThickness 2.1
+  FontColor #000000
+}
+</style>
+title Despliegue UML 2.5 de un agente
+top to bottom direction
+skinparam dpi 140
+skinparam defaultFontSize 12
+skinparam nodesep 20
+skinparam ranksep 36
+skinparam padding 5
+
+actor "Persona" as persona
+
+node "Repositorio\n«deploymentTarget»" as repo <<node>> {
+  component "Rules" as rules
+  component "Skills" as skills
+  component "AGENTS.md" as agents
+  component "Archivos y\nterminal" as local
+  rules -[hidden]right- skills
+  skills -[hidden]right- agents
+  agents -[hidden]right- local
+}
+
+node "Cursor\n«deploymentTarget»" as cursor <<executionEnvironment>> {
+  component "Agente\norquestador" as orq
+  component "Ventana de\ncontexto" as ctx
+  component "Modelo\nde lenguaje" as llm
+  component "Herramientas\ninternas" as tools
+  component "Subagente" as sub
+  orq -[hidden]r- ctx
+  ctx -[hidden]r- llm
+  llm -[hidden]r- tools
+  orq -[hidden]d- tools
+  tools -[hidden]r- sub
+}
+
+node "Proceso MCP\n«deploymentTarget»" as mcpHost <<executionEnvironment>> {
+  component "Servidor MCP" as mcp
+}
+
+node "Sistemas externos" as ext <<node>> {
+  database "Catálogo,\nissues, docs" as catalogo
+}
+
+persona -down-> orq : pedido
+repo -down-> ctx : carga
+orq -down-> tools
+tools -up-> local
+orq -right-> mcp : tools
+mcp -right-> catalogo : consulta
+orq -down-> sub : encarga
+sub -up-> orq : resumen
+
+persona -[hidden]down- cursor
+repo -[hidden]down- cursor
+cursor -[hidden]right- mcpHost
+mcpHost -[hidden]right- ext
+orq -[hidden]right- mcp
+mcp -[hidden]right- catalogo
+
+legend bottom
+  Nodo: caja 3D. «deploymentTarget»: entorno que aloja componentes.
+  Componente: rectángulo con el icono UML 2. Repositorio y Cursor viven en la estación de trabajo.
+endlegend
+@enduml

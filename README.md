@@ -158,3 +158,17 @@ bash scripts/build-arquitectura-4-mas-1-pdf.sh
 ```
 
 El script regenera los SVG y luego el PDF. Hacen falta Java, Graphviz (`dot`), Pandoc, Google Chrome y `puppeteer-core`.
+
+## Skills, rules, agentes y MCP
+
+Guía para crear skills y rules, integrar agentes y conectar servidores MCP en un flujo de IA generativa. El caso es Estudio Horizonte: rules de idioma y de fichas, una skill de documentación, un catálogo por MCP y un subagente revisor.
+
+- Fuente: [docs/skills-rules-agentes-mcp.md](docs/skills-rules-agentes-mcp.md)
+- PDF: [docs/skills-rules-agentes-mcp.pdf](docs/skills-rules-agentes-mcp.pdf)
+- Diagramas: [diagramas/export/agente-capas.svg](diagramas/export/agente-capas.svg), [diagramas/export/agente-secuencia.svg](diagramas/export/agente-secuencia.svg)
+
+```bash
+bash scripts/build-skills-rules-agentes-mcp-pdf.sh
+```
+
+El script regenera los SVG y luego el PDF. Hacen falta Java, Graphviz (`dot`), Pandoc, Google Chrome y `puppeteer-core`.

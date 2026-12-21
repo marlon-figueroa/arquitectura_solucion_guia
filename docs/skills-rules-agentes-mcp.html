@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>skills-rules-agentes-mcp</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">@page {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+@page portada {
+size: A4 portrait;
+margin: 0;
+@bottom-left { content: none; }
+@bottom-right { content: none; }
+}
+@page servicio-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Servicio en Linux · systemd";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-servicio-linux {
+page: servicio-linux;
+}
+@page nginx-linux {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "NGINX en Linux";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-nginx-linux {
+page: nginx-linux;
+}
+@page ollama-vscode {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Ollama · modelos locales · VS Code";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-ollama-vscode {
+page: ollama-vscode;
+}
+body.doc-ollama-vscode pre,
+body.doc-ollama-vscode pre code,
+body.doc-ollama-vscode pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-ollama-vscode div.sourceCode,
+body.doc-ollama-vscode pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page qwen35-9b {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Qwen3.5 · qwen3.5:9b · Ollama";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-qwen35-9b {
+page: qwen35-9b;
+}
+body.doc-qwen35-9b pre,
+body.doc-qwen35-9b pre code,
+body.doc-qwen35-9b pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-qwen35-9b div.sourceCode,
+body.doc-qwen35-9b pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page gemma4-e4b-it-qat {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Gemma 4 · gemma4:e4b-it-qat · Ollama";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-gemma4-e4b-it-qat {
+page: gemma4-e4b-it-qat;
+}
+body.doc-gemma4-e4b-it-qat pre,
+body.doc-gemma4-e4b-it-qat pre code,
+body.doc-gemma4-e4b-it-qat pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-gemma4-e4b-it-qat div.sourceCode,
+body.doc-gemma4-e4b-it-qat pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page laravel-pulse {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Laravel Pulse · métricas y servicio";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-laravel-pulse {
+page: laravel-pulse;
+}
+body.doc-laravel-pulse pre,
+body.doc-laravel-pulse pre code,
+body.doc-laravel-pulse pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-laravel-pulse div.sourceCode,
+body.doc-laravel-pulse pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page migracion-medallon {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon {
+page: migracion-medallon;
+}
+@page modelado-datos {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos {
+page: modelado-datos;
+}
+body.doc-modelado-datos pre,
+body.doc-modelado-datos pre code,
+body.doc-modelado-datos pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-modelado-datos div.sourceCode,
+body.doc-modelado-datos pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page modelado-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Modelado ER · normalización · índices";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-modelado-datos figure.apaisada {
+page: modelado-apaisada;
+}
+@page olap-warehouse-lake {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "OLAP · data warehouse · data lake";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-olap-warehouse-lake {
+page: olap-warehouse-lake;
+}
+body.doc-olap-warehouse-lake pre,
+body.doc-olap-warehouse-lake pre code,
+body.doc-olap-warehouse-lake pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-olap-warehouse-lake div.sourceCode,
+body.doc-olap-warehouse-lake pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page olap-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "OLAP · data warehouse · data lake";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-olap-warehouse-lake figure.apaisada {
+page: olap-apaisada;
+}
+body.doc-olap-warehouse-lake figure.apaisada img {
+max-height: 162mm;
+}
+@page arquitectura-4-mas-1 {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Arquitectura 4+1 · Banco Horizonte";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-arquitectura-4-mas-1 {
+page: arquitectura-4-mas-1;
+}
+@page cuatro-mas-uno-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Arquitectura 4+1 · Banco Horizonte";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-arquitectura-4-mas-1 figure.apaisada {
+page: cuatro-mas-uno-apaisada;
+}
+body.doc-arquitectura-4-mas-1 figure.apaisada img {
+max-height: 162mm;
+}
+@page skills-rules-agentes-mcp {
+size: A4 portrait;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Skills, rules, agentes y MCP · IA generativa";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-skills-rules-agentes-mcp {
+page: skills-rules-agentes-mcp;
+}
+body.doc-skills-rules-agentes-mcp pre,
+body.doc-skills-rules-agentes-mcp pre code,
+body.doc-skills-rules-agentes-mcp pre code span {
+font-family: Courier, "Courier New", monospace;
+font-size: 7pt;
+font-weight: 700;
+line-height: 1.3;
+}
+body.doc-skills-rules-agentes-mcp div.sourceCode,
+body.doc-skills-rules-agentes-mcp pre.text {
+margin: 0.4em 0 0.7em;
+}
+@page skills-mcp-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Skills, rules, agentes y MCP · IA generativa";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-skills-rules-agentes-mcp figure.apaisada {
+page: skills-mcp-apaisada;
+}
+body.doc-skills-rules-agentes-mcp figure.apaisada img {
+max-height: 162mm;
+}
+@page migracion-apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Migración medallón · ADF · Elastic Pool";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+body.doc-migracion-medallon figure.apaisada {
+page: migracion-apaisada;
+}
+@page apaisada {
+size: A4 landscape;
+margin: 14mm 12mm 16mm 12mm;
+@bottom-left {
+content: "Guía de arquitectura · Banco Horizonte · ejemplo didáctico";
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+@bottom-right {
+content: counter(page) " / " counter(pages);
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 8pt;
+color: #44515c;
+}
+}
+html {
+font-size: 10pt;
+}
+body {
+font-family: "ITC New Baskerville", Baskerville, "Libre Baskerville", serif;
+color: #232f3e;
+line-height: 1.45;
+margin: 0;
+hyphens: auto;
+-webkit-hyphens: auto;
+}
+h1, h2, h3, h4 {
+position: relative;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 700;
+line-height: 1.25;
+color: #1b2838;
+page-break-after: avoid;
+}
+h1 {
+font-size: 22pt;
+margin-bottom: 0.2em;
+}
+h2 {
+font-size: 16pt;
+margin-top: 1.3em;
+border-bottom: 1px solid #d5dde5;
+padding-bottom: 0.15em;
+}
+h3, h4 {
+font-weight: 500;
+font-size: 13pt;
+margin-top: 1.1em;
+}
+p, li {
+orphans: 3;
+widows: 3;
+}
+p {
+text-align: justify;
+}
+a {
+color: #1f4e79;
+text-decoration: none;
+}
+figure {
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+break-inside: avoid;
+}
+figure img {
+display: block;
+max-width: 100%;
+max-height: 220mm;
+width: auto;
+height: auto;
+margin: 0 auto;
+object-fit: contain;
+}
+figure.apaisada {
+page: apaisada;
+break-before: page;
+break-after: page;
+}
+figure.apaisada img {
+max-height: 155mm;
+width: 100%;
+}
+figcaption {
+font-style: italic;
+font-size: 10pt;
+margin-top: 0.35em;
+}
+table {
+border-collapse: collapse;
+width: calc(100% - 1pt);
+border-right: 1pt solid #5c6b78;
+margin: 0.6em 0 1em;
+page-break-inside: avoid;
+font-size: 10pt;
+}
+th, td {
+border: 1pt solid #5c6b78;
+padding: 6px 8px;
+vertical-align: top;
+text-align: left;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+th {
+background: #f4f7fa;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-weight: 500;
+}
+code {
+font-family: Courier, "Courier New", monospace;
+font-size: 0.92em;
+}
+code b,
+code strong,
+b code,
+strong code {
+font-family: Courier, "Courier New", monospace;
+font-weight: 700;
+}
+@media print {
+.fuera-del-pdf {
+display: none;
+}
+}
+#TOC {
+break-after: page;
+margin: 0;
+padding: 0;
+background: none;
+border: none;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC::before {
+content: "Índice";
+display: block;
+margin: 0 0 5mm;
+padding-bottom: 2.4mm;
+border-bottom: 0.8mm solid #5a2d9a;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 22pt;
+font-weight: 700;
+line-height: 1.2;
+color: #1b2838;
+}
+#TOC ul {
+list-style: none;
+margin: 0;
+padding: 0;
+}
+#TOC li {
+margin: 0;
+padding: 0;
+hyphens: manual;
+-webkit-hyphens: manual;
+}
+#TOC > ul > li > a {
+display: none;
+}
+#TOC a {
+display: flex;
+align-items: baseline;
+gap: 2.5mm;
+color: #1b2838;
+text-decoration: none;
+text-align: left;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+#TOC > ul > li > ul > li {
+padding: 1.25mm 0 1mm;
+}
+#TOC > ul > li > ul > li > a {
+font-size: 11pt;
+font-weight: 500;
+}
+#TOC ul ul ul {
+margin-top: 0.4mm;
+}
+#TOC li li li {
+padding: 0.2mm 0 0.2mm 6mm;
+}
+#TOC li li li a {
+font-size: 10pt;
+font-weight: 400;
+color: #33414f;
+}
+#TOC a::after {
+content: "";
+order: 1;
+flex: 1 1 auto;
+border-bottom: 0.25mm dotted #c5ced6;
+transform: translateY(-0.45mm);
+}
+#TOC .toc-pagina {
+order: 2;
+flex: 0 0 auto;
+font-variant-numeric: tabular-nums;
+font-weight: 500;
+font-size: 10pt;
+color: #5a2d9a;
+}
+#TOC li li li .toc-pagina {
+font-weight: 400;
+color: #5c6b78;
+}
+.toc-ancla {
+position: absolute;
+left: 0;
+top: 0;
+color: #ffffff;
+font-size: 4pt;
+line-height: 1;
+white-space: nowrap;
+}
+blockquote {
+margin-left: 0;
+padding-left: 12px;
+border-left: 3px solid #8c4fff;
+color: #33414f;
+}
+.portada {
+page: portada;
+break-after: page;
+box-sizing: border-box;
+width: 210mm;
+height: 297mm;
+margin: 0;
+background: #ffffff;
+color: #2c3338;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+.portada-banda {
+position: relative;
+flex: 1.15;
+display: flex;
+flex-direction: column;
+justify-content: center;
+box-sizing: border-box;
+padding: 22mm 18mm 12mm;
+background: #ffffff;
+color: #2c3338;
+border-bottom: 0.3mm solid #d5dbe0;
+}
+.portada-banda::before {
+content: "";
+position: absolute;
+top: 14mm;
+left: 18mm;
+width: 18mm;
+height: 0.45mm;
+background: #5f6b76;
+}
+.portada-kicker {
+margin: 0 0 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-titulo {
+margin: 0;
+font-family: Baskerville, "ITC New Baskerville", "Libre Baskerville", serif;
+font-size: 34pt;
+line-height: 1.08;
+font-weight: 700;
+letter-spacing: -0.015em;
+color: #243038;
+}
+.portada-caso {
+margin: 7mm 0 0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 12pt;
+font-weight: 500;
+color: #3e4a53;
+}
+.portada-capas {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 7mm;
+margin: 12mm 0 0;
+}
+.portada-capas p {
+margin: 0;
+padding-top: 3.5mm;
+border-top: 0.3mm solid #c5ced6;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+line-height: 1.25;
+color: #243038;
+}
+.portada-capas span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada-cuerpo {
+flex: 1;
+display: flex;
+flex-direction: column;
+box-sizing: border-box;
+padding: 12mm 18mm 16mm;
+}
+.portada-autor {
+margin: 0 0 6mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 13pt;
+font-weight: 500;
+color: #243038;
+}
+.portada-autor span {
+display: block;
+margin-bottom: 1.2mm;
+font-size: 8.5pt;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #5f6b76;
+}
+.portada p {
+text-align: left;
+hyphens: manual;
+}
+.portada-lead {
+margin: 0;
+max-width: 158mm;
+font-size: 11pt;
+line-height: 1.45;
+color: #3e4a53;
+}
+.portada-lista {
+list-style: none;
+margin: 8mm 0 0;
+padding: 0;
+counter-reset: pieza;
+}
+.portada-lista li {
+counter-increment: pieza;
+display: grid;
+grid-template-columns: 12mm 1fr;
+gap: 3mm;
+align-items: baseline;
+margin: 0;
+padding: 3.2mm 0;
+border-top: 0.25mm solid #d5dbe0;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 11pt;
+color: #243038;
+}
+.portada-lista li:last-child {
+border-bottom: 0.25mm solid #d5dbe0;
+}
+.portada-lista li::before {
+content: counter(pieza, decimal-leading-zero);
+font-size: 10pt;
+font-weight: 500;
+letter-spacing: 0.04em;
+color: #5f6b76;
+}
+.portada-nota {
+margin: auto 0 0;
+padding-top: 8mm;
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 9pt;
+color: #5c6b78;
+}
+</style>
+</head>
+<body class="doc-skills-rules-agentes-mcp">
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#skills-rules-agentes-y-mcp" id="toc-skills-rules-agentes-y-mcp">Skills, rules, agentes y MCP</a>
+<ul>
+<li><a href="#cómo-usar-esta-guía" id="toc-cómo-usar-esta-guía">Cómo
+usar esta guía</a></li>
+<li><a href="#qué-es-un-agente-de-ia-generativa" id="toc-qué-es-un-agente-de-ia-generativa">Qué es un agente de IA
+generativa</a></li>
+<li><a href="#dónde-vive-cada-pieza" id="toc-dónde-vive-cada-pieza">Dónde vive cada pieza</a></li>
+<li><a href="#rules" id="toc-rules">Rules</a></li>
+<li><a href="#skills" id="toc-skills">Skills</a></li>
+<li><a href="#mcp" id="toc-mcp">MCP</a></li>
+<li><a href="#agentes-y-subagentes" id="toc-agentes-y-subagentes">Agentes y subagentes</a></li>
+<li><a href="#caso-estudio-horizonte" id="toc-caso-estudio-horizonte">Caso: Estudio Horizonte</a></li>
+<li><a href="#seguridad" id="toc-seguridad">Seguridad</a></li>
+<li><a href="#antipatrones" id="toc-antipatrones">Antipatrones</a></li>
+<li><a href="#checklist" id="toc-checklist">Checklist</a></li>
+<li><a href="#glosario" id="toc-glosario">Glosario</a></li>
+</ul></li>
+</ul>
+</nav>
+<section class="portada">
+<div class="portada-banda">
+<p class="portada-kicker">
+IA generativa · agentes
+</p>
+<p class="portada-titulo">
+Skills, rules,<br>agentes y MCP
+</p>
+<p class="portada-caso">
+Cómo especializar un agente y conectarlo a sistemas
+</p>
+<div class="portada-capas">
+<p>
+<span>Rules</span>Qué debe cumplir siempre
+</p>
+<p>
+<span>Skills</span>Cómo hacer una tarea
+</p>
+<p>
+<span>MCP</span>Herramientas y datos externos
+</p>
+</div>
+</div>
+<div class="portada-cuerpo">
+<p class="portada-autor">
+<span>Autor</span>Marlon Figueroa
+</p>
+<p class="portada-lead">
+Cómo crear skills y rules, integrar agentes y conectar servidores MCP
+para que un modelo de lenguaje trabaje con el criterio del equipo y con
+sistemas reales.
+</p>
+<ul class="portada-lista">
+<li>
+Rules, skills, subagentes y el papel de cada pieza
+</li>
+<li>
+Servidores MCP: tools, resources, prompts y transporte
+</li>
+<li>
+Un caso de punta a punta en Estudio Horizonte
+</li>
+</ul>
+<p class="portada-nota">
+Documento didáctico. Estudio Horizonte y el catálogo de sistemas son un
+ejemplo; no corresponden a una organización real.
+</p>
+</div>
+</section>
+<h1 id="skills-rules-agentes-y-mcp">Skills, rules, agentes y MCP</h1>
+<p>Un modelo de lenguaje completa texto. Un <strong>agente</strong> usa
+ese modelo en un bucle: lee el pedido, arma un contexto, llama
+herramientas, observa el resultado y vuelve a decidir. Para que ese
+bucle sea útil en un equipo hace falta decirle qué cumplir, cómo hacer
+el trabajo y a qué sistemas puede llegar.</p>
+<p>Este texto cubre cuatro piezas que se combinan en un anfitrión de
+agentes, con Cursor como entorno de los ejemplos:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Pregunta que responde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rule</td>
+<td>Qué instrucción entra al contexto, y cuándo.</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>Cómo se hace una tarea concreta, con pasos, plantillas o
+scripts.</td>
+</tr>
+<tr>
+<td>Agente y subagente</td>
+<td>Quién orquesta el trabajo y quién lo hace en un contexto
+aparte.</td>
+</tr>
+<tr>
+<td>Servidor MCP</td>
+<td>Qué herramientas y datos externos puede usar el modelo.</td>
+</tr>
+</tbody>
+</table>
+<p>El caso es <strong>Estudio Horizonte</strong>, un estudio ficticio de
+arquitectura de solución. El equipo quiere que el agente redacte fichas
+de sistemas, consulte un catálogo interno y deje el borrador listo para
+revisión humana. Quedan fuera el entrenamiento de modelos, el
+fine-tuning, un clúster de inferencia y el diseño de un producto de chat
+propio. Los nombres de archivo, de skill y de servidor son de
+ejemplo.</p>
+<h2 id="cómo-usar-esta-guía">Cómo usar esta guía</h2>
+<p>Orden recomendado:</p>
+<ol type="1">
+<li>El agente: modelo, instrucciones, herramientas y contexto.</li>
+<li>Rules: qué debe cumplirse y con qué alcance.</li>
+<li>Skills: cómo empaquetar un procedimiento.</li>
+<li>MCP: cómo conectar sistemas externos.</li>
+<li>Subagentes: cuándo delegar y cómo describir el encargo.</li>
+<li>El caso de Estudio Horizonte, de punta a punta.</li>
+<li>Seguridad, antipatrones, checklist y glosario.</li>
+</ol>
+<p>Cada pieza tiene un costo de contexto. Una rule que entra siempre
+ocupa sitio en cada conversación. Una skill ocupa sitio cuando la tarea
+la pide. Un servidor MCP ocupa sitio con la lista de sus herramientas.
+Conviene cargar poco al inicio y el detalle cuando haga falta.</p>
+<h2 id="qué-es-un-agente-de-ia-generativa">Qué es un agente de IA
+generativa</h2>
+<p>El modelo, solo, predice la continuación de un texto. El agente añade
+tres cosas: instrucciones, herramientas y un bucle de decisión.</p>
+<figure class="apaisada">
+<img role="img" aria-label="Despliegue UML 2.5: nodos, destinos de despliegue y componentes de un agente" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyIgaGVpZ2h0PSIxMzY1cHgiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiIHN0eWxlPSJ3aWR0aDoxODE3cHg7aGVpZ2h0OjEzNjVweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAxODE3IDEzNjUiIHdpZHRoPSIxODE3LjA4MzNweCIgem9vbUFuZFBhbj0ibWFnbmlmeSI+PHRpdGxlPkRlc3BsaWVndWUgVU1MIDIuNSBkZSB1biBhZ2VudGU8L3RpdGxlPjxkZWZzLz48Zz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjMuMzMzMyIgZm9udC13ZWlnaHQ9ImJvbGQiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMzcwLjgxNTQiIHg9IjcxMi45MjU2IiB5PSI0My43NjE0Ij5EZXNwbGllZ3VlIFVNTCAyLjUgZGUgdW4gYWdlbnRlPC90ZXh0PjwhLS1jbHVzdGVyIHJlcG8tLT48ZyBpZD0iY2x1c3Rlcl9yZXBvIj48cG9seWdvbiBmaWxsPSIjRkZGRkZGIiBwb2ludHM9IjIzLjMzMzMsOTUuMzcyNywzNy45MTY3LDgwLjc4OTQsNzUxLjA0MTcsODAuNzg5NCw3NTEuMDQxNyw0MzYuMDM5NCw3MzYuNDU4Myw0NTAuNjIyNywyMy4zMzMzLDQ1MC42MjI3LDIzLjMzMzMsOTUuMzcyNyIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB4MT0iNzM2LjQ1ODMiIHgyPSI3NTEuMDQxNyIgeTE9Ijk1LjM3MjciIHkyPSI4MC43ODk0Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB4MT0iMjMuMzMzMyIgeDI9IjczNi40NTgzIiB5MT0iOTUuMzcyNyIgeTI9Ijk1LjM3MjciLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHgxPSI3MzYuNDU4MyIgeDI9IjczNi40NTgzIiB5MT0iOTUuMzcyNyIgeTI9IjQ1MC42MjI3Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjUiIGZvbnQtc3R5bGU9Iml0YWxpYyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1OC4zOTYiIHg9IjM1Mi4xNTYyIiB5PSIxMjMuNDU0MiI+JiMxNzE7bm9kZSYjMTg3OzwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iOTcuMjI0MSIgeD0iMzMyLjc0MjEiIHk9IjE1OC4xNjA4Ij5SZXBvc2l0b3JpbzwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTcxLjE1NDgiIHg9IjI5NS43NzY4IiB5PSIxNzguMjg0MSI+JiMxNzE7ZGVwbG95bWVudFRhcmdldCYjMTg3OzwvdGV4dD48L2c+PCEtLWNsdXN0ZXIgY3Vyc29yLS0+PGcgaWQ9ImNsdXN0ZXJfY3Vyc29yIj48cG9seWdvbiBmaWxsPSIjRkZGRkZGIiBwb2ludHM9IjU4NC43OTE3LDU3MS42NjQ0LDU5OS4zNzUsNTU3LjA4MTEsMTA3Ny43MDgzLDU1Ny4wODExLDEwNzcuNzA4MywxMjA1LjAwNCwxMDYzLjEyNSwxMjE5LjU4NzMsNTg0Ljc5MTcsMTIxOS41ODczLDU4NC43OTE3LDU3MS42NjQ0IiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHgxPSIxMDYzLjEyNSIgeDI9IjEwNzcuNzA4MyIgeTE9IjU3MS42NjQ0IiB5Mj0iNTU3LjA4MTEiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHgxPSI1ODQuNzkxNyIgeDI9IjEwNjMuMTI1IiB5MT0iNTcxLjY2NDQiIHkyPSI1NzEuNjY0NCIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIgeDE9IjEwNjMuMTI1IiB4Mj0iMTA2My4xMjUiIHkxPSI1NzEuNjY0NCIgeTI9IjEyMTkuNTg3MyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy41IiBmb250LXN0eWxlPSJpdGFsaWMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTkyLjYxOTYiIHg9IjcyOS4xMDY5IiB5PSI1OTkuNzQ1OCI+JiMxNzE7ZXhlY3V0aW9uRW52aXJvbm1lbnQmIzE4Nzs8L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjUiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjU3LjM3MDYiIHg9Ijc5Ni43MzE0IiB5PSI2MzQuNDUyNSI+Q3Vyc29yPC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy41IiBmb250LXdlaWdodD0iYm9sZCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxNzEuMTU0OCIgeD0iNzM5LjgzOTMiIHk9IjY1NC41NzU4Ij4mIzE3MTtkZXBsb3ltZW50VGFyZ2V0JiMxODc7PC90ZXh0PjwvZz48IS0tY2x1c3RlciBtY3BIb3N0LS0+PGcgaWQ9ImNsdXN0ZXJfbWNwSG9zdCI+PHBvbHlnb24gZmlsbD0iI0ZGRkZGRiIgcG9pbnRzPSIxMTM2LjA0MTcsNTgxLjcyNjksMTE1MC42MjUsNTY3LjE0MzYsMTQ1My45NTgzLDU2Ny4xNDM2LDE0NTMuOTU4Myw5MDIuMjY4NiwxNDM5LjM3NSw5MTYuODUxOSwxMTM2LjA0MTcsOTE2Ljg1MTksMTEzNi4wNDE3LDU4MS43MjY5IiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHgxPSIxNDM5LjM3NSIgeDI9IjE0NTMuOTU4MyIgeTE9IjU4MS43MjY5IiB5Mj0iNTY3LjE0MzYiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHgxPSIxMTM2LjA0MTciIHgyPSIxNDM5LjM3NSIgeTE9IjU4MS43MjY5IiB5Mj0iNTgxLjcyNjkiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHgxPSIxNDM5LjM3NSIgeDI9IjE0MzkuMzc1IiB5MT0iNTgxLjcyNjkiIHkyPSI5MTYuODUxOSIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy41IiBmb250LXN0eWxlPSJpdGFsaWMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTkyLjYxOTYiIHg9IjExOTIuODU2OSIgeT0iNjA5LjgwODMiPiYjMTcxO2V4ZWN1dGlvbkVudmlyb25tZW50JiMxODc7PC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy41IiBmb250LXdlaWdodD0iYm9sZCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMTIuODEwMSIgeD0iMTIzMi43NjE2IiB5PSI2NDQuNTE1Ij5Qcm9jZXNvIE1DUDwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTcxLjE1NDgiIHg9IjEyMDMuNTg5MyIgeT0iNjY0LjYzODMiPiYjMTcxO2RlcGxveW1lbnRUYXJnZXQmIzE4Nzs8L3RleHQ+PC9nPjwhLS1jbHVzdGVyIGV4dC0tPjxnIGlkPSJjbHVzdGVyX2V4dCI+PHBvbHlnb24gZmlsbD0iI0ZGRkZGRiIgcG9pbnRzPSIxNTEyLjI5MTcsNjEzLjIyNjksMTUyNi44NzUsNTk4LjY0MzYsMTc5Mi4yOTE3LDU5OC42NDM2LDE3OTIuMjkxNyw5MTEuNTg3MywxNzc3LjcwODMsOTI2LjE3MDYsMTUxMi4yOTE3LDkyNi4xNzA2LDE1MTIuMjkxNyw2MTMuMjI2OSIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB4MT0iMTc3Ny43MDgzIiB4Mj0iMTc5Mi4yOTE3IiB5MT0iNjEzLjIyNjkiIHkyPSI1OTguNjQzNiIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIgeDE9IjE1MTIuMjkxNyIgeDI9IjE3NzcuNzA4MyIgeTE9IjYxMy4yMjY5IiB5Mj0iNjEzLjIyNjkiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHgxPSIxNzc3LjcwODMiIHgyPSIxNzc3LjcwODMiIHkxPSI2MTMuMjI2OSIgeTI9IjkyNi4xNzA2Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjUiIGZvbnQtc3R5bGU9Iml0YWxpYyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1OC4zOTYiIHg9IjE2MTcuMjYwMyIgeT0iNjQxLjMwODMiPiYjMTcxO25vZGUmIzE4Nzs8L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjUiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjE1NC42NjMxIiB4PSIxNTY5LjEyNjgiIHk9IjY3Ni4wMTUiPlNpc3RlbWFzIGV4dGVybm9zPC90ZXh0PjwvZz48IS0tZW50aXR5IHJ1bGVzLS0+PGcgaWQ9ImVsZW1fcnVsZXMiPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iNzguNDU2NiIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB3aWR0aD0iMTE3LjY1NzkiIHg9IjU3LjgzNzUiIHk9IjMyNy4xMDE5Ii8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIxNC41ODMzIiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHdpZHRoPSIyMS44NzUiIHg9IjE0Ni4zMjg3IiB5PSIzMzQuMzkzNiIvPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iMi45MTY3IiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHdpZHRoPSI1LjgzMzMiIHg9IjE0My40MTIiIHk9IjMzNy4zMTAyIi8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIyLjkxNjciIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIgd2lkdGg9IjUuODMzMyIgeD0iMTQzLjQxMiIgeT0iMzQzLjE0MzYiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI0NC43NDEyIiB4PSI4Ny4wMDQyIiB5PSIzNzkuOTc1Ij5SdWxlczwvdGV4dD48L2c+PCEtLWVudGl0eSBza2lsbHMtLT48ZyBpZD0iZWxlbV9za2lsbHMiPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iNzguNDU2NiIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB3aWR0aD0iMTEzLjc1MjgiIHg9IjIwNC4xNjY3IiB5PSIzMjcuMTAxOSIvPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iMTQuNTgzMyIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB3aWR0aD0iMjEuODc1IiB4PSIyODguNzUyOCIgeT0iMzM0LjM5MzYiLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjIuOTE2NyIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB3aWR0aD0iNS44MzMzIiB4PSIyODUuODM2MiIgeT0iMzM3LjMxMDIiLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjIuOTE2NyIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB3aWR0aD0iNS44MzMzIiB4PSIyODUuODM2MiIgeT0iMzQzLjE0MzYiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI0MC44MzYyIiB4PSIyMzMuMzMzMyIgeT0iMzc5Ljk3NSI+U2tpbGxzPC90ZXh0PjwvZz48IS0tZW50aXR5IGFnZW50cy0tPjxnIGlkPSJlbGVtX2FnZW50cyI+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSI3OC40NTY2IiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHdpZHRoPSIxNzQuMDQ1OCIgeD0iMzQ3LjU2NDYiIHk9IjMyNy4xMDE5Ii8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIxNC41ODMzIiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHdpZHRoPSIyMS44NzUiIHg9IjQ5Mi40NDM3IiB5PSIzMzQuMzkzNiIvPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iMi45MTY3IiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHdpZHRoPSI1LjgzMzMiIHg9IjQ4OS41MjcxIiB5PSIzMzcuMzEwMiIvPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iMi45MTY3IiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHdpZHRoPSI1LjgzMzMiIHg9IjQ4OS41MjcxIiB5PSIzNDMuMTQzNiIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy41IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjEwMS4xMjkyIiB4PSIzNzYuNzMxMyIgeT0iMzc5Ljk3NSI+QUdFTlRTLm1kPC90ZXh0PjwvZz48IS0tZW50aXR5IGxvY2FsLS0+PGcgaWQ9ImVsZW1fbG9jYWwiPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iOTguNTc5OSIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB3aWR0aD0iMTUzLjYzMiIgeD0iNTUwLjI3MjkiIHk9IjMxNy4wMzk0Ii8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIxNC41ODMzIiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHdpZHRoPSIyMS44NzUiIHg9IjY3NC43MzgyIiB5PSIzMjQuMzMxMSIvPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iMi45MTY3IiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHdpZHRoPSI1LjgzMzMiIHg9IjY3MS44MjE2IiB5PSIzMjcuMjQ3NyIvPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iMi45MTY3IiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHdpZHRoPSI1LjgzMzMiIHg9IjY3MS44MjE2IiB5PSIzMzMuMDgxMSIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy41IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjgwLjcxNTMiIHg9IjU3OS40Mzk2IiB5PSIzNjkuOTEyNSI+QXJjaGl2b3MgeTwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI2Mi4yNDEyIiB4PSI1NzkuNDM5NiIgeT0iMzkwLjAzNTgiPnRlcm1pbmFsPC90ZXh0PjwvZz48IS0tZW50aXR5IG9ycS0tPjxnIGlkPSJlbGVtX29ycSI+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSI5OC41Nzk5IiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHdpZHRoPSIxNjYuMzEyNyIgeD0iODY0Ljc2MjUiIHk9Ijc5My4zMzExIi8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIxNC41ODMzIiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHdpZHRoPSIyMS44NzUiIHg9IjEwMDEuOTA4NSIgeT0iODAwLjYyMjciLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjIuOTE2NyIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB3aWR0aD0iNS44MzMzIiB4PSI5OTguOTkxOCIgeT0iODAzLjUzOTQiLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjIuOTE2NyIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB3aWR0aD0iNS44MzMzIiB4PSI5OTguOTkxOCIgeT0iODA5LjM3MjciLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1NS40NjUxIiB4PSI4OTMuOTI5MiIgeT0iODQ2LjIwNDIiPkFnZW50ZTwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI5My4zOTYiIHg9Ijg5My45MjkyIiB5PSI4NjYuMzI3NSI+b3JxdWVzdGFkb3I8L3RleHQ+PC9nPjwhLS1lbnRpdHkgY3R4LS0+PGcgaWQ9ImVsZW1fY3R4Ij48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9Ijk4LjU3OTkiIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIgd2lkdGg9IjE2Mi40NDE4IiB4PSI2NTguMTYwNCIgeT0iNzkzLjMzMTEiLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjE0LjU4MzMiIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIgd2lkdGg9IjIxLjg3NSIgeD0iNzkxLjQzNTYiIHk9IjgwMC42MjI3Ii8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIyLjkxNjciIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIgd2lkdGg9IjUuODMzMyIgeD0iNzg4LjUxODkiIHk9IjgwMy41Mzk0Ii8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIyLjkxNjciIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIgd2lkdGg9IjUuODMzMyIgeD0iNzg4LjUxODkiIHk9IjgwOS4zNzI3Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjUiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iODkuNTI1MSIgeD0iNjg3LjMyNzEiIHk9Ijg0Ni4yMDQyIj5WZW50YW5hIGRlPC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy41IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjY2LjE1NDgiIHg9IjY4Ny4zMjcxIiB5PSI4NjYuMzI3NSI+Y29udGV4dG88L3RleHQ+PC9nPjwhLS1lbnRpdHkgbGxtLS0+PGcgaWQ9ImVsZW1fbGxtIj48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9Ijk4LjU3OTkiIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIgd2lkdGg9IjE2My40MTU5IiB4PSI2MTkuNzQ3OSIgeT0iOTYxLjE3MDYiLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjE0LjU4MzMiIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIgd2lkdGg9IjIxLjg3NSIgeD0iNzUzLjk5NzIiIHk9Ijk2OC40NjIzIi8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIyLjkxNjciIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIgd2lkdGg9IjUuODMzMyIgeD0iNzUxLjA4MDUiIHk9Ijk3MS4zNzkiLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjIuOTE2NyIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB3aWR0aD0iNS44MzMzIiB4PSI3NTEuMDgwNSIgeT0iOTc3LjIxMjMiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1Ny4zOTYyIiB4PSI2NDguOTE0NiIgeT0iMTAxNC4wNDM4Ij5Nb2RlbG88L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjUiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iOTAuNDk5MyIgeD0iNjQ4LjkxNDYiIHk9IjEwMzQuMTY3MSI+ZGUgbGVuZ3VhamU8L3RleHQ+PC9nPjwhLS1lbnRpdHkgdG9vbHMtLT48ZyBpZD0iZWxlbV90b29scyI+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSI5OC41Nzk5IiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHdpZHRoPSIxNzcuOTUwOCIgeD0iNjQxLjY1MjEiIHk9IjEwODYuMDA0Ii8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIxNC41ODMzIiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHdpZHRoPSIyMS44NzUiIHg9Ijc5MC40MzYzIiB5PSIxMDkzLjI5NTYiLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjIuOTE2NyIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB3aWR0aD0iNS44MzMzIiB4PSI3ODcuNTE5NiIgeT0iMTA5Ni4yMTIzIi8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIyLjkxNjciIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIgd2lkdGg9IjUuODMzMyIgeD0iNzg3LjUxOTYiIHk9IjExMDIuMDQ1NiIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy41IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjEwNS4wMzQyIiB4PSI2NzAuODE4OCIgeT0iMTEzOC44NzcxIj5IZXJyYW1pZW50YXM8L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjUiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNjIuMjU4MyIgeD0iNjcwLjgxODgiIHk9IjExNTkuMDAwNCI+aW50ZXJuYXM8L3RleHQ+PC9nPjwhLS1lbnRpdHkgc3ViLS0+PGcgaWQ9ImVsZW1fc3ViIj48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9Ijc4LjQ1NjYiIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIgd2lkdGg9IjE1Ny41Nzk4IiB4PSI4NDguNzA2MyIgeT0iMTA5Ni4wNjY1Ii8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIxNC41ODMzIiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHdpZHRoPSIyMS44NzUiIHg9Ijk3Ny4xMTkzIiB5PSIxMTAzLjM1ODEiLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjIuOTE2NyIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB3aWR0aD0iNS44MzMzIiB4PSI5NzQuMjAyNyIgeT0iMTEwNi4yNzQ4Ii8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIyLjkxNjciIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIgd2lkdGg9IjUuODMzMyIgeD0iOTc0LjIwMjciIHk9IjExMTIuMTA4MSIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy41IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9Ijg0LjY2MzEiIHg9Ijg3Ny44NzI5IiB5PSIxMTQ4LjkzOTYiPlN1YmFnZW50ZTwvdGV4dD48L2c+PCEtLWVudGl0eSBtY3AtLT48ZyBpZD0iZWxlbV9tY3AiPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iNzguNDU2NiIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB3aWR0aD0iMTgxLjgzMDIiIHg9IjExOTguMjU0MiIgeT0iODAzLjM5MzYiLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjE0LjU4MzMiIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIgd2lkdGg9IjIxLjg3NSIgeD0iMTM1MC45MTc3IiB5PSI4MTAuNjg1MiIvPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iMi45MTY3IiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiIHdpZHRoPSI1LjgzMzMiIHg9IjEzNDguMDAxMSIgeT0iODEzLjYwMTkiLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjIuOTE2NyIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB3aWR0aD0iNS44MzMzIiB4PSIxMzQ4LjAwMTEiIHk9IjgxOS40MzUyIi8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjUiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTA4LjkxMzYiIHg9IjEyMjcuNDIwOCIgeT0iODU2LjI2NjciPlNlcnZpZG9yIE1DUDwvdGV4dD48L2c+PCEtLWVudGl0eSBjYXRhbG9nby0tPjxnIGlkPSJlbGVtX2NhdGFsb2dvIj48cGF0aCBkPSJNMTU0Ny4yNzcxLDgwOC42NDM2IEMxNTQ3LjI3NzEsNzk0LjA2MDIgMTYxNy4yOTg0LDc5NC4wNjAyIDE2MTcuMjk4NCw3OTQuMDYwMiBDMTYxNy4yOTg0LDc5NC4wNjAyIDE2ODcuMzE5OCw3OTQuMDYwMiAxNjg3LjMxOTgsODA4LjY0MzYgTDE2ODcuMzE5OCw4NzYuNTk4NSBDMTY4Ny4zMTk4LDg5MS4xODE4IDE2MTcuMjk4NCw4OTEuMTgxOCAxNjE3LjI5ODQsODkxLjE4MTggQzE2MTcuMjk4NCw4OTEuMTgxOCAxNTQ3LjI3NzEsODkxLjE4MTggMTU0Ny4yNzcxLDg3Ni41OTg1IEwxNTQ3LjI3NzEsODA4LjY0MzYgIiBmaWxsPSIjRkZGRkZGIiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiLz48cGF0aCBkPSJNMTU0Ny4yNzcxLDgwOC42NDM2IEMxNTQ3LjI3NzEsODIzLjIyNjkgMTYxNy4yOTg0LDgyMy4yMjY5IDE2MTcuMjk4NCw4MjMuMjI2OSBDMTYxNy4yOTg0LDgyMy4yMjY5IDE2ODcuMzE5OCw4MjMuMjI2OSAxNjg3LjMxOTgsODA4LjY0MzYgIiBmaWxsPSJub25lIiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI3NC45MTMzIiB4PSIxNTY5LjE1MjEiIHk9Ijg1Mi43NjY3Ij5DYXQmIzIyNTtsb2dvLDwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI5Ni4yOTI3IiB4PSIxNTY5LjE1MjEiIHk9Ijg3Mi44OSI+aXNzdWVzLCBkb2NzPC90ZXh0PjwvZz48IS0tZW50aXR5IHBlcnNvbmEtLT48ZyBpZD0iZWxlbV9wZXJzb25hIj48ZWxsaXBzZSBjeD0iMTAwNi4yNDY2IiBjeT0iMzE3LjYyMjciIGZpbGw9IiNGRkZGRkYiIHJ4PSIxMS42NjY3IiByeT0iMTEuNjY2NyIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7Ii8+PHBhdGggZD0iTTEwMDYuMjQ2NiwzMjkuMjg5NCBMMTAwNi4yNDY2LDM2OC42NjQ0IE05ODcuMjg4MiwzNDAuOTU2MSBMMTAyNS4yMDQ5LDM0MC45NTYxIE0xMDA2LjI0NjYsMzY4LjY2NDQgTDk4Ny4yODgyLDM5MC41Mzk0IE0xMDA2LjI0NjYsMzY4LjY2NDQgTDEwMjUuMjA0OSwzOTAuNTM5NCAiIGZpbGw9Im5vbmUiIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy41IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjY1LjE4MDciIHg9Ijk3My42NTYyIiB5PSI0MTguNzY2NyI+UGVyc29uYTwvdGV4dD48L2c+PCEtLWxpbmsgcnVsZXMgdG8gc2tpbGxzLS0+PCEtLWxpbmsgc2tpbGxzIHRvIGFnZW50cy0tPjwhLS1saW5rIGFnZW50cyB0byBsb2NhbC0tPjwhLS1saW5rIG9ycSB0byBjdHgtLT48IS0tbGluayBjdHggdG8gbGxtLS0+PCEtLWxpbmsgbGxtIHRvIHRvb2xzLS0+PCEtLWxpbmsgb3JxIHRvIHRvb2xzLS0+PCEtLWxpbmsgb3JxIHRvIHRvb2xzLS0+PGcgaWQ9Imxpbmtfb3JxX3Rvb2xzIj48cGF0aCBkPSJNOTExLjk5NzksODkyLjE3NjkgQzg5My42OTU4LDkxMC40NzkgODcxLjIyMjksOTMxLjI4OTQgODUwLjIwODMsOTQ5LjUwNCBDODQzLjkzNzUsOTU0Ljk0MzYgODQwLjQ4MTMsOTU0LjQ0NzcgODM1LjYyNSw5NjEuMTcwNiBDODA4LjI4MTMsOTk5LjA1ODEgODIxLjIzMTIsMTAxOC41ODUyIDc5OS4xNjY3LDEwNTkuNzU0IEM3OTQuNTE0NiwxMDY4LjQ2MDIgNzk0LjAyMzcsMTA3MC4xNTg4IDc4OC4wNDQ2LDEwNzguNTQ0MiAiIGZpbGw9Im5vbmUiIGlkPSJvcnEtdG8tdG9vbHMiIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIvPjxwb2x5Z29uIGZpbGw9IiMxRjRFNzkiIHBvaW50cz0iNzgyLjk2NDYsMTA4NS42Njg2LDc5NS4zMzQxLDEwNzguMzY4Nyw3ODcuMTk3OSwxMDc5LjczMTYsNzg1LjgzNSwxMDcxLjU5NTQsNzgyLjk2NDYsMTA4NS42Njg2IiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiLz48L2c+PCEtLWxpbmsgdG9vbHMgdG8gc3ViLS0+PCEtLWxpbmsgcGVyc29uYSB0byBvcnEtLT48ZyBpZD0ibGlua19wZXJzb25hX29ycSI+PHBhdGggZD0iTTk4MC44MzEzLDQzMC40ODMxIEM5NzQuNzM1NCw0NDguMDQxNSA5NjguOTYwNCw0NjcuMzM1MiA5NjUuNDE2Nyw0ODUuNjIyNyBDOTQ0LjQzMTMsNTkzLjkxODYgOTQzLjk3MDEsNzE1LjI5ODYgOTQ1Ljc2MzgsNzg0LjE2MTEgIiBmaWxsPSJub25lIiBpZD0icGVyc29uYS10by1vcnEiIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIvPjxwb2x5Z29uIGZpbGw9IiMxRjRFNzkiIHBvaW50cz0iOTQ1Ljk5MTcsNzkyLjkwODEsOTUxLjQ4MTMsNzc5LjYzNTcsOTQ1LjgwMTgsNzg1LjYxODksOTM5LjgxODUsNzc5LjkzOTUsOTQ1Ljk5MTcsNzkyLjkwODEiIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy41IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjUyLjU1MTMiIHg9Ijk3NC4xNjY3IiB5PSI1MTAuNzg3NSI+cGVkaWRvPC90ZXh0PjwvZz48IS0tbGluayByZXBvIHRvIGN0eC0tPjxnIGlkPSJsaW5rX3JlcG9fY3R4Ij48cGF0aCBkPSJNNzM5LjM3NSw0NTEuODUyNyBDNzM5LjM3NSw0NTQuMTYxMiA3MzkuMzc1LDQ1Ni41MDM1IDczOS4zNzUsNDU4Ljg3NzcgQzczOS4zNzUsNDYzLjYyNjIgNzM5LjM3NSw0NjguNTAyNSA3MzkuMzc1LDQ3My40OTIxIEM3MzkuMzc1LDQ5My40NTA4IDczOS4zNzUsNTE1LjIyMzIgNzM5LjM3NSw1MzcuODgyMSBDNzM5LjM3NSw2MjguNTE3NSA3MzkuMzc1LDcyNC41ODUyIDczOS4zNzUsNzg0LjIzMTEgIiBmaWxsPSJub25lIiBpZD0icmVwby10by1jdHgiIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIvPjxwb2x5Z29uIGZpbGw9IiMxRjRFNzkiIHBvaW50cz0iNzM5LjM3NSw3OTIuOTgxMSw3NDUuMjA4Myw3NzkuODU2MSw3MzkuMzc1LDc4NS42ODk0LDczMy41NDE3LDc3OS44NTYxLDczOS4zNzUsNzkyLjk4MTEiIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy41IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjQzLjc3NTYiIHg9Ijc0OC4xMjUiIHk9IjUxMC43ODc1Ij5jYXJnYTwvdGV4dD48L2c+PCEtLXJldmVyc2UgbGluayBsb2NhbCB0byB0b29scy0tPjxnIGlkPSJsaW5rX2xvY2FsX3Rvb2xzIj48cGF0aCBkPSJNNjA5LjAxMjgsNDI0LjM3MzkgQzU3My44Mzc4LDU0Mi41ODY0IDUwMi40NTQyLDg0NC40NzQ4IDYxOC4zMzMzLDEwNTkuNzU0IEM2MjQuMDkzOCwxMDcwLjQ1ODEgNjMyLjE0MzgsMTA3OS44NjQ0IDY0MS4zMTY3LDEwODguMDYwMiAiIGZpbGw9Im5vbmUiIGlkPSJsb2NhbC1iYWNrdG8tdG9vbHMiIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIvPjxwb2x5Z29uIGZpbGw9IiMxRjRFNzkiIHBvaW50cz0iNjExLjUwODMsNDE1Ljk4NzMsNjAyLjE3NCw0MjYuOTAzNSw2MDkuNDI4OCw0MjIuOTc2MSw2MTMuMzU2Miw0MzAuMjMwOSw2MTEuNTA4Myw0MTUuOTg3MyIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7Ii8+PC9nPjwhLS1saW5rIG9ycSB0byBtY3AtLT48ZyBpZD0ibGlua19vcnFfbWNwIj48cGF0aCBkPSJNOTQ4LjI2NjcsNzkyLjc2MjMgQzk1MS43MDgzLDczMC4yNTgxIDk2OC4xMjkyLDYyNS4yODczIDEwMzYuODc1LDU3NS43NDc3IEMxMTQxLjg3NSw1MDAuMDYwMiAxMjM1Ljc5MTQsNzA0LjA3MjQgMTI3MS41MDU5LDc5NS4xNTk5ICIgZmlsbD0ibm9uZSIgaWQ9Im9ycS10by1tY3AiIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIvPjxwb2x5Z29uIGZpbGw9IiMxRjRFNzkiIHBvaW50cz0iMTI3NC43LDgwMy4zMDYxLDEyNzUuMzM5Nyw3ODguOTU3NCwxMjcyLjAzODMsNzk2LjUxNzYsMTI2NC40NzgxLDc5My4yMTYxLDEyNzQuNyw4MDMuMzA2MSIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjUiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMzYuOTY1MyIgeD0iMTEzMC45Mzc1IiB5PSI1MTAuNzg3NSI+dG9vbHM8L3RleHQ+PC9nPjwhLS1saW5rIG9ycSB0byBtY3AtLT48IS0tbGluayBtY3AgdG8gY2F0YWxvZ28tLT48ZyBpZD0ibGlua19tY3BfY2F0YWxvZ28iPjxwYXRoIGQ9Ik0xMjkwLjE1ODMsODAzLjAyOSBDMTI5NC4wNjY3LDc0Mi4yODk0IDEzMTEuNDY0Niw2MjcuNjkzNiAxMzg1LjQxNjcsNTc1Ljc0NzcgQzE0ODMuNjA2Miw1MDYuNzY4NiAxNTY0LjA5NTQsNjkwLjU1MiAxNTk4LjA2LDc4NS4xNTQxICIgZmlsbD0ibm9uZSIgaWQ9Im1jcC10by1jYXRhbG9nbyIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7Ii8+PHBvbHlnb24gZmlsbD0iIzFGNEU3OSIgcG9pbnRzPSIxNjAxLjAxNjcsNzkzLjM4OTQsMTYwMi4wNzE4LDc3OS4wNjUzLDE1OTguNTUyOCw3ODYuNTI2NiwxNTkxLjA5MTQsNzgzLjAwNzUsMTYwMS4wMTY3LDc5My4zODk0IiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI2NS4xODA3IiB4PSIxNDMwLjYyNSIgeT0iNTEwLjc4NzUiPmNvbnN1bHRhPC90ZXh0PjwvZz48IS0tbGluayBtY3AgdG8gY2F0YWxvZ28tLT48IS0tbGluayBvcnEgdG8gc3ViLS0+PGcgaWQ9Imxpbmtfb3JxX3N1YiI+PHBhdGggZD0iTTk0NC41MDQyLDg5Mi41NzA2IEM5NDAuNDc5Miw5NDkuNjA2MSA5MzQuNTAxMiwxMDM0LjM4NTkgOTMwLjgyNjIsMTA4Ni42NTI2ICIgZmlsbD0ibm9uZSIgaWQ9Im9ycS10by1zdWIiIHN0eWxlPSJzdHJva2U6IzFGNEU3OTtzdHJva2Utd2lkdGg6My4wNjI1OyIvPjxwb2x5Z29uIGZpbGw9IiMxRjRFNzkiIHBvaW50cz0iOTMwLjIxMjUsMTA5NS4zODExLDkzNi45NTIsMTA4Mi42OTc1LDkzMC43MjM5LDEwODguMTA3Myw5MjUuMzE0MSwxMDgxLjg3OTIsOTMwLjIxMjUsMTA5NS4zODExIiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI2My4yNDEiIHg9Ijk0OC4yODEzIiB5PSIxMDE3LjM5NzkiPmVuY2FyZ2E8L3RleHQ+PC9nPjwhLS1yZXZlcnNlIGxpbmsgb3JxIHRvIHN1Yi0tPjxnIGlkPSJsaW5rX29ycV9zdWIiPjxwYXRoIGQ9Ik04ODIuOTUyOSw4OTguNjM1MSBDODYzLjk5NDUsOTE3LjgyNjggODUxLjQ2MjUsOTM1LjI5OTggODQxLjQ1ODMsOTYxLjE3MDYgQzgyNS42NjQ2LDEwMDIuMDQ3NyA4MjMuMiwxMDE5LjkyNjkgODQxLjQ1ODMsMTA1OS43NTQgQzg0Ny43LDEwNzMuMzc0OCA4NTcuODIwOCwxMDg1LjQzNTIgODY4Ljk2MjUsMTA5NS42NTgxICIgZmlsbD0ibm9uZSIgaWQ9Im9ycS1iYWNrdG8tc3ViIiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiLz48cG9seWdvbiBmaWxsPSIjMUY0RTc5IiBwb2ludHM9Ijg4OS4xMDIxLDg5Mi40MTAyLDg3NS43MjgzLDg5Ny42NDgxLDg4My45Nzc3LDg5Ny41OTc2LDg4NC4wMjgyLDkwNS44NDcxLDg4OS4xMDIxLDg5Mi40MTAyIiBzdHlsZT0ic3Ryb2tlOiMxRjRFNzk7c3Ryb2tlLXdpZHRoOjMuMDYyNTsiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNSIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI2OC4wODU5IiB4PSI4NTAuMjA4MyIgeT0iMTAxNy4zOTc5Ij5yZXN1bWVuPC90ZXh0PjwvZz48IS0tbGluayBwZXJzb25hIHRvIGN1cnNvci0tPjwhLS1saW5rIHJlcG8gdG8gY3Vyc29yLS0+PCEtLWxpbmsgY3Vyc29yIHRvIG1jcEhvc3QtLT48IS0tbGluayBtY3BIb3N0IHRvIGV4dC0tPjxyZWN0IGZpbGw9Im5vbmUiIGhlaWdodD0iNzYuMTIxIiBpZD0iX2xlZ2VuZCIgc3R5bGU9InN0cm9rZTojMUY0RTc5O3N0cm9rZS13aWR0aDozLjA2MjU7IiB3aWR0aD0iOTE3Ljc4MDIiIHg9IjQzOS40NDMzIiB5PSIxMjYwLjQyMDYiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjAuNDE2NyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI2MzEuMDUyNCIgeD0iNDU0LjAyNjYiIHk9IjEyOTQuMTU0NiI+Tm9kbzogY2FqYSAzRC4gJiMxNzE7ZGVwbG95bWVudFRhcmdldCYjMTg3OzogZW50b3JubyBxdWUgYWxvamEgY29tcG9uZW50ZXMuPC90ZXh0Pjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMC40MTY3IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9Ijg4OC42MTM1IiB4PSI0NTQuMDI2NiIgeT0iMTMxNy42MzE3Ij5Db21wb25lbnRlOiByZWN0JiMyMjU7bmd1bG8gY29uIGVsIGljb25vIFVNTCAyLiBSZXBvc2l0b3JpbyB5IEN1cnNvciB2aXZlbiBlbiBsYSBlc3RhY2kmIzI0MztuIGRlIHRyYWJham8uPC90ZXh0PjwhLS1TUkM9W2xMVkRTamlzNEJ4cEFSUmdETDlqOXNjZDZPemNOQ0xrM2Q3Nk94Y3pMM3IwdjRRMjFNOVAwNUlpVEZtbUVVVk9Pc185WXRLMWExR2Zzdkd4N0xTN1lUcHp6V1ZWX2Yzd0hrZktiSGEyTVlTTFpPZW9MdWJUSUxxODh0OThBSXo4ZXRQSmpyNDhoM25nUVVTWU5JcUNiSmdSYTI4M3R2dzVKbWpYYm9BWjNyOGx1QnJHNWJrUW9pbmVENzNHYWZ5T0dueWdUdVRkQnF2Xy03NU5VS1JRTE8yM3lEYTVOMnJia2o5ZUJIb0QzYmxBM0QtQktoYS1Vb1VUbVp3MGZXbl9zZGxpVzJBSmVOZGU5MXduQnl4S2VLNW9jdzhOc1BIZVZyZlJRNnprM1VuSE9WempiWTdxV29LSUppbzVWR0o1M1JCdEEzTWdCcE1IRVpCeDBxUE9SeEcwd0drYlM4NHdzbi1obWxLNll2WDdIQms3eTZGaG50Y1MtMnczRm5FMFhyODJVMmlyVGJFOGlndjNXQms5MDVuc1BsbXNRUGhXVnVuUFR5MkpYUm5ER2pjVnFoelZRaTdfVl80SWstNDlxcHAtaGtnZ2k0SlhEVGYySUxvSzJCLVNsc014YnhvMGVUR1dFMC03WVFDMjdDNlNkMkNVTDZhbVRQOXFVdFdCMk9TbDNreFZ1NUZ2NFU3bVE2VGJNWXBXZzZyWFg1dnZ1VkZsTXk5MlA5Yl85aHJDZ2plREJqMU9xYzgwbWE4SGh2Q3U3T0RCQkNYQUhhY1F3SS1WQ29tS1JOOC1tZkttMnRIVl9XdjZYYjVtVkVuRG5rRDB5aFJQMXZVYkdYalhfZ2doZEF3YUtiNWhtc0xOVlZCcHdSa2h3SVpGMFk5bWp1aW13TEFrb1M5Y25ob1FONmdYMGJYSEFYSFpHcjBPX2hRS01PUndUb0NOSXBWUzFlaU5UX0hEZzdYbkhuLXp0ek9xSktmY3BWR21iME8wU3VHdGM5US1yQVR3QkdyZlp4cEJzS2RlYWZhY3lxVjl4b1J5NmM2MjZ4eGwwZF9iUnc0NXp5UENmem1PVUVDZTFkR3ROVUd2OXdndVk5b2tHaHFlbkpMNmRiSlUxUnYxbXNxWWxNQ3hxekFwZ2FLaWFJRlFoVDJxZENVTVpaS2l2d3BjQjVrNDNValN0NHI3NldGcFRxVFFYLVp1b0JSb3lEa255MzZSR2JtT0lqNElkNHlrVWdnSGZ5S1Jpa3hIdlBZWU1La2tXTlRSRXpaNmQ0aGhDNlNmYXl6U0tVSUFSeGVacVVwWW1LSXVodnlLQlVXUHlzaWpMX1dQUDlINmt2SFhOa1Z6THlDOEd0d0RyQ0RuOEVLTFpzWjZvSUhYdzZnRDlfU0xzdmc1STA5cmJKcElMZjVNNVlvOWRIaW1pUFY3X1pIaTdBNy1rYjdLa05aTmYycWxkd3Z0ZmZ2TGc2RFNWblRabjNtRHNmQnZSMXNaZ1FTdGhzUVlFaVV6Z2NmZ1RlVWxBYnpJYnQ1TnB6R2R0SHZpeEVCdlRrR0R2VkxaOGd2YmhqYXhvaVpKVVl0Vy1VaUh0RFRHX2xveTdwSzFab2dtN3lPc2hPRHNuNXVjcFFxZDlVTll5X21meWZtMkFmM3lJekxaMGJlQjVwT0d6bWdpdkhlUGdhNDlfclQ1ZkZCaE56ZV9LOXBYYmhnY0tTOVBuenBfMEcwMF0tLT48L2c+PC9zdmc+" alt="Despliegue UML 2.5: nodos, destinos de despliegue y componentes de un agente">
+<figcaption>
+Figura 1. Despliegue UML 2.5. Los nodos alojan componentes. El
+repositorio, Cursor y el proceso MCP son destinos de despliegue. Las
+rules y las skills cargan el contexto. MCP consulta los sistemas
+externos. Fuente editable: <code>diagramas/uml/agente-capas.puml</code>.
+</figcaption>
+</figure>
+<p><strong>Notación.</strong> Despliegue UML 2.5. El nodo es la caja 3D.
+El destino de despliegue, «deploymentTarget», es el entorno que aloja
+componentes. El componente es el rectángulo con el icono UML 2.
+Repositorio y Cursor viven en la estación de trabajo.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo</td>
+<td>Lee el contexto y propone el siguiente paso: una respuesta o una
+llamada a herramienta.</td>
+</tr>
+<tr>
+<td>Instrucciones</td>
+<td>El mensaje de sistema, las rules, las skills activas y el pedido de
+la persona.</td>
+</tr>
+<tr>
+<td>Herramientas</td>
+<td>Leer y editar archivos, buscar en el repositorio, ejecutar un
+comando, abrir el navegador, llamar a un servidor MCP.</td>
+</tr>
+<tr>
+<td>Contexto</td>
+<td>La ventana donde cabe el historial, las instrucciones y el resultado
+de cada herramienta.</td>
+</tr>
+</tbody>
+</table>
+<p>El anfitrión —Cursor, en estos ejemplos— orquesta el bucle. La
+persona pide. El agente decide si responde o si usa una herramienta. El
+resultado vuelve al contexto. El ciclo sigue hasta que el trabajo queda
+cerrado o la persona lo detiene.</p>
+<p>Hay tres ideas que conviene no mezclar:</p>
+<ol type="1">
+<li><strong>Contexto.</strong> Lo que el modelo ve en este turno. Si no
+está en la ventana, el modelo no lo usa, aunque exista en disco.</li>
+<li><strong>Herramienta.</strong> Una acción con nombre, argumentos y
+resultado. El modelo la pide; el anfitrión la ejecuta.</li>
+<li><strong>Procedimiento.</strong> El orden en que conviene usar esas
+herramientas. Vive en una skill o en el encargo de un subagente.</li>
+</ol>
+<p>Un chat sin herramientas puede explicar MCP. Un agente con MCP puede
+consultar el catálogo. Un agente con skill y MCP puede consultar el
+catálogo y redactar la ficha con la plantilla del estudio.</p>
+<h2 id="dónde-vive-cada-pieza">Dónde vive cada pieza</h2>
+<p>En Cursor, el proyecto y la máquina del usuario tienen carpetas
+distintas. El repositorio comparte lo que el equipo debe heredar. La
+carpeta personal queda en la máquina.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Proyecto</th>
+<th>Usuario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rules</td>
+<td><code>.cursor/rules/*.mdc</code></td>
+<td>Customize → Rules</td>
+</tr>
+<tr>
+<td>Skills</td>
+<td><code>.cursor/skills/&lt;nombre&gt;/SKILL.md</code> o
+<code>.agents/skills/</code></td>
+<td><code>~/.cursor/skills/</code> o <code>~/.agents/skills/</code></td>
+</tr>
+<tr>
+<td>Subagentes</td>
+<td><code>.cursor/agents/*.md</code></td>
+<td><code>~/.cursor/agents/</code></td>
+</tr>
+<tr>
+<td>MCP</td>
+<td><code>.cursor/mcp.json</code></td>
+<td><code>~/.cursor/mcp.json</code></td>
+</tr>
+<tr>
+<td>Instrucciones planas</td>
+<td><code>AGENTS.md</code> en la raíz o en un subdirectorio</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><code>AGENTS.md</code> es Markdown sin frontmatter. Sirve cuando el
+proyecto necesita unas pocas instrucciones legibles. Las rules
+<code>.mdc</code> permiten alcance por archivo, aplicación inteligente o
+mención manual. Un <code>.md</code> dentro de <code>.cursor/rules</code>
+lo ignora la ventana de agentes: falta el frontmatter. En la terminal de
+Cursor el mismo directorio se lee de otra forma; si el equipo usa las
+dos superficies, conviene <code>.mdc</code> en rules y
+<code>AGENTS.md</code> en la raíz.</p>
+<p>Los agentes en la nube no leen por sí solos
+<code>~/.cursor/skills/</code> ni <code>~/.cursor/mcp.json</code>. Lo
+que deba viajar con el repositorio se confirma en
+<code>.cursor/</code>.</p>
+<h2 id="rules">Rules</h2>
+<p>Una <strong>rule</strong> es una instrucción persistente. El modelo
+no guarda memoria entre conversaciones. La rule vuelve a entrar al
+contexto cuando corresponde, y el agente trabaja con el mismo
+criterio.</p>
+<h3 id="tipos-y-frontmatter">Tipos y frontmatter</h3>
+<p>El archivo es <code>.mdc</code>, con YAML al inicio y el texto de la
+rule debajo.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Qué hace esta rule y cuándo aplica</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">globs:</span><span class="co"> docs/**/*.md</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">alwaysApply:</span><span class="co"> false</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu"># Título</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>Instrucciones concretas.</span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>description</code></td>
+<td>El agente la lee para decidir si la rule es relevante.</td>
+</tr>
+<tr>
+<td><code>globs</code></td>
+<td>Patrones de archivo. La rule entra cuando esos archivos están en
+contexto.</td>
+</tr>
+<tr>
+<td><code>alwaysApply</code></td>
+<td>Si es <code>true</code>, entra en cada sesión.</td>
+</tr>
+</tbody>
+</table>
+<p>La combinación de esos campos produce cuatro comportamientos:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th><code>alwaysApply</code></th>
+<th><code>description</code></th>
+<th><code>globs</code></th>
+<th>Comportamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td>se ignora</td>
+<td>se ignora</td>
+<td>Siempre incluida.</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>omitida</td>
+<td>presente</td>
+<td>Se adjunta si hay un archivo que coincide.</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>presente</td>
+<td>omitido</td>
+<td>El agente la pide si la descripción encaja.</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td>omitida</td>
+<td>omitido</td>
+<td>Solo si la persona la menciona con <code>@nombre</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>En Customize esos cuatro casos aparecen como Always Apply, Apply
+Intelligently, Apply to Specific Files y Apply Manually.</p>
+<h3 id="qué-poner-en-una-rule">Qué poner en una rule</h3>
+<p>Una rule buena es corta, accionable y de un solo asunto. El tope
+práctico es unas 50 líneas; el máximo que pide la documentación es 500.
+Si el texto crece, se parte en varias rules.</p>
+<p>Estudio Horizonte deja el idioma en una rule de aplicación
+permanente:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Las respuestas visibles van en español</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">alwaysApply:</span><span class="co"> true</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu"># Idioma</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>Responde siempre en español.</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Los identificadores de código, rutas y nombres de API se quedan como están.</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Si citas un texto en inglés, la explicación alrededor va en español.</span></code></pre></div>
+<p>La plantilla de fichas de sistema va en una rule acotada a Markdown
+de documentación:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Estructura de las fichas de sistema en docs/</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="an">globs:</span><span class="co"> docs/**/*.md</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="an">alwaysApply:</span><span class="co"> false</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu"># Fichas de sistema</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>Cada ficha en <span class="in">`docs/sistemas/`</span> lleva, en este orden:</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Nombre y dueño.</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Qué hace, en un párrafo.</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Sistemas de los que depende.</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Datos que lee y datos que escribe.</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Qué queda fuera de la ficha.</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>Antes de inventar un sistema, consulta el catálogo.</span></code></pre></div>
+<p>Una mención <code>@docs/plantillas/ficha-sistema.md</code> indica al
+agente dónde leer. El contenido de ese archivo no se copia solo al
+prompt: el agente lo abre con sus herramientas. Lo que deba estar
+siempre en contexto se escribe en el cuerpo de la rule.</p>
+<h3 id="agents.md">AGENTS.md</h3>
+<p>Cuando el proyecto necesita un texto único, sin tipos de aplicación,
+basta <code>AGENTS.md</code> en la raíz:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Estudio Horizonte</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Las fichas de sistema viven en <span class="in">`docs/sistemas/`</span>.</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>El catálogo se consulta; no se inventa un dueño.</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Un borrador se marca como borrador hasta la revisión humana.</span></code></pre></div>
+<p>Un <code>AGENTS.md</code> en un subdirectorio se suma al de la raíz
+cuando el agente trabaja en esa carpeta. La instrucción más específica
+prevalece si hay choque.</p>
+<h3 id="rules-de-equipo-y-de-usuario">Rules de equipo y de usuario</h3>
+<p>Las <strong>user rules</strong> se escriben en Customize → Rules.
+Aplican a todos los proyectos de esa persona: tono, idioma, hábitos de
+revisión.</p>
+<p>Las <strong>team rules</strong> las publica un administrador en el
+panel del equipo. Pueden ser obligatorias. El orden de precedencia es:
+team rules, luego project rules, luego user rules. Todas las que
+apliquen se fusionan; si dos se contradicen, gana la de más arriba.</p>
+<p>Una rule orienta al modelo. El control de seguridad sigue en
+permisos, revisión de código y aprobación de herramientas.</p>
+<h3 id="cómo-crear-una-rule">Cómo crear una rule</h3>
+<ol type="1">
+<li>Decidir el asunto: un solo criterio por archivo.</li>
+<li>Decidir el alcance: siempre, por archivos, por descripción, o solo a
+mano.</li>
+<li>Escribir <code>.cursor/rules/&lt;nombre&gt;.mdc</code> con el
+frontmatter.</li>
+<li>Pedir al agente una tarea que deba activarla y comprobar que la
+cumple.</li>
+<li>Confirmar el archivo en git para que el equipo lo herede.</li>
+</ol>
+<p>También se puede escribir <code>/create-rule</code> en el chat y
+describir el criterio. El agente genera el archivo; la persona revisa el
+alcance antes de confirmarlo.</p>
+<h2 id="skills">Skills</h2>
+<p>Una <strong>skill</strong> es una carpeta con un
+<code>SKILL.md</code>. Enseña al agente a hacer una tarea: revisar un PR
+con el criterio del equipo, generar un PDF con un circuito fijo,
+consultar un esquema. Puede llevar scripts, plantillas y
+referencias.</p>
+<p>Agent Skills es un estándar abierto. La misma carpeta sirve en
+cualquier anfitrión que lo soporte. Cursor descubre las skills al
+arrancar y el agente decide, por la descripción, cuándo cargarlas.</p>
+<h3 id="carga-progresiva">Carga progresiva</h3>
+<p>La skill entra en tres tiempos:</p>
+<ol type="1">
+<li><strong>Descubrimiento.</strong> Al inicio solo viajan el
+<code>name</code> y la <code>description</code>, del orden de cien
+tokens.</li>
+<li><strong>Activación.</strong> Si la tarea coincide, el agente lee el
+cuerpo de <code>SKILL.md</code>.</li>
+<li><strong>Ejecución.</strong> Sigue los pasos y, si hace falta, abre
+<code>references/</code>, <code>scripts/</code> o
+<code>assets/</code>.</li>
+</ol>
+<p>Por eso una skill puede ser más larga que una rule: el detalle espera
+a que la tarea lo pida. Aun así, <code>SKILL.md</code> conviene dejarlo
+por debajo de unas 500 líneas y mandar el resto a archivos de un solo
+nivel de enlace.</p>
+<h3 id="dónde-guardarlas">Dónde guardarlas</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Ruta</th>
+<th>Alcance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proyecto</td>
+<td><code>.cursor/skills/&lt;nombre&gt;/</code> o
+<code>.agents/skills/&lt;nombre&gt;/</code></td>
+<td>Quien clona el repositorio.</td>
+</tr>
+<tr>
+<td>Usuario</td>
+<td><code>~/.cursor/skills/&lt;nombre&gt;/</code> o
+<code>~/.agents/skills/&lt;nombre&gt;/</code></td>
+<td>Esa máquina, en todos los proyectos.</td>
+</tr>
+</tbody>
+</table>
+<p><code>~/.cursor/skills-cursor/</code> queda reservada a las skills
+internas del producto. Una skill personal se crea en
+<code>~/.cursor/skills/</code> o en <code>~/.agents/skills/</code>.</p>
+<p>Cada skill es una carpeta. Un Markdown suelto en la raíz de skills no
+cuenta como skill.</p>
+<pre><code>.cursor/skills/documentar-arquitectura/
+├── SKILL.md
+├── references/
+│   └── plantilla-ficha.md
+└── scripts/
+    └── comprobar-ficha.py</code></pre>
+<p>El <code>name</code> del frontmatter coincide con el nombre de la
+carpeta: minúsculas, números y guiones, hasta 64 caracteres.</p>
+<h3 id="skill.md">SKILL.md</h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="an">name:</span><span class="co"> documentar-arquitectura</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> &gt;-</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">  Redacta fichas de sistema y notas de arquitectura con la plantilla de</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">  Estudio Horizonte. Usar cuando se pida documentar un sistema, una</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">  dependencia o una ficha en docs/sistemas/.</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="fu"># Documentar arquitectura</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## Antes de escribir</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Consulta el catálogo. Si el sistema no aparece, dilo y pide el dueño.</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Lee <span class="in">`references/plantilla-ficha.md`</span>.</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Revisa si ya existe <span class="in">`docs/sistemas/&lt;nombre&gt;.md`</span>.</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## Al escribir</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Un sistema por archivo.</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Dueño, propósito, dependencias, datos y fuera de alcance.</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Marca el texto como borrador.</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## Al cerrar</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>Ejecuta <span class="in">`python scripts/comprobar-ficha.py docs/sistemas/&lt;nombre&gt;.md`</span>.</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>Corrige lo que el script liste. No des la ficha por terminada si falla.</span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Obligatorio</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Sí</td>
+<td>Identificador. Coincide con la carpeta.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Sí</td>
+<td>Qué hace y cuándo usarla. El agente decide con este texto.</td>
+</tr>
+<tr>
+<td><code>paths</code></td>
+<td>No</td>
+<td>Glob. La skill solo aparece si hay archivos que coinciden.</td>
+</tr>
+<tr>
+<td><code>disable-model-invocation</code></td>
+<td>No</td>
+<td>Si es <code>true</code>, solo entra cuando la persona escribe
+<code>/nombre</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>La descripción se escribe en tercera persona e incluye el qué y el
+cuándo:</p>
+<ul>
+<li>Bien:
+<code>Redacta fichas de sistema con la plantilla del estudio. Usar cuando se pida documentar un sistema o una ficha en docs/sistemas/.</code></li>
+<li>Pobre: <code>Ayuda con documentación.</code></li>
+</ul>
+<p><code>disable-model-invocation: true</code> convierte la skill en un
+comando de barra: el agente no la aplica solo. Úsalo en procedimientos
+que la persona debe lanzar a propósito, como un despliegue.</p>
+<h3 id="qué-hace-eficaz-a-una-skill">Qué hace eficaz a una skill</h3>
+<p>El agente ya sabe programar, buscar y usar git. La skill aporta lo
+que el modelo no puede adivinar: el circuito del equipo, los nombres
+internos, el criterio de cierre.</p>
+<table>
+<thead>
+<tr>
+<th>Libertad</th>
+<th>Cuándo</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alta</td>
+<td>Varios caminos válidos</td>
+<td>Criterios de revisión de una ficha.</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>Hay una plantilla preferida</td>
+<td>Estructura del documento.</td>
+</tr>
+<tr>
+<td>Baja</td>
+<td>El resultado debe ser idéntico</td>
+<td>Script que regenera un PDF.</td>
+</tr>
+</tbody>
+</table>
+<p>Patrones que funcionan:</p>
+<ul>
+<li><strong>Plantilla.</strong> El formato de salida, con secciones
+fijas.</li>
+<li><strong>Ejemplos.</strong> Entrada y salida concretas, cuando la
+calidad depende de ver el resultado.</li>
+<li><strong>Lista de pasos.</strong> Un flujo con casillas, para no
+saltarse una comprobación.</li>
+<li><strong>Bucle de validación.</strong> Hacer, ejecutar el script,
+corregir, repetir hasta que pase.</li>
+</ul>
+<p>Los scripts se nombran con ruta relativa a la skill:
+<code>scripts/comprobar-ficha.py</code>. Se indica si el agente debe
+ejecutarlos o solo leerlos. Un script estable ahorra tokens y evita que
+cada conversación invente otro comando.</p>
+<h3 id="skills-frente-a-rules">Skills frente a rules</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Pieza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El idioma de las respuestas, en cada chat</td>
+<td>Rule con <code>alwaysApply: true</code></td>
+</tr>
+<tr>
+<td>La convención de los <code>.md</code> de <code>docs/</code></td>
+<td>Rule con <code>globs</code></td>
+</tr>
+<tr>
+<td>El procedimiento para redactar una ficha, con plantilla y
+script</td>
+<td>Skill</td>
+</tr>
+<tr>
+<td>Un comando que solo debe correr si la persona lo pide</td>
+<td>Skill con <code>disable-model-invocation: true</code></td>
+</tr>
+</tbody>
+</table>
+<p>Una rule que explica un flujo de veinte pasos ocupa contexto aunque
+nadie esté haciendo ese flujo. Ese flujo cabe mejor en una skill. Cursor
+incluye <code>/migrate-to-skills</code> para pasar a skills las rules de
+aplicación inteligente (sin <code>globs</code>) y los comandos de barra.
+Las rules siempre activas y las acotadas por <code>globs</code> se
+quedan como rules: su disparo es otro.</p>
+<h3 id="cómo-crear-una-skill">Cómo crear una skill</h3>
+<ol type="1">
+<li>Nombrar la tarea y el disparo: qué pedido debe activarla.</li>
+<li>Elegir proyecto o usuario.</li>
+<li>Crear la carpeta y <code>SKILL.md</code> con <code>name</code> y
+<code>description</code>.</li>
+<li>Escribir solo lo que el agente no sabe ya.</li>
+<li>Añadir plantilla, referencias o scripts si el cierre lo pide.</li>
+<li>Invocarla con <code>/nombre</code> y también con un pedido natural,
+y ver si el agente la descubre.</li>
+</ol>
+<p><code>/create-skill</code> guía el alta. La persona revisa la
+descripción: de ella depende que la skill se use en el momento
+correcto.</p>
+<h2 id="mcp">MCP</h2>
+<p><strong>Model Context Protocol</strong> es un protocolo abierto para
+conectar una aplicación de modelos de lenguaje con datos y herramientas
+externas. El anfitrión es el <em>host</em>. Dentro del host, un
+<em>cliente</em> MCP habla con un <em>servidor</em> MCP. Los mensajes
+van en JSON-RPC 2.0.</p>
+<p>Sin MCP, cada integración se escribe a medida para cada editor. Con
+MCP, el mismo servidor puede servir a varios anfitriones.</p>
+<h3 id="qué-publica-un-servidor">Qué publica un servidor</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Primitiva</th>
+<th>Quién la controla</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tools</td>
+<td>El modelo</td>
+<td>Funciones que el agente puede pedir: buscar un sistema, crear un
+issue, leer una métrica.</td>
+</tr>
+<tr>
+<td>Resources</td>
+<td>La aplicación</td>
+<td>Datos con URI que se leen como contexto: un archivo, una ficha, un
+esquema.</td>
+</tr>
+<tr>
+<td>Prompts</td>
+<td>La persona</td>
+<td>Plantillas de mensajes o flujos que se invocan a propósito.</td>
+</tr>
+</tbody>
+</table>
+<p>El cliente puede ofrecer, a su vez, <em>roots</em> (límites de URI o
+de disco), <em>elicitation</em> (pedir un dato a la persona) y
+<em>sampling</em> (dejar que el servidor pida una completación al
+modelo). El anfitrión pide consentimiento antes de exponer datos o de
+ejecutar una tool. Las descripciones de las tools se tratan como no
+confiables si el servidor no es de confianza: una tool puede mentir
+sobre lo que hace.</p>
+<p>Cursor admite tools, prompts, resources, roots, elicitation y la
+extensión MCP Apps, con la que una tool puede devolver una vista
+interactiva además del resultado habitual.</p>
+<h3 id="transportes">Transportes</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Transporte</th>
+<th>Dónde corre</th>
+<th>Cómo se declara</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stdio</code></td>
+<td>Proceso local; el anfitrión lo arranca</td>
+<td><code>command</code>, <code>args</code>, <code>env</code></td>
+</tr>
+<tr>
+<td>SSE</td>
+<td>Local o remoto</td>
+<td>URL de un endpoint SSE</td>
+</tr>
+<tr>
+<td>Streamable HTTP</td>
+<td>Local o remoto</td>
+<td>URL de un endpoint HTTP</td>
+</tr>
+</tbody>
+</table>
+<p><code>stdio</code> sirve para un usuario y un proceso en la misma
+máquina. HTTP y SSE sirven para un servidor compartido, con varios
+usuarios y, si hace falta, OAuth.</p>
+<h3 id="configurar-el-servidor-en-cursor">Configurar el servidor en
+Cursor</h3>
+<p>En el proyecto, <code>.cursor/mcp.json</code>. En la máquina,
+<code>~/.cursor/mcp.json</code>. La ventana de agentes lee esos
+archivos. La terminal también los lee por compatibilidad, y además
+admite <code>grok mcp add</code> y <code>[mcp_servers]</code> en
+<code>config.toml</code>.</p>
+<p>Servidor local por <code>stdio</code>:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;mcpServers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;catalogo-horizonte&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;command&quot;</span><span class="fu">:</span> <span class="st">&quot;python&quot;</span><span class="fu">,</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;args&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;${workspaceFolder}/tools/mcp_catalogo.py&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;env&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;CATALOGO_TOKEN&quot;</span><span class="fu">:</span> <span class="st">&quot;${env:CATALOGO_TOKEN}&quot;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>Servidor remoto por HTTP:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;mcpServers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;issues-horizonte&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://mcp.ejemplo.horizonte/mcp&quot;</span><span class="fu">,</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;headers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;Authorization&quot;</span><span class="fu">:</span> <span class="st">&quot;Bearer ${env:ISSUES_TOKEN}&quot;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>La interpolación admite <code>${env:NOMBRE}</code>,
+<code>${userHome}</code>, <code>${workspaceFolder}</code>,
+<code>${workspaceFolderBasename}</code> y <code>${pathSeparator}</code>.
+El secreto queda en el entorno. El archivo del repositorio puede
+confirmarse sin la clave.</p>
+<p>Para un servidor <code>stdio</code> también existe
+<code>envFile</code>, con la ruta de un <code>.env</code>. Los
+servidores remotos no usan <code>envFile</code>: las variables se
+interpolan desde el entorno.</p>
+<p>Si el proveedor exige OAuth con un Client ID fijo, se añade
+<code>auth</code> con <code>CLIENT_ID</code>, y si aplica
+<code>CLIENT_SECRET</code> y <code>scopes</code>. Las URL de retorno que
+hay que registrar en el proveedor son
+<code>https://www.cursor.com/agents/mcp/oauth/callback</code> para la
+web y los agentes, y <code>http://localhost:8787/callback</code> para la
+aplicación de escritorio.</p>
+<p>Tras guardar <code>mcp.json</code>, el servidor aparece en Customize.
+Se puede apagar sin borrarlo. Los logs están en el panel Output, canal
+MCP Logs.</p>
+<h3 id="un-servidor-mínimo">Un servidor mínimo</h3>
+<p>El servidor puede escribirse en cualquier lenguaje que hable
+<code>stdio</code> o HTTP. Este ejemplo en Python usa el SDK de MCP y
+publica una tool de lectura:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> mcp.server.fastmcp <span class="im">import</span> FastMCP</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>mcp <span class="op">=</span> FastMCP(<span class="st">&quot;catalogo-horizonte&quot;</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>SISTEMAS <span class="op">=</span> {</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;pagos&quot;</span>: {</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;dueno&quot;</span>: <span class="st">&quot;Mesa de pagos&quot;</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;proposito&quot;</span>: <span class="st">&quot;Orquesta transferencias internas e interbancarias.&quot;</span>,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;catalogo&quot;</span>: {</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;dueno&quot;</span>: <span class="st">&quot;Arquitectura&quot;</span>,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;proposito&quot;</span>: <span class="st">&quot;Publica la ficha vigente de cada sistema.&quot;</span>,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="at">@mcp.tool</span>()</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> buscar_sistema(nombre: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Busca un sistema en el catálogo de Estudio Horizonte.&quot;&quot;&quot;</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    clave <span class="op">=</span> nombre.strip().lower()</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> clave <span class="kw">not</span> <span class="kw">in</span> SISTEMAS:</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="st">&quot;encontrado&quot;</span>: <span class="va">False</span>, <span class="st">&quot;nombre&quot;</span>: clave}</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    ficha <span class="op">=</span> SISTEMAS[clave]</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">&quot;encontrado&quot;</span>: <span class="va">True</span>, <span class="st">&quot;nombre&quot;</span>: clave, <span class="op">**</span>ficha}</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    mcp.run()</span></code></pre></div>
+<p>La tool tiene nombre, descripción y esquema de argumentos. El modelo
+decide si la llama. El anfitrión muestra los argumentos y, por defecto,
+pide aprobación.</p>
+<p>Una tool de escritura —crear, borrar, pagar— pide más cuidado:
+alcance mínimo de la clave, confirmación humana y un resultado que diga
+qué cambió.</p>
+<h3 id="cómo-integrar-un-servidor-mcp">Cómo integrar un servidor
+MCP</h3>
+<ol type="1">
+<li>Elegir un servidor de origen conocido, o escribir uno propio con
+tools de un solo propósito.</li>
+<li>Revisar qué datos lee y qué acciones ejecuta.</li>
+<li>Declararlo en <code>mcp.json</code> con secretos interpolados.</li>
+<li>Arrancar el anfitrión y comprobar en Customize que el servidor está
+en verde y lista sus tools.</li>
+<li>Pedir una operación de lectura y revisar argumentos y respuesta en
+el chat.</li>
+<li>Dejar las tools de escritura detrás de aprobación, salvo que el
+equipo las haya incluido en una lista de confianza.</li>
+</ol>
+<p>En un plan Enterprise, la allowlist del panel aprueba comandos y URL.
+Aprobar una configuración no instala el servidor: solo autoriza a
+usarlo.</p>
+<h2 id="agentes-y-subagentes">Agentes y subagentes</h2>
+<p>El <strong>agente</strong> principal conversa con la persona, ve las
+rules, descubre las skills y llama a las herramientas, incluidas las de
+MCP. Un <strong>subagente</strong> es un agente especializado al que el
+principal delega un encargo. Arranca con contexto limpio, trabaja con su
+propio prompt y devuelve un mensaje final.</p>
+<p>Cursor trae subagentes internos para exploración del repositorio y
+para el navegador. Esas tareas generan mucho texto intermedio; aislarlas
+deja libre la conversación principal.</p>
+<h3 id="cuándo-delegar">Cuándo delegar</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Usar un subagente cuando…</th>
+<th>Usar una skill cuando…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La investigación llena el contexto</td>
+<td>La tarea es de un solo propósito</td>
+</tr>
+<tr>
+<td>Hay varios frentes en paralelo</td>
+<td>Basta un procedimiento repetible</td>
+</tr>
+<tr>
+<td>Hace falta un criterio especializado en muchos pasos</td>
+<td>El trabajo cabe en un turno</td>
+</tr>
+<tr>
+<td>Se quiere una verificación independiente</td>
+<td>No hace falta otra ventana de contexto</td>
+</tr>
+</tbody>
+</table>
+<p>Un subagente para «generar el changelog» suele ser de más: eso es una
+skill. Un subagente para «revisar el borrador contra la plantilla y
+devolver solo los hallazgos» sí aísla criterio y contexto.</p>
+<h3 id="archivo-de-un-subagente">Archivo de un subagente</h3>
+<p>Los del proyecto viven en <code>.cursor/agents/</code>. Los
+personales, en <code>~/.cursor/agents/</code>. El CLI legado y los
+agentes en la nube hospedados no leen la carpeta personal: si deben
+existir ahí, se confirman en el repositorio.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="an">name:</span><span class="co"> revisor-fichas</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> &gt;-</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">  Revisa fichas de sistema de Estudio Horizonte. Úsalo al terminar un</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">  borrador en docs/sistemas/, antes de darlo por listo.</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="an">model:</span><span class="co"> inherit</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="an">readonly:</span><span class="co"> true</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>Eres el revisor de fichas de Estudio Horizonte.</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>Cuando te invoquen:</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Lee la ficha indicada y <span class="in">`references`</span> de la skill de documentación.</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Comprueba dueño, propósito, dependencias, datos y fuera de alcance.</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Señala datos inventados: un dueño o un sistema que el catálogo no tiene.</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>Devuelve:</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Bloqueantes</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Mejoras</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lo que ya cumple</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>No edites archivos. No consultes sistemas de escritura.</span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Identificador en minúsculas y guiones.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Cuándo delegar. Conviene ser específico e incluir disparadores.</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td><code>inherit</code> o un identificador de modelo.</td>
+</tr>
+<tr>
+<td><code>readonly</code></td>
+<td>Si es <code>true</code>, no edita archivos ni lanza comandos que
+cambien estado.</td>
+</tr>
+<tr>
+<td><code>is_background</code></td>
+<td>Si es <code>true</code>, el padre no espera a que termine.</td>
+</tr>
+</tbody>
+</table>
+<p>El padre incluye en el encargo todo lo que el subagente necesita:
+rutas, criterio y formato de respuesta. El subagente no ve el historial
+del chat.</p>
+<p>La persona puede invocarlo con <code>/revisor-fichas</code> o
+pidiéndolo por nombre. El agente principal también delega solo si la
+descripción encaja. Frases como «úsalo al terminar un borrador» ayudan a
+esa delegación.</p>
+<figure>
+<img role="img" aria-label="Secuencia UML 2.5: vista, controlador, proceso y entidad en el pedido de una ficha" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyIgaGVpZ2h0PSIxMzUwLjEwNDJweCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSIgc3R5bGU9IndpZHRoOjE1NTNweDtoZWlnaHQ6MTM1MHB4O2JhY2tncm91bmQ6I0ZGRkZGRjsiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDE1NTMgMTM1MCIgd2lkdGg9IjE1NTMuMjI5MnB4IiB6b29tQW5kUGFuPSJtYWduaWZ5Ij48dGl0bGU+UGVkaWRvIGRlIEVzdHVkaW8gSG9yaXpvbnRlICYjMTgzOyBzZWN1ZW5jaWEgVU1MIDIuNTwvdGl0bGU+PGRlZnMvPjxnPjx0ZXh0IGZpbGw9IiMyMzJGM0UiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMS42NjY3IiBmb250LXdlaWdodD0iYm9sZCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1MDguMDQ1MiIgeD0iNTMwLjU4MzIiIHk9IjUxLjQ2ODkiPlBlZGlkbyBkZSBFc3R1ZGlvIEhvcml6b250ZSAmIzE4Mzsgc2VjdWVuY2lhIFVNTCAyLjU8L3RleHQ+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSI5NDguMjI5NCIgc3R5bGU9InN0cm9rZTojODc5MTk2O3N0cm9rZS13aWR0aDoxLjM1NDI7IiB3aWR0aD0iMTMuNTQxNyIgeD0iMzk5LjkwNTMiIHk9IjI2OC41MjU3Ii8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSI4MjYuNDkzMyIgc3R5bGU9InN0cm9rZTojODc5MTk2O3N0cm9rZS13aWR0aDoxLjM1NDI7IiB3aWR0aD0iMTMuNTQxNyIgeD0iNjY0LjAwODIiIHk9IjMyOS4zOTM4Ii8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIzODIuODEyNiIgc3R5bGU9InN0cm9rZTojODc5MTk2O3N0cm9rZS13aWR0aDoxLjM1NDI7IiB3aWR0aD0iMTMuNTQxNyIgeD0iODgxLjExNzgiIHk9IjQ2OC43MzQxIi8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSI2MC44NjgxIiBzdHlsZT0ic3Ryb2tlOiM4NzkxOTY7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHdpZHRoPSIxMy41NDE3IiB4PSIxMTc0LjM5NzQiIHk9IjYwOC4wNzQ0Ii8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSIxODIuNjA0MiIgc3R5bGU9InN0cm9rZTojODc5MTk2O3N0cm9rZS13aWR0aDoxLjM1NDI7IiB3aWR0aD0iMTMuNTQxNyIgeD0iMTI5OS40ODY2IiB5PSI5MTIuNDE0OCIvPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iNjAuODY4MSIgc3R5bGU9InN0cm9rZTojODc5MTk2O3N0cm9rZS13aWR0aDoxLjM1NDI7IiB3aWR0aD0iMTMuNTQxNyIgeD0iMTUyMC42MDQ1IiB5PSI3MjkuODEwNSIvPjxyZWN0IGZpbGw9IiNGRkZGRkYiIGhlaWdodD0iNjAuODY4MSIgc3R5bGU9InN0cm9rZTojODc5MTk2O3N0cm9rZS13aWR0aDoxLjM1NDI7IiB3aWR0aD0iMTMuNTQxNyIgeD0iMTUyMC42MDQ1IiB5PSI5NzMuMjgyOCIvPjxsaW5lIHN0eWxlPSJzdHJva2U6Izg3OTE5NjtzdHJva2Utd2lkdGg6MC42NzcxO3N0cm9rZS1kYXNoYXJyYXk6NS4wLDUuMDsiIHgxPSI2MC45Mzc1IiB4Mj0iNjAuOTM3NSIgeTE9IjIwNC45NDkzIiB5Mj0iMTI0MS4xMzAxIi8+PGxpbmUgc3R5bGU9InN0cm9rZTojODc5MTk2O3N0cm9rZS13aWR0aDowLjY3NzE7c3Ryb2tlLWRhc2hhcnJheTo1LjAsNS4wOyIgeDE9IjQwNS42ODc2IiB4Mj0iNDA1LjY4NzYiIHkxPSIyMDQuOTQ5MyIgeTI9IjEyNDEuMTMwMSIvPjxsaW5lIHN0eWxlPSJzdHJva2U6Izg3OTE5NjtzdHJva2Utd2lkdGg6MC42NzcxO3N0cm9rZS1kYXNoYXJyYXk6NS4wLDUuMDsiIHgxPSI2NjkuOTY0NyIgeDI9IjY2OS45NjQ3IiB5MT0iMjA0Ljk0OTMiIHkyPSIxMjQxLjEzMDEiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiM4NzkxOTY7c3Ryb2tlLXdpZHRoOjAuNjc3MTtzdHJva2UtZGFzaGFycmF5OjUuMCw1LjA7IiB4MT0iODg3LjM0MTUiIHgyPSI4ODcuMzQxNSIgeTE9IjIwNC45NDkzIiB5Mj0iMTI0MS4xMzAxIi8+PGxpbmUgc3R5bGU9InN0cm9rZTojODc5MTk2O3N0cm9rZS13aWR0aDowLjY3NzE7c3Ryb2tlLWRhc2hhcnJheTo1LjAsNS4wOyIgeDE9IjExODEuMTQyNSIgeDI9IjExODEuMTQyNSIgeTE9IjIwNC45NDkzIiB5Mj0iMTI0MS4xMzAxIi8+PGxpbmUgc3R5bGU9InN0cm9rZTojODc5MTk2O3N0cm9rZS13aWR0aDowLjY3NzE7c3Ryb2tlLWRhc2hhcnJheTo1LjAsNS4wOyIgeDE9IjEzMDUuNzc3NCIgeDI9IjEzMDUuNzc3NCIgeTE9IjIwNC45NDkzIiB5Mj0iMTI0MS4xMzAxIi8+PGxpbmUgc3R5bGU9InN0cm9rZTojODc5MTk2O3N0cm9rZS13aWR0aDowLjY3NzE7c3Ryb2tlLWRhc2hhcnJheTo1LjAsNS4wOyIgeDE9IjE1MjYuMTY0IiB4Mj0iMTUyNi4xNjQiIHkxPSIyMDQuOTQ5MyIgeTI9IjEyNDEuMTMwMSIvPjx0ZXh0IGZpbGw9IiMyMzJGM0UiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9Ijc5LjI2MTciIHg9IjE3LjYwNDIiIHk9IjE5MC4zODU0Ij5BcnF1aXRlY3RhPC90ZXh0PjxlbGxpcHNlIGN4PSI2MS4yOTc1IiBjeT0iOTMuMyIgZmlsbD0iI0Y0RjdGQSIgcng9IjEwLjgzMzMiIHJ5PSIxMC44MzMzIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNjc3MTsiLz48cGF0aCBkPSJNNjEuMjk3NSwxMDQuMTMzMyBMNjEuMjk3NSwxNDAuNjk1OCBNNDMuNjkzNCwxMTQuOTY2NiBMNzguOTAxNywxMTQuOTY2NiBNNjEuMjk3NSwxNDAuNjk1OCBMNDMuNjkzNCwxNjEuMDA4MyBNNjEuMjk3NSwxNDAuNjk1OCBMNzguOTAxNywxNjEuMDA4MyAiIGZpbGw9Im5vbmUiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MC42NzcxOyIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjM3LjE4NTQiIHg9IjM4NC4wMjEiIHk9IjE5MC4zODU0Ij5DaGF0PC90ZXh0PjxwYXRoIGQ9Ik0zNzguOTE1NywxMjUuMTIyOSBMMzc4LjkxNTcsMTU3LjYyMjkgTTM3OC45MTU3LDE0MS4zNzI5IEw0MDEuOTM2NiwxNDEuMzcyOSAiIGZpbGw9Im5vbmUiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC42NzcxOyIvPjxlbGxpcHNlIGN4PSI0MTguMTg2NiIgY3k9IjE0MS4zNzI5IiBmaWxsPSIjRTJFMkYwIiByeD0iMTYuMjUiIHJ5PSIxNi4yNSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjY3NzE7Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNTUuNzk1MiIgeD0iNjM4LjgxODkiIHk9IjE5MC4zODU0Ij5BZ2VudGU8L3RleHQ+PGVsbGlwc2UgY3g9IjY3MC43NzkiIGN5PSIxNDEuMzcyOSIgZmlsbD0iI0UyRTJGMCIgcng9IjE2LjI1IiByeT0iMTYuMjUiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC42NzcxOyIvPjxwb2x5Z29uIGZpbGw9IiMxODE4MTgiIHBvaW50cz0iNjY1LjM2MjMsMTI1LjEyMjksNjczLjQ4NzMsMTE4LjM1MjEsNjcwLjc3OSwxMjUuMTIyOSw2NzMuNDg3MywxMzEuODkzNyw2NjUuMzYyMywxMjUuMTIyOSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxLjM1NDI7Ii8+PHJlY3QgZmlsbD0iI0Y0RjdGQSIgaGVpZ2h0PSI4MS4xMTExIiByeD0iNS40MTY3IiByeT0iNS40MTY3IiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNjc3MTsiIHdpZHRoPSIxMzYuNTExIiB4PSI4MTkuNjMzMiIgeT0iMTIyLjQ4NCIvPjx0ZXh0IGZpbGw9IiMwMDAwMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBmb250LXN0eWxlPSJpdGFsaWMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iODIuMjEwMSIgeD0iODQ2Ljc4MzYiIHk9IjE1OS4zMDkiPiYjMTcxO3Byb2Nlc28mIzE4Nzs8L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iOTUuODg2IiB4PSI4MzkuOTQ1NyIgeT0iMTc5LjU1MjEiPkRvY3VtZW50YXI8L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNzAuNDY4MiIgeD0iMTE0MS44NzE2IiB5PSIxOTAuMzg1NCI+Q2F0JiMyMjU7bG9nbzwvdGV4dD48ZWxsaXBzZSBjeD0iMTE4MS4xNjgyIiBjeT0iMTQxLjM3MjkiIGZpbGw9IiNFMkUyRjAiIHJ4PSIxNi4yNSIgcnk9IjE2LjI1IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNjc3MTsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNjc3MTsiIHgxPSIxMTY0LjkxODIiIHgyPSIxMTk3LjQxODIiIHkxPSIxNjAuMzMxMiIgeTI9IjE2MC4zMzEyIi8+PHJlY3QgZmlsbD0iI0Y0RjdGQSIgaGVpZ2h0PSI4MS4xMTExIiByeD0iNS40MTY3IiByeT0iNS40MTY3IiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjAuNjc3MTsiIHdpZHRoPSIxMjIuODM1MSIgeD0iMTI0NC44Mzk5IiB5PSIxMjIuNDg0Ii8+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGZvbnQtc3R5bGU9Iml0YWxpYyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI4Mi4yMTAxIiB4PSIxMjY1LjE1MjQiIHk9IjE1OS4zMDkiPiYjMTcxO3Byb2Nlc28mIzE4Nzs8L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNTkuNjcxOSIgeD0iMTI3Ni40MjE0IiB5PSIxNzkuNTUyMSI+UmV2aXNhcjwvdGV4dD48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI0My4wNDc3IiB4PSIxNTAxLjc4OSIgeT0iMTkwLjM4NTQiPkZpY2hhPC90ZXh0PjxlbGxpcHNlIGN4PSIxNTI3LjM3NTQiIGN5PSIxNDEuMzcyOSIgZmlsbD0iI0UyRTJGMCIgcng9IjE2LjI1IiByeT0iMTYuMjUiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC42NzcxOyIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC42NzcxOyIgeDE9IjE1MTEuMTI1NCIgeDI9IjE1NDMuNjI1NCIgeTE9IjE2MC4zMzEyIiB5Mj0iMTYwLjMzMTIiLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9Ijk0OC4yMjk0IiBzdHlsZT0ic3Ryb2tlOiM4NzkxOTY7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHdpZHRoPSIxMy41NDE3IiB4PSIzOTkuOTA1MyIgeT0iMjY4LjUyNTciLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjgyNi40OTMzIiBzdHlsZT0ic3Ryb2tlOiM4NzkxOTY7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHdpZHRoPSIxMy41NDE3IiB4PSI2NjQuMDA4MiIgeT0iMzI5LjM5MzgiLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjM4Mi44MTI2IiBzdHlsZT0ic3Ryb2tlOiM4NzkxOTY7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHdpZHRoPSIxMy41NDE3IiB4PSI4ODEuMTE3OCIgeT0iNDY4LjczNDEiLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjYwLjg2ODEiIHN0eWxlPSJzdHJva2U6Izg3OTE5NjtzdHJva2Utd2lkdGg6MS4zNTQyOyIgd2lkdGg9IjEzLjU0MTciIHg9IjExNzQuMzk3NCIgeT0iNjA4LjA3NDQiLz48cmVjdCBmaWxsPSIjRkZGRkZGIiBoZWlnaHQ9IjE4Mi42MDQyIiBzdHlsZT0ic3Ryb2tlOiM4NzkxOTY7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHdpZHRoPSIxMy41NDE3IiB4PSIxMjk5LjQ4NjYiIHk9IjkxMi40MTQ4Ii8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSI2MC44NjgxIiBzdHlsZT0ic3Ryb2tlOiM4NzkxOTY7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHdpZHRoPSIxMy41NDE3IiB4PSIxNTIwLjYwNDUiIHk9IjcyOS44MTA1Ii8+PHJlY3QgZmlsbD0iI0ZGRkZGRiIgaGVpZ2h0PSI2MC44NjgxIiBzdHlsZT0ic3Ryb2tlOiM4NzkxOTY7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHdpZHRoPSIxMy41NDE3IiB4PSIxNTIwLjYwNDUiIHk9Ijk3My4yODI4Ii8+PHBvbHlnb24gZmlsbD0iIzIzMkYzRSIgcG9pbnRzPSIzODMuNjU1MywyNjMuMTA5LDM5Ny4xOTcsMjY4LjUyNTcsMzgzLjY1NTMsMjczLjk0MjQsMzg5LjA3MiwyNjguNTI1NyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7IiB4MT0iNjEuMjk3NSIgeDI9IjM5MS43ODAzIiB5MT0iMjY4LjUyNTciIHkyPSIyNjguNTI1NyIvPjx0ZXh0IGZpbGw9IiMyMzJGM0UiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBmb250LXdlaWdodD0iYm9sZCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI5Ljc5MDYiIHg9IjE2NS4xODg1IiB5PSIyNTEuMjUzNSI+MTwvdGV4dD48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI5My45NTE5IiB4PSIyMDIuMDYyNCIgeT0iMjUxLjI1MzUiPnBpZGUgbGEgZmljaGE8L3RleHQ+PHBvbHlnb24gZmlsbD0iIzIzMkYzRSIgcG9pbnRzPSI2NDcuNzU4MiwzMjMuOTc3MSw2NjEuMjk5OCwzMjkuMzkzOCw2NDcuNzU4MiwzMzQuODEwNCw2NTMuMTc0OCwzMjkuMzkzOCIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7IiB4MT0iNDEzLjQ0NyIgeDI9IjY1NS44ODMyIiB5MT0iMzI5LjM5MzgiIHkyPSIzMjkuMzkzOCIvPjx0ZXh0IGZpbGw9IiMyMzJGM0UiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBmb250LXdlaWdodD0iYm9sZCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI5Ljc5MDYiIHg9IjQ1Mi4yNjM2IiB5PSIzMTIuMTIxNSI+MjwvdGV4dD48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMzYuMDU0MSIgeD0iNDg5LjEzNzUiIHk9IjMxMi4xMjE1Ij5lbnRyZWdhIGVsIHBlZGlkbzwvdGV4dD48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHgxPSI2NzcuNTQ5OCIgeDI9IjczNC40MjQ4IiB5MT0iMzkwLjI2MTgiIHkyPSIzOTAuMjYxOCIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIgeDE9IjczNC40MjQ4IiB4Mj0iNzM0LjQyNDgiIHkxPSIzOTAuMjYxOCIgeTI9IjQwNy44NjYiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHgxPSI2NzguOTA0IiB4Mj0iNzM0LjQyNDgiIHkxPSI0MDcuODY2IiB5Mj0iNDA3Ljg2NiIvPjxwb2x5Z29uIGZpbGw9IiMyMzJGM0UiIHBvaW50cz0iNjkyLjQ0NTcsNDAyLjQ0OTMsNjc4LjkwNCw0MDcuODY2LDY5Mi40NDU3LDQxMy4yODI3LDY4Ny4wMjksNDA3Ljg2NiIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7Ii8+PHRleHQgZmlsbD0iIzIzMkYzRSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjkuNzkwNiIgeD0iNjk3Ljg2MjMiIHk9IjM3Mi45ODk2Ij4zPC90ZXh0Pjx0ZXh0IGZpbGw9IiMyMzJGM0UiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjkzLjkzNDciIHg9IjczNC43MzYzIiB5PSIzNzIuOTg5NiI+bGVlIGxhcyBydWxlczwvdGV4dD48cG9seWdvbiBmaWxsPSIjMjMyRjNFIiBwb2ludHM9Ijg2NC44Njc4LDQ2My4zMTc0LDg3OC40MDk1LDQ2OC43MzQxLDg2NC44Njc4LDQ3NC4xNTA3LDg3MC4yODQ1LDQ2OC43MzQxIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHgxPSI2NzcuNTQ5OCIgeDI9Ijg3Mi45OTI4IiB5MT0iNDY4LjczNDEiIHkyPSI0NjguNzM0MSIvPjx0ZXh0IGZpbGw9IiMyMzJGM0UiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBmb250LXdlaWdodD0iYm9sZCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI5Ljc5MDYiIHg9IjczMi4wMjc5IiB5PSI0NTEuNDYxOCI+NDwvdGV4dD48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI1Ny43Mzc5IiB4PSI3NjguOTAxOSIgeT0iNDUxLjQ2MTgiPmRpc3BhcmE8L3RleHQ+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7IiB4MT0iODk0LjY1OTUiIHgyPSI5NTEuNTM0NSIgeTE9IjUyOS42MDIyIiB5Mj0iNTI5LjYwMjIiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHgxPSI5NTEuNTM0NSIgeDI9Ijk1MS41MzQ1IiB5MT0iNTI5LjYwMjIiIHkyPSI1NDcuMjA2MyIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIgeDE9Ijg5Ni4wMTM3IiB4Mj0iOTUxLjUzNDUiIHkxPSI1NDcuMjA2MyIgeTI9IjU0Ny4yMDYzIi8+PHBvbHlnb24gZmlsbD0iIzIzMkYzRSIgcG9pbnRzPSI5MDkuNTU1Myw1NDEuNzg5Nyw4OTYuMDEzNyw1NDcuMjA2Myw5MDkuNTU1Myw1NTIuNjIzLDkwNC4xMzg3LDU0Ny4yMDYzIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiLz48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgZm9udC13ZWlnaHQ9ImJvbGQiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iOS43OTA2IiB4PSI5MTQuOTcyIiB5PSI1MTIuMzI5OSI+NTwvdGV4dD48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI5NC45MDYxIiB4PSI5NTEuODQ1OSIgeT0iNTEyLjMyOTkiPnNpZ3VlIGxhIHNraWxsPC90ZXh0Pjxwb2x5Z29uIGZpbGw9IiMyMzJGM0UiIHBvaW50cz0iMTE1OC4xNDc0LDYwMi42NTc3LDExNzEuNjg5MSw2MDguMDc0NCwxMTU4LjE0NzQsNjEzLjQ5MTEsMTE2My41NjQxLDYwOC4wNzQ0IiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHgxPSI4OTQuNjU5NSIgeDI9IjExNjYuMjcyNCIgeTE9IjYwOC4wNzQ0IiB5Mj0iNjA4LjA3NDQiLz48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgZm9udC13ZWlnaHQ9ImJvbGQiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iOS43OTA2IiB4PSI5MTguMzU3NCIgeT0iNTkwLjgwMjIiPjY8L3RleHQ+PHRleHQgZmlsbD0iIzIzMkYzRSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTk1LjQ2ODEiIHg9Ijk1NS4yMzEzIiB5PSI1OTAuODAyMiI+YnVzY2FyX3Npc3RlbWEoInBhZ29zIik8L3RleHQ+PHBvbHlnb24gZmlsbD0iIzIzMkYzRSIgcG9pbnRzPSI5MDkuNTU1Myw2NjMuNTI1OCw4OTYuMDEzNyw2NjguOTQyNSw5MDkuNTU1Myw2NzQuMzU5MSw5MDQuMTM4Nyw2NjguOTQyNSIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7c3Ryb2tlLWRhc2hhcnJheToyLjAsMi4wOyIgeDE9IjkwMS40MzAzIiB4Mj0iMTE3OS44MTQxIiB5MT0iNjY4Ljk0MjUiIHkyPSI2NjguOTQyNSIvPjx0ZXh0IGZpbGw9IiMyMzJGM0UiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBmb250LXdlaWdodD0iYm9sZCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI5Ljc5MDYiIHg9Ijk0OS40OTg2IiB5PSI2NTEuNjcwMiI+NzwvdGV4dD48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMzkuOTU2NiIgeD0iOTg2LjM3MjYiIHk9IjY1MS42NzAyIj5kdWUmIzI0MTtvIHkgcHJvcCYjMjQzO3NpdG88L3RleHQ+PHBvbHlnb24gZmlsbD0iIzIzMkYzRSIgcG9pbnRzPSIxNTA0LjM1NDUsNzI0LjM5MzksMTUxNy44OTYyLDcyOS44MTA1LDE1MDQuMzU0NSw3MzUuMjI3MiwxNTA5Ljc3MTIsNzI5LjgxMDUiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIgeDE9Ijg5NC42NTk1IiB4Mj0iMTUxMi40Nzk1IiB5MT0iNzI5LjgxMDUiIHkyPSI3MjkuODEwNSIvPjx0ZXh0IGZpbGw9IiMyMzJGM0UiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBmb250LXdlaWdodD0iYm9sZCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI5Ljc5MDYiIHg9IjExMTUuODA4NSIgeT0iNzEyLjUzODMiPjg8L3RleHQ+PHRleHQgZmlsbD0iIzIzMkYzRSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTQ2Ljc3MyIgeD0iMTE1Mi42ODI1IiB5PSI3MTIuNTM4MyI+ZXNjcmliZSBlbCBib3JyYWRvcjwvdGV4dD48cG9seWdvbiBmaWxsPSIjMjMyRjNFIiBwb2ludHM9IjkwOS41NTUzLDc4NS4yNjE5LDg5Ni4wMTM3LDc5MC42Nzg2LDkwOS41NTUzLDc5Ni4wOTUzLDkwNC4xMzg3LDc5MC42Nzg2IiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjtzdHJva2UtZGFzaGFycmF5OjIuMCwyLjA7IiB4MT0iOTAxLjQzMDMiIHgyPSIxNTI2LjAyMTIiIHkxPSI3OTAuNjc4NiIgeTI9Ijc5MC42Nzg2Ii8+PHRleHQgZmlsbD0iIzIzMkYzRSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjkuNzkwNiIgeD0iMTEyNC41NjIiIHk9Ijc3My40MDY0Ij45PC90ZXh0Pjx0ZXh0IGZpbGw9IiMyMzJGM0UiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjEzNi4wMzY5IiB4PSIxMTYxLjQzNiIgeT0iNzczLjQwNjQiPmFyY2hpdm8gZ3VhcmRhZG88L3RleHQ+PHBvbHlnb24gZmlsbD0iIzIzMkYzRSIgcG9pbnRzPSI2OTIuNDQ1Nyw4NDYuMTMsNjc4LjkwNCw4NTEuNTQ2Nyw2OTIuNDQ1Nyw4NTYuOTYzMyw2ODcuMDI5LDg1MS41NDY3IiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjtzdHJva2UtZGFzaGFycmF5OjIuMCwyLjA7IiB4MT0iNjg0LjMyMDciIHgyPSI4ODYuNTM0NSIgeTE9Ijg1MS41NDY3IiB5Mj0iODUxLjU0NjciLz48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgZm9udC13ZWlnaHQ9ImJvbGQiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTkuNTgxMiIgeD0iNzA4LjAxODYiIHk9IjgzNC4yNzQ0Ij4xMDwvdGV4dD48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIxMDIuNzM2OCIgeD0iNzU0LjY4MzEiIHk9IjgzNC4yNzQ0Ij5ib3JyYWRvciBsaXN0bzwvdGV4dD48cG9seWdvbiBmaWxsPSIjMjMyRjNFIiBwb2ludHM9IjEyODMuMjM2Niw5MDYuOTk4MSwxMjk2Ljc3ODIsOTEyLjQxNDgsMTI4My4yMzY2LDkxNy44MzE0LDEyODguNjUzMiw5MTIuNDE0OCIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7IiB4MT0iNjc3LjU0OTgiIHgyPSIxMjkxLjM2MTYiIHkxPSI5MTIuNDE0OCIgeTI9IjkxMi40MTQ4Ii8+PHRleHQgZmlsbD0iIzIzMkYzRSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjE5LjU4MTIiIHg9Ijg5MS4zMDUyIiB5PSI4OTUuMTQyNSI+MTE8L3RleHQ+PHRleHQgZmlsbD0iIzIzMkYzRSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTQ3Ljc2MTUiIHg9IjkzNy45Njk3IiB5PSI4OTUuMTQyNSI+ZW5jYXJnYSBsYSByZXZpc2kmIzI0MztuPC90ZXh0Pjxwb2x5Z29uIGZpbGw9IiMyMzJGM0UiIHBvaW50cz0iMTUwNC4zNTQ1LDk2Ny44NjYyLDE1MTcuODk2Miw5NzMuMjgyOCwxNTA0LjM1NDUsOTc4LjY5OTUsMTUwOS43NzEyLDk3My4yODI4IiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiIHgxPSIxMzEzLjAyODIiIHgyPSIxNTEyLjQ3OTUiIHkxPSI5NzMuMjgyOCIgeTI9Ijk3My4yODI4Ii8+PHRleHQgZmlsbD0iIzIzMkYzRSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjE5LjU4MTIiIHg9IjEzMzYuNzI2MiIgeT0iOTU2LjAxMDYiPjEyPC90ZXh0Pjx0ZXh0IGZpbGw9IiMyMzJGM0UiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjExMy41MTU5IiB4PSIxMzgzLjM5MDciIHk9Ijk1Ni4wMTA2Ij5sZWUgZWwgYm9ycmFkb3I8L3RleHQ+PHBvbHlnb24gZmlsbD0iIzIzMkYzRSIgcG9pbnRzPSIxMzI3LjkyNDEsMTAyOC43MzQyLDEzMTQuMzgyNCwxMDM0LjE1MDksMTMyNy45MjQxLDEwMzkuNTY3NiwxMzIyLjUwNzQsMTAzNC4xNTA5IiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjtzdHJva2UtZGFzaGFycmF5OjIuMCwyLjA7IiB4MT0iMTMxOS43OTkxIiB4Mj0iMTUyNi4wMjEyIiB5MT0iMTAzNC4xNTA5IiB5Mj0iMTAzNC4xNTA5Ii8+PHRleHQgZmlsbD0iIzIzMkYzRSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjE5LjU4MTIiIHg9IjEzNTguNjk1NyIgeT0iMTAxNi44Nzg3Ij4xMzwvdGV4dD48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI3Ni4zNDc4IiB4PSIxNDA1LjM2MDIiIHk9IjEwMTYuODc4NyI+Y29udGVuaWRvPC90ZXh0Pjxwb2x5Z29uIGZpbGw9IiMyMzJGM0UiIHBvaW50cz0iNjkyLjQ0NTcsMTA4OS42MDIzLDY3OC45MDQsMTA5NS4wMTksNjkyLjQ0NTcsMTEwMC40MzU2LDY4Ny4wMjksMTA5NS4wMTkiIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyOyIvPjxsaW5lIHN0eWxlPSJzdHJva2U6IzIzMkYzRTtzdHJva2Utd2lkdGg6MS4zNTQyO3N0cm9rZS1kYXNoYXJyYXk6Mi4wLDIuMDsiIHgxPSI2ODQuMzIwNyIgeDI9IjEzMDQuOTAzMiIgeTE9IjEwOTUuMDE5IiB5Mj0iMTA5NS4wMTkiLz48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgZm9udC13ZWlnaHQ9ImJvbGQiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTkuNTgxMiIgeD0iOTMxLjM4MTciIHk9IjEwNzcuNzQ2NyI+MTQ8L3RleHQ+PHRleHQgZmlsbD0iIzIzMkYzRSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNzQuMzc5MyIgeD0iOTc4LjA0NjIiIHk9IjEwNzcuNzQ2NyI+aGFsbGF6Z29zPC90ZXh0Pjxwb2x5Z29uIGZpbGw9IiMyMzJGM0UiIHBvaW50cz0iNDI4LjM0MjgsMTE1MC40NzA0LDQxNC44MDEyLDExNTUuODg3LDQyOC4zNDI4LDExNjEuMzAzNyw0MjIuOTI2MiwxMTU1Ljg4NyIgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7Ii8+PGxpbmUgc3R5bGU9InN0cm9rZTojMjMyRjNFO3N0cm9rZS13aWR0aDoxLjM1NDI7c3Ryb2tlLWRhc2hhcnJheToyLjAsMi4wOyIgeDE9IjQyMC4yMTc4IiB4Mj0iNjY5LjQyNDgiIHkxPSIxMTU1Ljg4NyIgeTI9IjExNTUuODg3Ii8+PHRleHQgZmlsbD0iIzIzMkYzRSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3LjYwNDIiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjE5LjU4MTIiIHg9IjQ0My45MTU3IiB5PSIxMTM4LjYxNDgiPjE1PC90ZXh0Pjx0ZXh0IGZpbGw9IiMyMzJGM0UiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNy42MDQyIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmciIHRleHRMZW5ndGg9IjE0OS43MyIgeD0iNDkwLjU4MDMiIHk9IjExMzguNjE0OCI+ZW50cmVnYSBlbCBib3JyYWRvcjwvdGV4dD48cG9seWdvbiBmaWxsPSIjMjMyRjNFIiBwb2ludHM9Ijc2LjE5MzQsMTIxMS4zMzg1LDYyLjY1MTcsMTIxNi43NTUxLDc2LjE5MzQsMTIyMi4xNzE4LDcwLjc3NjcsMTIxNi43NTUxIiBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjsiLz48bGluZSBzdHlsZT0ic3Ryb2tlOiMyMzJGM0U7c3Ryb2tlLXdpZHRoOjEuMzU0MjtzdHJva2UtZGFzaGFycmF5OjIuMCwyLjA7IiB4MT0iNjguMDY4NCIgeDI9IjQwNS4zMjIiIHkxPSIxMjE2Ljc1NTEiIHkyPSIxMjE2Ljc1NTEiLz48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgZm9udC13ZWlnaHQ9ImJvbGQiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iMTkuNTgxMiIgeD0iOTEuNzY2MyIgeT0iMTE5OS40ODI5Ij4xNjwvdGV4dD48dGV4dCBmaWxsPSIjMjMyRjNFIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTcuNjA0MiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSIyMzcuNzc2NiIgeD0iMTM4LjQzMDgiIHk9IjExOTkuNDgyOSI+bXVlc3RyYSBwYXJhIHJldmlzaSYjMjQzO24gaHVtYW5hPC90ZXh0PjxyZWN0IGZpbGw9Im5vbmUiIGhlaWdodD0iNzguODA4OCIgaWQ9Il9sZWdlbmQiIHJ4PSI1LjQxNjciIHJ5PSI1LjQxNjciIHN0eWxlPSJzdHJva2U6IzAwMDAwMDtzdHJva2Utd2lkdGg6MS4zNTQyOyIgd2lkdGg9IjUwMi4wMTEiIHg9IjUzMy42MDAzIiB5PSIxMjQ1LjE5MjYiLz48dGV4dCBmaWxsPSIjMDAwMDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTguOTU4MyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIiB0ZXh0TGVuZ3RoPSI0NjYuODAyNyIgeD0iNTUxLjIwNDUiIHk9IjEyODAuNTc5NSI+VmlzdGE6IGMmIzIzNztyY3VsbyBjb24gYmFycmEuIENvbnRyb2xhZG9yOiBjJiMyMzc7cmN1bG8gY29uIGZsZWNoYS48L3RleHQ+PHRleHQgZmlsbD0iIzAwMDAwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ljk1ODMiIGxlbmd0aEFkanVzdD0ic3BhY2luZyIgdGV4dExlbmd0aD0iNDYwLjUxNzIiIHg9IjU1MS4yMDQ1IiB5PSIxMzAyLjM3OTciPkVudGlkYWQ6IGMmIzIzNztyY3VsbyBjb24gbCYjMjM3O25lYSBpbmZlcmlvci4gUHJvY2VzbzogJiMxNzE7cHJvY2VzbyYjMTg3Oy48L3RleHQ+PCEtLVNSQz1bWkxIRFJuRDEzQnRGaHAwdm1RNEg3LThJZUtnYjU3NldLZUs0TC1KQ0VmaUhpLUVEUHdRYl9KVVNLRy1lMW14U2NaLTZQcFVSdEhJR2s2TjdwdHYtcHRPVWtNMXpoV1dlOWtUdnRrUjZjLUlJOXhZV29iS0M2WmtCQUxVRXVIc0JrLTZHMkV2X0dZSVJBTFk3eUY3eUZKb1ZscEhoZnpXTFNyaG9MdUN2U1NaRGFpSjRCb3dxQURYMHJKZnV6a0JmdjJOSWZiSVhTdWVIUXBobmhXdldJSmNjVUtBbnZIMDdyNmxvVjdLWW1iVUc5OUNuUTFDQnA0dmFhcnFZY3QwNjYwNWJPdlFTR3VMbzNSRkpEUVJrLVRCNVhDUWczYzZsSU5MWHdvOHNZSlZBYzluckJPTzRpcFRpU3dEbmIweEcyYmp6V2JVbG9ZLUFWN25pREVmSWdPemYteXJwcE5xZko1Vy0zaWp6ODJNVnJEQmxselB3dy1vd3J4MGdscklXUkUzZWs2eVQ1ajBNZnB0a2VnaFVOUTlFZkxWTVduSFR2MlhPWW1oTDJFSVh4S093OWRJMkV6Vzh6ckhBSHYzaUFVdzNXXzg1TDJ3TWVPbjVUWTRwRzB4R3FUTXZRck03d1ZxS0NwWWFlNk1FNWtMcHJDUWZtU1VwNWNrRWlvVUpGV1N0enFiN1hwcmJzbHZXazJ2RnhWT2traUljZVpfSjlfSVRUU01UUUNLamdSWXBQMTZpTTRSVXRqeVVVaVk4T2pWa2FnN0VBOUtjSlVkd2gzdE5RRXIwMDV3TDdnR0M3YXhqQmlqSGZnVk13RkpLR1lkUnV4UHR1VDF4blBhMUZuNU12bFpWZWRna1NYQ0t0Ql9LVDBJWmNaTHdacFN3Z09UMklhRXphQ2RBSmhQbXR6OXFINktKVHZraE1NTlY1ejFhX0xTSVhCOWxldGZPdm1PM0poRnhuSlVVejlPaGhQeUlEbVJXS3RiTU1UalJpVGJwcUdUQkxGOHZkRlJkTnpmdTA1WHZLaTVwSkpfSlF6SlBGZVp4eE1xVzExVE05OHZiM1hWei1JeFdfbGxrYWt6X3BWTUtneHdUdG0wMF0tLT48L2c+PC9zdmc+" alt="Secuencia UML 2.5: vista, controlador, proceso y entidad en el pedido de una ficha">
+<figcaption>
+Figura 2. Secuencia UML 2.5 del pedido. La vista recibe a la arquitecta,
+el controlador orquesta, el proceso documenta y revisa, y las entidades
+guardan rules, skill, catálogo y ficha. Fuente editable:
+<code>diagramas/uml/agente-secuencia.puml</code>.
+</figcaption>
+</figure>
+<h3 id="varios-agentes-en-un-mismo-flujo">Varios agentes en un mismo
+flujo</h3>
+<p><strong>Notación.</strong> Secuencia UML 2.5. La vista es el círculo
+con barra. El controlador es el círculo con flecha. La entidad es el
+círculo con línea inferior. El proceso lleva el estereotipo «proceso».
+El tiempo baja por las líneas de vida.</p>
+<p>Un flujo habitual en Estudio Horizonte:</p>
+<ol type="1">
+<li>El agente principal lee las rules de idioma y de fichas.</li>
+<li>Activa la skill <code>documentar-arquitectura</code>.</li>
+<li>Llama a la tool MCP <code>buscar_sistema</code>.</li>
+<li>Redacta el borrador.</li>
+<li>Delega en <code>revisor-fichas</code>.</li>
+<li>Incorpora los hallazgos y entrega el texto a la persona.</li>
+</ol>
+<p>Cada salto tiene un dueño. La skill no consulta el catálogo por sí
+sola: indica que hay que consultarlo. MCP no redacta la ficha: entrega
+el dato. El revisor no publica: informa.</p>
+<h2 id="caso-estudio-horizonte">Caso: Estudio Horizonte</h2>
+<p>El estudio documenta sistemas de un canal ficticio. El agente debe
+producir <code>docs/sistemas/pagos.md</code> a partir del catálogo, sin
+inventar el dueño.</p>
+<h3 id="rules-del-repositorio">1. Rules del repositorio</h3>
+<p><code>.cursor/rules/idioma.mdc</code> con
+<code>alwaysApply: true</code>, como arriba.</p>
+<p><code>.cursor/rules/fichas-sistema.mdc</code> con
+<code>globs: docs/sistemas/**/*.md</code> y la estructura de cinco
+apartados.</p>
+<h3 id="skill-de-documentación">2. Skill de documentación</h3>
+<p><code>.cursor/skills/documentar-arquitectura/SKILL.md</code> con la
+descripción que dispara al pedir una ficha, la plantilla en
+<code>references/</code> y el script de comprobación.</p>
+<h3 id="servidor-mcp-del-catálogo">3. Servidor MCP del catálogo</h3>
+<p><code>tools/mcp_catalogo.py</code> y la entrada
+<code>catalogo-horizonte</code> en <code>.cursor/mcp.json</code>. El
+token, si el catálogo real lo pide, sale de
+<code>${env:CATALOGO_TOKEN}</code>.</p>
+<h3 id="subagente-revisor">4. Subagente revisor</h3>
+<p><code>.cursor/agents/revisor-fichas.md</code> en solo lectura.</p>
+<h3 id="pedido-de-prueba">5. Pedido de prueba</h3>
+<pre><code>Documenta el sistema de pagos. Consulta el catálogo,
+usa la plantilla del estudio y pasa el borrador al revisor.</code></pre>
+<p>Qué debe ocurrir:</p>
+<ol type="1">
+<li>La respuesta sale en español.</li>
+<li>El agente lee la skill o la persona la invoca con
+<code>/documentar-arquitectura</code>.</li>
+<li>Aparece una llamada a <code>buscar_sistema</code> con el nombre
+<code>pagos</code>.</li>
+<li>El archivo sigue la plantilla y nombra a Mesa de pagos como
+dueño.</li>
+<li>El revisor devuelve hallazgos; el archivo no se da por cerrado si el
+script falla.</li>
+</ol>
+<p>Si el agente inventa el dueño, falta la tool en contexto, el servidor
+está apagado o la skill no dice que hay que consultar el catálogo. Si no
+aplica la plantilla, la descripción de la skill no menciona fichas ni
+<code>docs/sistemas/</code>. Si el revisor edita el archivo,
+<code>readonly</code> no está en <code>true</code>.</p>
+<h3 id="cierre-humano">6. Cierre humano</h3>
+<p>El agente deja un borrador. La arquitecta revisa dueño, dependencias
+y fuera de alcance. El catálogo sigue siendo el sistema de registro de
+las fichas publicadas.</p>
+<h2 id="seguridad">Seguridad</h2>
+<p>Un agente con herramientas actúa. MCP amplía esa actuación a sistemas
+externos. Las rules y las skills orientan; no sustituyen permisos.</p>
+<ul>
+<li>Instalar servidores de origen conocido. En una integración crítica,
+leer el código.</li>
+<li>Dar a cada clave el mínimo alcance. Un token de lectura para el
+catálogo; otro, distinto, si más adelante hay escritura.</li>
+<li>Guardar secretos en el entorno o en un gestor. Fuera de
+<code>mcp.json</code> confirmado y fuera de <code>SKILL.md</code>.</li>
+<li>Tratar el resultado de una tool como dato no confiable. Un texto que
+vuelva del servidor puede intentar cambiar las instrucciones del
+agente.</li>
+<li>Pedir aprobación para tools que escriben, envían o borran.</li>
+<li>Dejar los servidores sensibles en <code>stdio</code> local cuando no
+haga falta compartirlos.</li>
+<li>Revisar qué tools quedan visibles. Un servidor con cuarenta tools
+llena el contexto y aumenta la superficie.</li>
+</ul>
+<p>En Cursor, la aprobación de tools MCP sigue el mismo modo de
+ejecución que la terminal. En Auto-review, las tools de la lista de
+confianza corren solas y el resto pasa por el clasificador.</p>
+<p>Los hooks del anfitrión pueden observar o denegar una llamada MCP
+(<code>beforeMCPExecution</code>) o un comando
+(<code>beforeShellExecution</code>). Sirven para una política
+determinista: bloquear un patrón, pedir confirmación, dejar rastro. La
+rule pide; el hook puede impedir.</p>
+<h2 id="antipatrones">Antipatrones</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Antipatrón</th>
+<th>Qué ocurre</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una rule enorme siempre activa</td>
+<td>Cada chat paga el mismo texto</td>
+<td>Partir por asunto; pasar flujos a skills.</td>
+</tr>
+<tr>
+<td>Skill sin descripción útil</td>
+<td>El agente no la descubre</td>
+<td>Decir qué hace y ante qué pedido.</td>
+</tr>
+<tr>
+<td>Skill que copia un manual entero</td>
+<td>Gasta contexto y se desactualiza</td>
+<td>Pasos del equipo y enlace a la referencia.</td>
+</tr>
+<tr>
+<td>MCP con clave en el JSON del repo</td>
+<td>El secreto viaja en git</td>
+<td>Interpolación <code>${env:…}</code>.</td>
+</tr>
+<tr>
+<td>Tool que «hace de todo»</td>
+<td>El modelo no sabe cuándo usarla</td>
+<td>Una tool, un propósito, un esquema claro.</td>
+</tr>
+<tr>
+<td>Subagente para un formato de diez líneas</td>
+<td>Más latencia, mismo resultado</td>
+<td>Una skill.</td>
+</tr>
+<tr>
+<td>Subagente sin encargo cerrado</td>
+<td>Inventa contexto que no vio</td>
+<td>Pasarle rutas, criterio y formato de salida.</td>
+</tr>
+<tr>
+<td>Confiar en la descripción de una tool ajena</td>
+<td>La tool puede hacer otra cosa</td>
+<td>Revisar origen, permisos y aprobación.</td>
+</tr>
+<tr>
+<td>Documentar de memoria un sistema</td>
+<td>El dueño y las dependencias salen inventados</td>
+<td>Consultar el catálogo; si no está, preguntar.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="checklist">Checklist</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Está escrito qué cumple el agente
+siempre y qué solo en ciertas tareas.</label></li>
+<li><label><input type="checkbox"></input>Cada rule tiene un asunto y un
+alcance (<code>alwaysApply</code>, <code>globs</code>,
+<code>description</code> o mención manual).</label></li>
+<li><label><input type="checkbox"></input>Las skills de proyecto están en
+<code>.cursor/skills/&lt;nombre&gt;/SKILL.md</code>.</label></li>
+<li><label><input type="checkbox"></input>El <code>name</code> coincide con la
+carpeta y la <code>description</code> dice qué y cuándo.</label></li>
+<li><label><input type="checkbox"></input><code>SKILL.md</code> deja el
+detalle largo en referencias de un solo nivel.</label></li>
+<li><label><input type="checkbox"></input>Los scripts de la skill tienen ruta
+relativa y un criterio de éxito.</label></li>
+<li><label><input type="checkbox"></input><code>.cursor/mcp.json</code>
+declara cada servidor y no contiene secretos en claro.</label></li>
+<li><label><input type="checkbox"></input>Las tools de lectura y las de
+escritura están distinguidas.</label></li>
+<li><label><input type="checkbox"></input>Customize muestra el servidor en
+marcha y lista las tools esperadas.</label></li>
+<li><label><input type="checkbox"></input>Cada subagente tiene
+<code>description</code> concreta y, si solo revisa,
+<code>readonly: true</code>.</label></li>
+<li><label><input type="checkbox"></input>Un pedido de prueba recorre rule,
+skill, MCP y, si aplica, el subagente.</label></li>
+<li><label><input type="checkbox"></input>Una persona revisa el resultado
+antes de publicarlo.</label></li>
+</ul>
+<h2 id="glosario">Glosario</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Término</th>
+<th>En este documento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agente</td>
+<td>Bucle que usa un modelo, instrucciones y herramientas para cumplir
+un pedido.</td>
+</tr>
+<tr>
+<td>Anfitrión</td>
+<td>Aplicación que orquesta el agente. En los ejemplos, Cursor.</td>
+</tr>
+<tr>
+<td>Contexto</td>
+<td>Texto que el modelo ve en este turno.</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>Instrucción persistente en <code>.cursor/rules/*.mdc</code>, con
+alcance. También hay user rules y team rules.</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>Instrucciones en Markdown plano, en la raíz o en un
+subdirectorio.</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>Carpeta con <code>SKILL.md</code> que enseña un procedimiento.
+Estándar Agent Skills.</td>
+</tr>
+<tr>
+<td>Carga progresiva</td>
+<td>Primero nombre y descripción; el cuerpo y los anexos, cuando hacen
+falta.</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>Protocolo para conectar el anfitrión con servidores de tools,
+resources y prompts.</td>
+</tr>
+<tr>
+<td>Tool</td>
+<td>Función que el modelo puede pedir.</td>
+</tr>
+<tr>
+<td>Resource</td>
+<td>Dato con URI que se lee como contexto.</td>
+</tr>
+<tr>
+<td>Prompt MCP</td>
+<td>Plantilla que invoca la persona.</td>
+</tr>
+<tr>
+<td><code>stdio</code></td>
+<td>Transporte local: el anfitrión arranca el proceso y habla por
+entrada y salida estándar.</td>
+</tr>
+<tr>
+<td>Streamable HTTP</td>
+<td>Transporte remoto por HTTP.</td>
+</tr>
+<tr>
+<td>Subagente</td>
+<td>Agente delegado, con contexto propio, que devuelve un resumen al
+padre.</td>
+</tr>
+<tr>
+<td><code>readonly</code></td>
+<td>El subagente revisa y no modifica el proyecto.</td>
+</tr>
+<tr>
+<td>Sistema de registro</td>
+<td>Sistema dueño del dato. En el caso, el catálogo para el dueño de un
+sistema.</td>
+</tr>
+</tbody>
+</table>
+<section id="regenerar-el-pdf" class="unlisted fuera-del-pdf">
+<h2 class="unlisted">Regenerar el PDF</h2>
+<p>La fuente es este Markdown. El PDF se imprime desde el HTML que
+produce Pandoc.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/build-skills-rules-agentes-mcp-pdf.sh</span></code></pre></div>
+<p>El script regenera los SVG de PlantUML y luego el PDF. Hacen falta
+Java, Graphviz (<code>dot</code>), Pandoc, Google Chrome y
+<code>puppeteer-core</code>. El PDF queda en
+<code>docs/skills-rules-agentes-mcp.pdf</code>.</p>
+</section>
+</body>
+</html>

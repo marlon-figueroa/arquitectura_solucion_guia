@@ -1,0 +1,53 @@
+@startuml agente-secuencia
+!include estilo.puml
+title Pedido de Estudio Horizonte · secuencia UML 2.5
+hide footbox
+autonumber
+skinparam dpi 130
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+actor "Arquitecta" as arq
+boundary "Chat" as vista
+control "Agente" as ctrl
+participant "Documentar" as procDoc <<proceso>>
+entity "Catálogo" as catalogo
+participant "Revisar" as procRev <<proceso>>
+entity "Ficha" as ficha
+
+arq -> vista : pide la ficha
+activate vista
+vista -> ctrl : entrega el pedido
+activate ctrl
+ctrl -> ctrl : lee las rules
+ctrl -> procDoc : dispara
+activate procDoc
+procDoc -> procDoc : sigue la skill
+procDoc -> catalogo : buscar_sistema("pagos")
+activate catalogo
+catalogo --> procDoc : dueño y propósito
+deactivate catalogo
+procDoc -> ficha : escribe el borrador
+activate ficha
+ficha --> procDoc : archivo guardado
+deactivate ficha
+procDoc --> ctrl : borrador listo
+deactivate procDoc
+ctrl -> procRev : encarga la revisión
+activate procRev
+procRev -> ficha : lee el borrador
+activate ficha
+ficha --> procRev : contenido
+deactivate ficha
+procRev --> ctrl : hallazgos
+deactivate procRev
+ctrl --> vista : entrega el borrador
+deactivate ctrl
+vista --> arq : muestra para revisión humana
+deactivate vista
+
+legend bottom
+  Vista: círculo con barra. Controlador: círculo con flecha.
+  Entidad: círculo con línea inferior. Proceso: «proceso».
+endlegend
+@enduml
