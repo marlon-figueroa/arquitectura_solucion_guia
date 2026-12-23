@@ -17,6 +17,6 @@
     "pdf:skills-rules-agentes-mcp": "bash scripts/build-skills-rules-agentes-mcp-pdf.sh"
   },
   "devDependencies": {
-    "puppeteer-core": "^24.15.0"
+    "puppeteer-core": "^26.3.0"
   }
 }
