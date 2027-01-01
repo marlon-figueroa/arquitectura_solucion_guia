@@ -19,7 +19,6 @@
     "pdf:rust": "bash scripts/build-rust-pdf.sh"
   },
   "devDependencies": {
-    "@mermaid-js/mermaid-cli": "^11.6.0",
-    "puppeteer-core": "^24.15.0"
+    "puppeteer-core": "^26.3.0"
   }
 }
