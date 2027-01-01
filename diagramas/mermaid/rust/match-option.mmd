@@ -1,0 +1,8 @@
+flowchart TB
+  inicio((Inicio)) --> leer(Obtener Option o Result)
+  leer --> match{Hay valor util}
+  match -->|si| usar(Usar el valor)
+  match -->|no| vacio(Tratar None o Err)
+  usar --> juntar(Reunir el resultado del match)
+  vacio --> juntar
+  juntar --> fin(((Fin)))

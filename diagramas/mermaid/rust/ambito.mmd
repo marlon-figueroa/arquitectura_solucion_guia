@@ -1,0 +1,5 @@
+flowchart TB
+  inicio((Inicio)) --> crear(Crear el valor en su ambito)
+  crear --> usar(Usar el valor)
+  usar --> drop(Liberar el valor al terminar el ambito)
+  drop --> fin(((Fin)))

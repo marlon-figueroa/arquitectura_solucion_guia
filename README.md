@@ -38,6 +38,34 @@ bash scripts/build-servicio-linux-pdf.sh
 
 Hacen falta Pandoc, Google Chrome y `puppeteer-core`. No hace falta Java ni Graphviz.
 
+## Bash
+
+Guía para programar en Bash: fundamentos, control, operación de archivos, mantenimiento, instalación, seguridad local y monitoreo. Incluye diagramas Mermaid en blanco y negro y 50 prácticas de laboratorio con solución.
+
+- Fuente: [docs/bash.md](docs/bash.md)
+- PDF: [docs/bash.pdf](docs/bash.pdf)
+- Diagramas: `diagramas/export/bash-*.svg`, a partir de `diagramas/mermaid/bash/`
+
+```bash
+bash scripts/build-bash-pdf.sh
+```
+
+Hacen falta Pandoc, Google Chrome, Node, `puppeteer-core` y `@mermaid-js/mermaid-cli`. El script instala las dependencias de Node si faltan.
+
+## Rust
+
+Guía para programar en Rust: fundamentos, ownership, tipos, errores, concurrencia y un laboratorio de 50 prácticas. Incluye diagramas Mermaid en blanco y negro y soluciones de cada práctica.
+
+- Fuente: [docs/rust.md](docs/rust.md)
+- PDF: [docs/rust.pdf](docs/rust.pdf)
+- Diagramas: `diagramas/export/rust-*.svg`, a partir de `diagramas/mermaid/rust/`
+
+```bash
+bash scripts/build-rust-pdf.sh
+```
+
+Hacen falta Pandoc, Google Chrome, Node, `puppeteer-core` y `@mermaid-js/mermaid-cli`. El script instala las dependencias de Node si faltan. Para ejecutar las prácticas hace falta Rust estable y Cargo.
+
 ## NGINX en Linux
 
 Guía de uso, configuración, mantenimiento, monitoreo y buenas prácticas de NGINX open source en Linux con systemd.

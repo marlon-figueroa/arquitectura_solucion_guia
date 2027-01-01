@@ -1,0 +1,11 @@
+flowchart TB
+  inicio((Inicio)) --> ciclo(Continuar cargo check del crate de laboratorio)
+  ciclo --> fuente(Revisar src/main.rs)
+  fuente --> check(Ejecutar cargo check)
+  check --> ok{Compila}
+  ok -->|si| build(Ejecutar cargo build)
+  ok -->|no| error(Leer el error del compilador)
+  build --> bin(Obtener el binario en target)
+  error --> corregir(Corregir el codigo fuente)
+  corregir --> ciclo
+  bin --> fin(((Fin)))

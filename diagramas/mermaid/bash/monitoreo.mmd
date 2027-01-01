@@ -1,0 +1,10 @@
+flowchart TB
+  inicio((Inicio)) --> ciclo(Continuar el ciclo de monitoreo de CPU, memoria y disco del sistema)
+  ciclo --> muestra(Tomar muestra)
+  muestra --> cpu(Leer CPU memoria y disco)
+  cpu --> umbral{Supera umbral}
+  umbral -->|si| alerta(Anotar alerta)
+  umbral -->|no| normal(Anotar estado normal)
+  alerta --> espera(Esperar el intervalo y preparar la siguiente muestra)
+  normal --> espera
+  espera --> ciclo

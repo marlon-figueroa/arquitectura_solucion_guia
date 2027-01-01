@@ -1,0 +1,11 @@
+flowchart TB
+  inicio((Inicio)) --> origen(Comprobar directorio origen)
+  origen --> existe{Existe y se puede leer}
+  existe -->|si| dest(Crear destino con fecha)
+  dest --> copia(Copiar con rsync o tar)
+  copia --> suma(Calcular checksum)
+  suma --> rota(Rotar copias antiguas)
+  existe -->|no| fallo(Salir con error)
+  rota --> informe(Escribir el informe del backup)
+  fallo --> informe
+  informe --> fin(((Fin)))

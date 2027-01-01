@@ -1,0 +1,13 @@
+flowchart TB
+  inicio((Inicio)) --> args(Leer argumentos)
+  args --> getopts(Procesar con getopts)
+  getopts --> flags(Guardar flags y valores)
+  flags --> shift(Desplazar con shift)
+  shift --> pos(Tomar argumentos posicionales)
+  pos --> main(Llamar a main)
+  main --> uso{Falta un dato}
+  uso -->|si| ayuda(Mostrar funcion uso)
+  uso -->|no| trabajo(Ejecutar trabajo)
+  ayuda --> cierre(Terminar el script)
+  trabajo --> cierre
+  cierre --> fin(((Fin)))

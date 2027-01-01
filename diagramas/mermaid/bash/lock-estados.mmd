@@ -1,0 +1,8 @@
+stateDiagram-v2
+  direction LR
+  [*] --> Libre
+  Libre --> Bloqueado: mkdir
+  Bloqueado --> Trabajando: obtenido
+  Bloqueado --> Rechazado: ocupado
+  Trabajando --> Libre: trap
+  Rechazado --> [*]

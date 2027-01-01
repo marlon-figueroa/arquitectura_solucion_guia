@@ -1,0 +1,13 @@
+flowchart TB
+  inicio((Inicio)) --> ruta(Tomar archivo o directorio)
+  ruta --> tipo{Tipo de ruta}
+  tipo -->|archivo| bitsA(Leer bits de archivo)
+  tipo -->|directorio| bitsD(Leer bits de directorio)
+  bitsA --> reunir(Reunir los bits leidos de la ruta)
+  bitsD --> reunir
+  reunir --> mundo{Escritura para todos}
+  mundo -->|si| riesgo(Marcar como riesgo)
+  mundo -->|no| ok(Permiso aceptable)
+  riesgo --> informe(Escribir el informe de auditoria)
+  ok --> informe
+  informe --> fin(((Fin)))

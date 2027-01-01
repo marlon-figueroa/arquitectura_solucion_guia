@@ -1,0 +1,10 @@
+flowchart TB
+  inicio((Inicio)) --> valor(Crear un valor con dueno)
+  valor --> uso{Como se usa}
+  uso -->|move| mover(Transferir el dueno)
+  uso -->|prestamo| prestar(Prestar una referencia)
+  uso -->|clone| clonar(Clonar el valor)
+  mover --> juntar(Reunir el resultado del uso del valor en el programa)
+  prestar --> juntar
+  clonar --> juntar
+  juntar --> fin(((Fin)))

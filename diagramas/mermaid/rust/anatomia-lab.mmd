@@ -1,0 +1,9 @@
+flowchart TB
+  inicio((Inicio)) --> args(Leer argumentos)
+  args --> validar{Argumentos validos}
+  validar -->|si| trabajo(Ejecutar el trabajo del laboratorio)
+  validar -->|no| uso(Mostrar el uso por stderr)
+  trabajo --> informe(Escribir el informe)
+  uso --> codigo(Devolver el codigo de salida)
+  informe --> codigo
+  codigo --> fin(((Fin)))

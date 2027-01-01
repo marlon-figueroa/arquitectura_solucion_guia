@@ -1,0 +1,10 @@
+flowchart TB
+  inicio((Inicio)) --> crear(Crear el canal mpsc)
+  crear --> enviar(Enviar desde el hilo productor)
+  enviar --> ciclo(Continuar la recepcion de mensajes del canal)
+  ciclo --> recibir(Recibir en el hilo principal)
+  recibir --> hay{Llego un mensaje}
+  hay -->|si| procesar(Procesar el mensaje)
+  hay -->|no| cerrar(Cerrar al terminar los envios)
+  procesar --> ciclo
+  cerrar --> fin(((Fin)))

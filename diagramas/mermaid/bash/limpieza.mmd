@@ -1,0 +1,13 @@
+flowchart TB
+  inicio((Inicio)) --> dir(Definir directorio)
+  dir --> listar(Listar con find)
+  listar --> filtro{Es candidato}
+  filtro -->|si| dry{Modo dry-run}
+  filtro -->|no| omitir(Omitir)
+  dry -->|si| mostrar(Mostrar la accion)
+  dry -->|no| papelera(Mover a papelera)
+  mostrar --> juntar(Reunir el resultado de mostrar, papelera u omitir)
+  papelera --> juntar
+  omitir --> juntar
+  juntar --> log(Anotar en el log)
+  log --> fin(((Fin)))

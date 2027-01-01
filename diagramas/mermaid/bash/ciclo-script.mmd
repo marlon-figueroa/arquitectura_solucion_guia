@@ -1,0 +1,10 @@
+flowchart TB
+  inicio((Inicio)) --> opts(Leer opciones)
+  opts --> validar{Argumentos validos}
+  validar -->|si| lock(Tomar lock si aplica)
+  lock --> trabajo(Trabajo principal)
+  validar -->|no| error(Mensaje a stderr)
+  trabajo --> limpia(Ejecutar trap EXIT y limpiar el entorno)
+  error --> limpia
+  limpia --> codigo(Codigo de salida)
+  codigo --> fin(((Fin)))

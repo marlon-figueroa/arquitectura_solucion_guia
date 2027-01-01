@@ -1,0 +1,9 @@
+flowchart TB
+  inicio((Inicio)) --> ruta(Tomar la ruta del laboratorio)
+  ruta --> abrir(Abrir el archivo)
+  abrir --> existe{Se puede leer}
+  existe -->|si| leer(Leer el contenido)
+  existe -->|no| fallo(Devolver el error de lectura)
+  leer --> informe(Escribir el informe)
+  fallo --> informe
+  informe --> fin(((Fin)))

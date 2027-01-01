@@ -1,0 +1,8 @@
+stateDiagram-v2
+  direction LR
+  [*] --> Libre
+  Libre --> Intentando: lock
+  Intentando --> EnUso: obtenido
+  Intentando --> Esperando: ocupado
+  Esperando --> EnUso: disponible
+  EnUso --> Libre: drop del guard

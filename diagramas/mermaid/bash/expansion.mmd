@@ -1,0 +1,11 @@
+flowchart TB
+  inicio((Inicio)) --> linea(Leer linea del script)
+  linea --> partir(Partir en palabras)
+  partir --> llaves(Expandir llaves)
+  llaves --> tilde(Expandir tilde)
+  tilde --> vars(Expandir variables y comandos)
+  vars --> arit(Expandir aritmetica)
+  arit --> split(Partir palabras)
+  split --> glob(Aplicar globbing)
+  glob --> cmd(Ejecutar el comando)
+  cmd --> fin(((Fin)))

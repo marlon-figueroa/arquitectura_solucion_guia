@@ -1,0 +1,8 @@
+flowchart TB
+  inicio((Inicio)) --> falta{Faltan dependencias}
+  falta -->|si| gestor(Detectar apt o dnf)
+  gestor --> instala(Instalar solo lo ausente)
+  falta -->|no| copia(Copiar el binario y la configuracion)
+  instala --> copia
+  copia --> verifica(Verificar version)
+  verifica --> fin(((Fin)))

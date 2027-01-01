@@ -1,0 +1,8 @@
+flowchart TB
+  inicio((Inicio)) --> llamar(Llamar a una funcion que devuelve Result)
+  llamar --> ok{La llamada tuvo exito}
+  ok -->|si| seguir(Continuar con el valor)
+  ok -->|no| propaga(Devolver el error con ?)
+  seguir --> juntar(Reunir el resultado de la funcion)
+  propaga --> juntar
+  juntar --> fin(((Fin)))

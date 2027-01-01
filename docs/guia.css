@@ -204,6 +204,184 @@ body.doc-laravel-pulse pre.text {
   margin: 0.4em 0 0.7em;
 }
 
+@page bash {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "Bash · fundamentos y scripting";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-bash {
+  page: bash;
+}
+
+body.doc-bash pre,
+body.doc-bash pre code,
+body.doc-bash pre code span {
+  font-family: Courier, "Courier New", monospace;
+  font-size: 7pt;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+body.doc-bash div.sourceCode,
+body.doc-bash pre.text {
+  margin: 0.4em 0 0.7em;
+}
+
+body.doc-bash #TOC::before {
+  margin-bottom: 3mm;
+}
+
+body.doc-bash #TOC > ul > li > ul > li {
+  padding: 0.55mm 0 0.4mm;
+}
+
+body.doc-bash #TOC > ul > li > ul > li > a {
+  font-size: 10.5pt;
+}
+
+body.doc-bash #TOC li li li {
+  padding: 0.05mm 0 0.05mm 6mm;
+}
+
+@page bash-apaisada {
+  size: A4 landscape;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "Bash · fundamentos y scripting";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-bash figure.apaisada {
+  page: bash-apaisada;
+}
+
+body.doc-bash figure.apaisada img {
+  max-width: 70%;
+  max-height: 113mm;
+}
+
+body.doc-bash figure img {
+  background: #ffffff;
+  max-width: 70%;
+  max-height: 154mm;
+}
+
+@page rust {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "Rust · programación y ownership";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-rust {
+  page: rust;
+}
+
+body.doc-rust pre,
+body.doc-rust pre code,
+body.doc-rust pre code span {
+  font-family: Courier, "Courier New", monospace;
+  font-size: 7pt;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+body.doc-rust div.sourceCode,
+body.doc-rust pre.text {
+  margin: 0.4em 0 0.7em;
+}
+
+body.doc-rust #TOC::before {
+  margin-bottom: 3mm;
+}
+
+body.doc-rust #TOC > ul > li > ul > li {
+  padding: 0.55mm 0 0.4mm;
+}
+
+body.doc-rust #TOC > ul > li > ul > li > a {
+  font-size: 10.5pt;
+}
+
+body.doc-rust #TOC li li li {
+  padding: 0.05mm 0 0.05mm 6mm;
+}
+
+@page rust-apaisada {
+  size: A4 landscape;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "Rust · programación y ownership";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-rust figure.apaisada {
+  page: rust-apaisada;
+}
+
+body.doc-rust figure.apaisada img {
+  max-width: 49%;
+  max-height: 79mm;
+}
+
+body.doc-rust figure img {
+  background: #ffffff;
+  max-width: 49%;
+  max-height: 108mm;
+}
+
+body.doc-rust figure img[aria-label*="Mutex"] {
+  max-width: 78%;
+  max-height: 48mm;
+}
+
+body.doc-rust h3 + table td:first-child,
+body.doc-rust h3 + table th:first-child {
+  width: 34mm;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
 @page migracion-medallon {
   size: A4 portrait;
   margin: 14mm 12mm 16mm 12mm;
