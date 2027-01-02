@@ -21,17 +21,16 @@
     "ast_empty": true
   },
   "docs/guia.css": {
-    "mtime": 1798784642.8480537,
-    "seen": 1798786014.5555809,
-    "ast_hash": "79b4f083c5336a2f64634e4081f605ae",
-    "semantic_hash": "79b4f083c5336a2f64634e4081f605ae",
-    "ast_empty": true
+    "mtime": 1798855002.2355225,
+    "seen": 1798855026.661697,
+    "ast_hash": "8a677991005dea526e37fc0c05123890",
+    "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1798784830.4594748,
-    "seen": 1798786014.555582,
-    "ast_hash": "a8e652207213354e312b9c32aba90740",
-    "semantic_hash": "a8e652207213354e312b9c32aba90740"
+    "mtime": 1798851637.893312,
+    "seen": 1798851822.0370848,
+    "ast_hash": "b77d22fabf1dc24833576698ebb39bbc",
+    "semantic_hash": ""
   },
   "scripts/build-arquitectura-4-mas-1-pdf.sh": {
     "mtime": 1797808302.1692083,
@@ -152,6 +151,678 @@
     "seen": 1798786014.555937,
     "ast_hash": "52a84690e2509e71b28d33c7b3941cb7",
     "semantic_hash": "52a84690e2509e71b28d33c7b3941cb7"
+  },
+  "scripts/build-togaf-pdf.sh": {
+    "mtime": 1798854923.3032718,
+    "seen": 1798855026.661708,
+    "ast_hash": "2a451899b28aec156ce59134b8af4a20",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/generar-pdf-guia/SKILL.md": {
+    "mtime": 1797737972.3702202,
+    "seen": 1798851822.037098,
+    "ast_hash": "0ac5b527b5d6b6ffa682f32d39af4632",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/generar-pdf-guia/reference.md": {
+    "mtime": 1797737977.1376827,
+    "seen": 1798851822.0370991,
+    "ast_hash": "0bf1a172b96f9a45ace958357f5900d7",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1798854927.06398,
+    "seen": 1798855026.661712,
+    "ast_hash": "68803b18cb00a80d3dd8469b2687d238",
+    "semantic_hash": ""
+  },
+  "docs/arquitectura-4-mas-1.html": {
+    "mtime": 1797809560.7734468,
+    "seen": 1798851822.0371,
+    "ast_hash": "b458b8a6dbcea93a55980c38c4e1232b",
+    "semantic_hash": ""
+  },
+  "docs/arquitectura-4-mas-1.md": {
+    "mtime": 1797808751.1009698,
+    "seen": 1798851822.0371,
+    "ast_hash": "d99664876513d93fb136b03ef05ccacb",
+    "semantic_hash": ""
+  },
+  "docs/bash.html": {
+    "mtime": 1798781638.4717405,
+    "seen": 1798851822.0371,
+    "ast_hash": "a6ce62e55ddd9c6b3aa7611fd9b0a6e5",
+    "semantic_hash": ""
+  },
+  "docs/bash.md": {
+    "mtime": 1798780797.9331644,
+    "seen": 1798851822.037101,
+    "ast_hash": "c24ab79bb6949ce3714716c809b18145",
+    "semantic_hash": ""
+  },
+  "docs/gemma4-e4b-it-qat.html": {
+    "mtime": 1797805220.9330344,
+    "seen": 1798851822.037101,
+    "ast_hash": "99330c47d56b24c1be3d06900f368038",
+    "semantic_hash": ""
+  },
+  "docs/gemma4-e4b-it-qat.md": {
+    "mtime": 1797805216.9471762,
+    "seen": 1798851822.037102,
+    "ast_hash": "1e43717dba992ba3b76049dc9a1a151f",
+    "semantic_hash": ""
+  },
+  "docs/graphify.html": {
+    "mtime": 1798784858.2978032,
+    "seen": 1798851822.037102,
+    "ast_hash": "5aacb2812875dba25ff277bc27a76dc9",
+    "semantic_hash": ""
+  },
+  "docs/graphify.md": {
+    "mtime": 1798784823.965663,
+    "seen": 1798851822.037102,
+    "ast_hash": "2b8269d3461ce606e338310122eaf689",
+    "semantic_hash": ""
+  },
+  "docs/guia-arquitectura-banca-digital.md": {
+    "mtime": 1797021362.7014441,
+    "seen": 1798851822.0371032,
+    "ast_hash": "95538b98be9727858afaf7dccfba9369",
+    "semantic_hash": ""
+  },
+  "docs/laravel-pulse.html": {
+    "mtime": 1797805864.353576,
+    "seen": 1798851822.0371032,
+    "ast_hash": "7e60a1d80b4f65aad770941411e4ec5f",
+    "semantic_hash": ""
+  },
+  "docs/laravel-pulse.md": {
+    "mtime": 1797805858.9308426,
+    "seen": 1798851822.0371041,
+    "ast_hash": "5b25424cbce9170893208ed600084aa9",
+    "semantic_hash": ""
+  },
+  "docs/migracion-datos-medallon-adf.html": {
+    "mtime": 1797462412.320924,
+    "seen": 1798851822.0371041,
+    "ast_hash": "9f16378e76382212f38603f24b3c239a",
+    "semantic_hash": ""
+  },
+  "docs/migracion-datos-medallon-adf.md": {
+    "mtime": 1797396310.4104524,
+    "seen": 1798851822.0371048,
+    "ast_hash": "c2050d920cad572abcf5019516027686",
+    "semantic_hash": ""
+  },
+  "docs/modelado-datos-er-normalizacion.html": {
+    "mtime": 1797806266.8331943,
+    "seen": 1798851822.0371048,
+    "ast_hash": "365cc8354fa4ab81660aee5268a34517",
+    "semantic_hash": ""
+  },
+  "docs/modelado-datos-er-normalizacion.md": {
+    "mtime": 1797806261.3780968,
+    "seen": 1798851822.037106,
+    "ast_hash": "54d07e63ac171eb7f1a41dcb53782b36",
+    "semantic_hash": ""
+  },
+  "docs/nginx-linux.html": {
+    "mtime": 1797462409.579282,
+    "seen": 1798851822.037106,
+    "ast_hash": "2941f374842f58fb586c6a90053d4be6",
+    "semantic_hash": ""
+  },
+  "docs/nginx-linux.md": {
+    "mtime": 1797177883.1619663,
+    "seen": 1798851822.037106,
+    "ast_hash": "8f6e355fc54fbe6fec59ed3bc9e60deb",
+    "semantic_hash": ""
+  },
+  "docs/olap-warehouse-lake.html": {
+    "mtime": 1797807793.4964333,
+    "seen": 1798851822.037107,
+    "ast_hash": "98703166a60dabe0e61fbd9945614832",
+    "semantic_hash": ""
+  },
+  "docs/olap-warehouse-lake.md": {
+    "mtime": 1797807754.4311657,
+    "seen": 1798851822.037107,
+    "ast_hash": "93a7c99f3e31c7a854ccb42076182254",
+    "semantic_hash": ""
+  },
+  "docs/ollama-vscode.html": {
+    "mtime": 1797462220.2873487,
+    "seen": 1798851822.037108,
+    "ast_hash": "29d58e36e6209ac86dc1909e87216587",
+    "semantic_hash": ""
+  },
+  "docs/ollama-vscode.md": {
+    "mtime": 1797398751.1370196,
+    "seen": 1798851822.037108,
+    "ast_hash": "59ba45b4b19f61a5db1e62f839addd0c",
+    "semantic_hash": ""
+  },
+  "docs/qwen3.5-9b.html": {
+    "mtime": 1797738325.6205435,
+    "seen": 1798851822.037108,
+    "ast_hash": "e6dd5dfa6d8bd6ddf080adefdfbd6ef0",
+    "semantic_hash": ""
+  },
+  "docs/qwen3.5-9b.md": {
+    "mtime": 1797738316.9453518,
+    "seen": 1798851822.037109,
+    "ast_hash": "e85ec7aac92b7fb9b796f0f0366db63f",
+    "semantic_hash": ""
+  },
+  "docs/rust.html": {
+    "mtime": 1798783469.838354,
+    "seen": 1798851822.037109,
+    "ast_hash": "27e7d2c61bae0104eba6afed893d534d",
+    "semantic_hash": ""
+  },
+  "docs/rust.md": {
+    "mtime": 1798783455.3201942,
+    "seen": 1798851822.03711,
+    "ast_hash": "0046109a3bbe999ce10ad97c93f7bd76",
+    "semantic_hash": ""
+  },
+  "docs/servicio-linux.html": {
+    "mtime": 1797462411.0476487,
+    "seen": 1798851822.03711,
+    "ast_hash": "afc57b412c2dc664b6be4058885d5f42",
+    "semantic_hash": ""
+  },
+  "docs/servicio-linux.md": {
+    "mtime": 1797176967.3630948,
+    "seen": 1798851822.03711,
+    "ast_hash": "ef2079b2a9d8157fa7d27bb53cf1e8ab",
+    "semantic_hash": ""
+  },
+  "docs/skills-rules-agentes-mcp.html": {
+    "mtime": 1797812828.8129745,
+    "seen": 1798851822.037111,
+    "ast_hash": "a32b35673508820241d434e965a1c98f",
+    "semantic_hash": ""
+  },
+  "docs/skills-rules-agentes-mcp.md": {
+    "mtime": 1797811922.6370547,
+    "seen": 1798851822.037111,
+    "ast_hash": "a32d66eb8a0e60b27ab63901777ba2c4",
+    "semantic_hash": ""
+  },
+  "docs/togaf.html": {
+    "mtime": 1798855335.0029626,
+    "seen": 1798855358.506012,
+    "ast_hash": "d81860c23dc52cd2924f742011d752df",
+    "semantic_hash": ""
+  },
+  "docs/togaf.md": {
+    "mtime": 1798855331.6536548,
+    "seen": 1798855358.506012,
+    "ast_hash": "c8fa6f07ac18e1bc9ef185a1927e2954",
+    "semantic_hash": ""
+  },
+  "docs/arquitectura-4-mas-1.pdf": {
+    "mtime": 1797809561.7450016,
+    "seen": 1798851822.037112,
+    "ast_hash": "980281d9da82e6b1fda46478ec8cadaf",
+    "semantic_hash": ""
+  },
+  "docs/bash.pdf": {
+    "mtime": 1798781640.023598,
+    "seen": 1798851822.0371132,
+    "ast_hash": "981923cc49123b61b048c6951fd70039",
+    "semantic_hash": ""
+  },
+  "docs/gemma4-e4b-it-qat.pdf": {
+    "mtime": 1797805221.8503525,
+    "seen": 1798851822.0371132,
+    "ast_hash": "6abbbfede9c185a17f1954148ab666ea",
+    "semantic_hash": ""
+  },
+  "docs/graphify.pdf": {
+    "mtime": 1798784859.1572626,
+    "seen": 1798851822.0371141,
+    "ast_hash": "99d128c1ce09f65a22fd505fa5d8af30",
+    "semantic_hash": ""
+  },
+  "docs/guia-arquitectura-banca-digital.pdf": {
+    "mtime": 1797462414.7259119,
+    "seen": 1798851822.0371141,
+    "ast_hash": "6a1317171342f7076eabe95731b5b859",
+    "semantic_hash": ""
+  },
+  "docs/laravel-pulse.pdf": {
+    "mtime": 1797805865.2958298,
+    "seen": 1798851822.0371141,
+    "ast_hash": "2a64c99d8e65988e12ae05fe235edd18",
+    "semantic_hash": ""
+  },
+  "docs/migracion-datos-medallon-adf.pdf": {
+    "mtime": 1797462413.0406792,
+    "seen": 1798851822.0371149,
+    "ast_hash": "9a607fa8340c9337030342329eb34552",
+    "semantic_hash": ""
+  },
+  "docs/modelado-datos-er-normalizacion.pdf": {
+    "mtime": 1797806267.673602,
+    "seen": 1798851822.0371149,
+    "ast_hash": "94d40cd57b5421f2a9a582162d63d1be",
+    "semantic_hash": ""
+  },
+  "docs/nginx-linux.pdf": {
+    "mtime": 1797462410.7312489,
+    "seen": 1798851822.0371158,
+    "ast_hash": "4146249504f87beb4dff649b58178a17",
+    "semantic_hash": ""
+  },
+  "docs/olap-warehouse-lake.pdf": {
+    "mtime": 1797807794.2594092,
+    "seen": 1798851822.0371158,
+    "ast_hash": "d11aedaca6bfdf57e244a0ab98c58b3d",
+    "semantic_hash": ""
+  },
+  "docs/ollama-vscode.pdf": {
+    "mtime": 1797462221.1589217,
+    "seen": 1798851822.0371158,
+    "ast_hash": "e2c0cc4884d6855d1c7cf822cdeb7d6d",
+    "semantic_hash": ""
+  },
+  "docs/qwen3.5-9b.pdf": {
+    "mtime": 1797738326.6563683,
+    "seen": 1798851822.037117,
+    "ast_hash": "3f6445c88dc1c6bdabc6a8f2d4d2ec1f",
+    "semantic_hash": ""
+  },
+  "docs/rust.pdf": {
+    "mtime": 1798783471.099018,
+    "seen": 1798851822.037117,
+    "ast_hash": "1fe942f881d85bab5e918bbdff41d332",
+    "semantic_hash": ""
+  },
+  "docs/servicio-linux.pdf": {
+    "mtime": 1797462411.810412,
+    "seen": 1798851822.037118,
+    "ast_hash": "2f748d26c8b9085fe6fa722def5876c0",
+    "semantic_hash": ""
+  },
+  "docs/skills-rules-agentes-mcp.pdf": {
+    "mtime": 1797812829.814161,
+    "seen": 1798851822.037118,
+    "ast_hash": "3eabb0a0605953e92b798579417739d9",
+    "semantic_hash": ""
+  },
+  "docs/togaf.pdf": {
+    "mtime": 1798855336.7405818,
+    "seen": 1798855358.50602,
+    "ast_hash": "ec604e16fd656eb4d4eb28551ad07178",
+    "semantic_hash": ""
+  },
+  "diagramas/export/agente-capas.svg": {
+    "mtime": 1797812828.0789526,
+    "seen": 1798851822.037119,
+    "ast_hash": "cb6da016aeac57129203a29070da67cd",
+    "semantic_hash": ""
+  },
+  "diagramas/export/agente-secuencia.svg": {
+    "mtime": 1797812828.1208043,
+    "seen": 1798851822.037119,
+    "ast_hash": "ce8d597639e708071ab52ff195436342",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bajo-nivel.svg": {
+    "mtime": 1797462410.1166508,
+    "seen": 1798851822.03712,
+    "ast_hash": "69d14a534ed17481402628bb827dc8e6",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bash-backup.svg": {
+    "mtime": 1798781631.244315,
+    "seen": 1798851822.03712,
+    "ast_hash": "a9481940f55ebf65fdca2dacaf079d29",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bash-ciclo-script.svg": {
+    "mtime": 1798781631.9767766,
+    "seen": 1798851822.03712,
+    "ast_hash": "4937e9b104c9e2ac48ada3f180492924",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bash-expansion.svg": {
+    "mtime": 1798781632.6925716,
+    "seen": 1798851822.037121,
+    "ast_hash": "fa9bbfa7bd31a23b913007fa1c44eb1f",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bash-getopts-main.svg": {
+    "mtime": 1798781633.3665705,
+    "seen": 1798851822.037121,
+    "ast_hash": "758f4aa0cc09ac45ce747d9e5086d03c",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bash-instalacion.svg": {
+    "mtime": 1798781634.057546,
+    "seen": 1798851822.037122,
+    "ast_hash": "8b6a6dc102bff64868c9a3a21907f5ea",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bash-limpieza.svg": {
+    "mtime": 1798781634.7501044,
+    "seen": 1798851822.037122,
+    "ast_hash": "56c740be082e89a9b4eb4bc0ed0fb59c",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bash-lock-estados.svg": {
+    "mtime": 1798781635.4839723,
+    "seen": 1798851822.037123,
+    "ast_hash": "1ba690fc5b1cccf84154f147c1f00128",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bash-mapa-practicas.svg": {
+    "mtime": 1798781636.2504327,
+    "seen": 1798851822.037123,
+    "ast_hash": "661128a327b63bee8a9347e79ca199e4",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bash-monitoreo.svg": {
+    "mtime": 1798781637.8897982,
+    "seen": 1798851822.0371242,
+    "ast_hash": "f107abbf02a19c37c381a60cdcac74f1",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bash-permisos.svg": {
+    "mtime": 1798781637.7319014,
+    "seen": 1798851822.0371242,
+    "ast_hash": "9aa11476fca033b544a8bc010d9ded22",
+    "semantic_hash": ""
+  },
+  "diagramas/export/casos-de-uso.svg": {
+    "mtime": 1797462410.0065372,
+    "seen": 1798851822.0371242,
+    "ast_hash": "b094ff12d50310d4987ae8c813dcb97e",
+    "semantic_hash": ""
+  },
+  "diagramas/export/clases.svg": {
+    "mtime": 1797462410.337022,
+    "seen": 1798851822.037125,
+    "ast_hash": "316f99d9321c51e8ae6b9ebe8923656c",
+    "semantic_hash": ""
+  },
+  "diagramas/export/componentes.svg": {
+    "mtime": 1797462410.0566049,
+    "seen": 1798851822.037125,
+    "ast_hash": "dde66b90deec0c4ad5e62d874e3f68e0",
+    "semantic_hash": ""
+  },
+  "diagramas/export/contexto.svg": {
+    "mtime": 1797462409.932887,
+    "seen": 1798851822.0371258,
+    "ast_hash": "327bf259e35f9379f1bb380975445436",
+    "semantic_hash": ""
+  },
+  "diagramas/export/cuatro-mas-uno-desarrollo.svg": {
+    "mtime": 1797809559.9293332,
+    "seen": 1798851822.0371258,
+    "ast_hash": "01f97947aa1c53d9cf99f7b40a720f76",
+    "semantic_hash": ""
+  },
+  "diagramas/export/cuatro-mas-uno-escenarios.svg": {
+    "mtime": 1797809559.7873275,
+    "seen": 1798851822.0371258,
+    "ast_hash": "54d0f20a886bcc874da86b83df0e8c98",
+    "semantic_hash": ""
+  },
+  "diagramas/export/cuatro-mas-uno-fisica.svg": {
+    "mtime": 1797809559.970298,
+    "seen": 1798851822.037127,
+    "ast_hash": "68c3bad4c97b92c8dd2fdab3fab1bb45",
+    "semantic_hash": ""
+  },
+  "diagramas/export/cuatro-mas-uno-logica.svg": {
+    "mtime": 1797809559.8473854,
+    "seen": 1798851822.037127,
+    "ast_hash": "80fd94c23f0f253e7f41b4265ce15b70",
+    "semantic_hash": ""
+  },
+  "diagramas/export/cuatro-mas-uno-proceso.svg": {
+    "mtime": 1797809559.8864965,
+    "seen": 1798851822.037128,
+    "ast_hash": "8c4f85804511d23ac501ca644c56e45e",
+    "semantic_hash": ""
+  },
+  "diagramas/export/cuatro-mas-uno-secuencia.svg": {
+    "mtime": 1797809560.0012813,
+    "seen": 1798851822.037128,
+    "ast_hash": "b75583b1a9e6303ae3f246d11b88522d",
+    "semantic_hash": ""
+  },
+  "diagramas/export/cuatro-mas-uno.svg": {
+    "mtime": 1797809559.7154922,
+    "seen": 1798851822.037129,
+    "ast_hash": "1c635da43953873e81902a2f2af96b68",
+    "semantic_hash": ""
+  },
+  "diagramas/export/despliegue.svg": {
+    "mtime": 1797462410.3941748,
+    "seen": 1798851822.037129,
+    "ast_hash": "2b181ac0cec0afffc2bae7c35b1afbdd",
+    "semantic_hash": ""
+  },
+  "diagramas/export/er-pedidos-conceptual.svg": {
+    "mtime": 1797806266.4906547,
+    "seen": 1798851822.037129,
+    "ast_hash": "c01e221502ba21b34d5b9b099a124d37",
+    "semantic_hash": ""
+  },
+  "diagramas/export/er-pedidos-logico.svg": {
+    "mtime": 1797806266.553832,
+    "seen": 1798851822.0371299,
+    "ast_hash": "0b29c726eafaea9aa6ef42f1a3af0238",
+    "semantic_hash": ""
+  },
+  "diagramas/export/estados.svg": {
+    "mtime": 1797462410.498934,
+    "seen": 1798851822.0371299,
+    "ast_hash": "6f35f4a1be6b4eef9fe87c41090cdd34",
+    "semantic_hash": ""
+  },
+  "diagramas/export/graphify-consulta.svg": {
+    "mtime": 1798784857.6756854,
+    "seen": 1798851822.037131,
+    "ast_hash": "4d84c03c553edc396e09e50f461a3831",
+    "semantic_hash": ""
+  },
+  "diagramas/export/graphify-dos-caminos.svg": {
+    "mtime": 1798784857.6763654,
+    "seen": 1798851822.037131,
+    "ast_hash": "3cdac6037ed4b6a38845f2fefdce1425",
+    "semantic_hash": ""
+  },
+  "diagramas/export/graphify-instalacion.svg": {
+    "mtime": 1798784857.677173,
+    "seen": 1798851822.037131,
+    "ast_hash": "4b3d50544e18189692bbf0c8051f80c0",
+    "semantic_hash": ""
+  },
+  "diagramas/export/graphify-mantener.svg": {
+    "mtime": 1798784857.677847,
+    "seen": 1798851822.037132,
+    "ast_hash": "22da6f3723ccc188f079f1501fb25cab",
+    "semantic_hash": ""
+  },
+  "diagramas/export/graphify-mcp.svg": {
+    "mtime": 1798784857.6784549,
+    "seen": 1798851822.037132,
+    "ast_hash": "1ccd040501f69364c9138a7e13564a44",
+    "semantic_hash": ""
+  },
+  "diagramas/export/medallon-adf-sql.svg": {
+    "mtime": 1797396502.347936,
+    "seen": 1798851822.037133,
+    "ast_hash": "247b75560d5066b30c9e015fb07b3dea",
+    "semantic_hash": ""
+  },
+  "diagramas/export/multiagente.svg": {
+    "mtime": 1797462410.5401285,
+    "seen": 1798851822.037133,
+    "ast_hash": "1fbcc7bcf3b97b39abd77294f72d8c6a",
+    "semantic_hash": ""
+  },
+  "diagramas/export/olap-copo.svg": {
+    "mtime": 1797807793.0422368,
+    "seen": 1798851822.0371342,
+    "ast_hash": "f03899a998bfc96314e34ab640e20a2e",
+    "semantic_hash": ""
+  },
+  "diagramas/export/olap-estrella.svg": {
+    "mtime": 1797807792.9814894,
+    "seen": 1798851822.0371342,
+    "ast_hash": "93ef55118f9617a04cd95bbc41d30419",
+    "semantic_hash": ""
+  },
+  "diagramas/export/olap-flujo.svg": {
+    "mtime": 1797807792.9046712,
+    "seen": 1798851822.0371342,
+    "ast_hash": "479794de74d8d67214515e107e244b17",
+    "semantic_hash": ""
+  },
+  "diagramas/export/rust-ambito.svg": {
+    "mtime": 1798783469.253236,
+    "seen": 1798851822.0371351,
+    "ast_hash": "438a025fa15d26bcc2610a0107235d1f",
+    "semantic_hash": ""
+  },
+  "diagramas/export/rust-anatomia-lab.svg": {
+    "mtime": 1798783469.2540581,
+    "seen": 1798851822.0371351,
+    "ast_hash": "45750126cabf87335e6ace8673b0c141",
+    "semantic_hash": ""
+  },
+  "diagramas/export/rust-canal-hilos.svg": {
+    "mtime": 1798783469.2548165,
+    "seen": 1798851822.0371351,
+    "ast_hash": "2d1b9d80bbdfa16facaade7114ea7711",
+    "semantic_hash": ""
+  },
+  "diagramas/export/rust-cargo-compile.svg": {
+    "mtime": 1798783469.2556915,
+    "seen": 1798851822.0371358,
+    "ast_hash": "38c0f791f67d0b596d7cd97b480eb9cf",
+    "semantic_hash": ""
+  },
+  "diagramas/export/rust-errores-pregunta.svg": {
+    "mtime": 1798783469.2562475,
+    "seen": 1798851822.0371358,
+    "ast_hash": "e4964b4941e27ccc9cfecb24f69f5951",
+    "semantic_hash": ""
+  },
+  "diagramas/export/rust-lectura-archivo.svg": {
+    "mtime": 1798783469.2568927,
+    "seen": 1798851822.0371368,
+    "ast_hash": "1e97919ab118793d0ecdde390e4d5098",
+    "semantic_hash": ""
+  },
+  "diagramas/export/rust-mapa-practicas.svg": {
+    "mtime": 1798783469.2575347,
+    "seen": 1798851822.0371368,
+    "ast_hash": "15c7c95a215f588397d10016a6c015eb",
+    "semantic_hash": ""
+  },
+  "diagramas/export/rust-match-option.svg": {
+    "mtime": 1798783469.2579627,
+    "seen": 1798851822.037138,
+    "ast_hash": "0d5ed09c005988e036bad155a820af6f",
+    "semantic_hash": ""
+  },
+  "diagramas/export/rust-mutex-estados.svg": {
+    "mtime": 1798783469.2580466,
+    "seen": 1798851822.037138,
+    "ast_hash": "d4054575604f0a9f5b03ebdceab091e5",
+    "semantic_hash": ""
+  },
+  "diagramas/export/rust-ownership.svg": {
+    "mtime": 1798783469.2586877,
+    "seen": 1798851822.037138,
+    "ast_hash": "9e040ff859cc59e4637508151207819b",
+    "semantic_hash": ""
+  },
+  "diagramas/export/secuencia-interbancaria.svg": {
+    "mtime": 1797462410.4508407,
+    "seen": 1798851822.037139,
+    "ast_hash": "64cefeec771f0fd419ce0b88b18d2e11",
+    "semantic_hash": ""
+  },
+  "diagramas/export/secuencia-interna.svg": {
+    "mtime": 1797462410.4247258,
+    "seen": 1798851822.037139,
+    "ast_hash": "3a58cabe68e210ccd5cc1fc85b8835dd",
+    "semantic_hash": ""
+  },
+  "diagramas/export/togaf-adm.svg": {
+    "mtime": 1798855333.1668754,
+    "seen": 1798855358.506047,
+    "ast_hash": "dd4f2d84b6fb8992301097ad93e8e3a2",
+    "semantic_hash": ""
+  },
+  "diagramas/export/togaf-bdat.svg": {
+    "mtime": 1798855333.2098815,
+    "seen": 1798855358.506048,
+    "ast_hash": "cd928adb5a0001433349d7fadeb7a195",
+    "semantic_hash": ""
+  },
+  "diagramas/export/togaf-gap.svg": {
+    "mtime": 1798855333.2473805,
+    "seen": 1798855358.506049,
+    "ast_hash": "07f3a2ec234061bf228b07dbaea1cf26",
+    "semantic_hash": ""
+  },
+  "diagramas/export/togaf-hoja-ruta.svg": {
+    "mtime": 1798855333.2825806,
+    "seen": 1798855358.50605,
+    "ast_hash": "52cd1933d6e2d75f906a3ac637021f46",
+    "semantic_hash": ""
+  },
+  "diagramas/export/topologia-red-hibrida.png": {
+    "mtime": 1797462413.2074506,
+    "seen": 1798851822.037141,
+    "ast_hash": "3d6ec533b0409803fe66c17c34c6a41e",
+    "semantic_hash": ""
+  },
+  "diagramas/export/togaf-entregables.svg": {
+    "mtime": 1798855333.3493874,
+    "seen": 1798855358.506049,
+    "ast_hash": "0e50cf12872d4b5aae03719f6781ec8e",
+    "semantic_hash": ""
+  },
+  "diagramas/export/togaf-iteraciones.svg": {
+    "mtime": 1798855333.3153317,
+    "seen": 1798855358.50605,
+    "ast_hash": "ad6eef67fe03e9b359c75a218db8cdd5",
+    "semantic_hash": ""
+  },
+  "diagramas/export/togaf-matriz-gaps.svg": {
+    "mtime": 1798855333.413824,
+    "seen": 1798855358.506051,
+    "ast_hash": "3550a215566a9e51f6961dd201ec76d1",
+    "semantic_hash": ""
+  },
+  "diagramas/export/togaf-repositorio.svg": {
+    "mtime": 1798855333.380029,
+    "seen": 1798855358.506051,
+    "ast_hash": "7627093728ba6af9b3a482cfcd362186",
+    "semantic_hash": ""
+  },
+  "diagramas/export/togaf-enfoque-sistemas.svg": {
+    "mtime": 1798855334.2887537,
+    "seen": 1798855358.506048,
+    "ast_hash": "9a847cfa9fbc617062e23ae905f1054f",
+    "semantic_hash": ""
+  },
+  "diagramas/mermaid/togaf/config.json": {
+    "mtime": 1798855308.5430768,
+    "seen": 1798855358.5059829,
+    "ast_hash": "86b62531da5805ba0d46a3f97862d604",
+    "semantic_hash": ""
   },
   "package-lock.json": {
     "mtime": 1798784830.7655215,

@@ -1,0 +1,30 @@
+flowchart TB
+  subgraph amb["Ambiente · lo que la fase no rediseña"]
+    direction LR
+    i1["Interesados"]
+    i2["Estrategia"]
+    i3["Core e IdP"]
+    i4["Cámara"]
+    i5["Regulación"]
+    i1 ~~~ i2 ~~~ i3 ~~~ i4 ~~~ i5
+  end
+
+  aporta["Aporte · pedido, baseline y restricciones"]
+
+  subgraph fro["Frontera · alcance, detalle y horizonte"]
+    direction LR
+    ent["Entrada<br/>Request, visión,<br/>baseline y requisitos"]
+    pro["Proceso<br/>pasos de la fase"]
+    sal["Salida<br/>entregable aprobado"]
+    ent -->|alimenta| pro
+    pro -->|produce| sal
+  end
+
+  ctl["Control · principios, requisitos,<br/>Board y conformidad"]
+  recibe["Entrega · siguiente fase,<br/>repositorio e interesados"]
+
+  amb --> aporta
+  aporta -->|entra| fro
+  fro -->|retroalimentación| ctl
+  ctl -->|corrige| fro
+  fro -->|sale| recibe

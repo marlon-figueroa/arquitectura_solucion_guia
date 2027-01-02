@@ -1,0 +1,24 @@
+@startuml togaf-iteraciones
+!include estilo.puml
+title Iteraciones del ADM · Banco Horizonte
+skinparam dpi 140
+skinparam nodesep 22
+skinparam ranksep 28
+skinparam Padding 6
+skinparam defaultFontSize 12
+skinparam linetype ortho
+
+rectangle "Iteración de capacidad\npreliminar y marco" as cap #FBF8FF
+rectangle "Iteración de arquitectura\nfases A a D" as arq
+rectangle "Iteración de transición\nfases E y F" as tra
+rectangle "Iteración de gobierno\nfases G y H" as gob
+
+cap -down-> arq
+arq -down-> tra
+tra -down-> gob
+
+legend bottom
+  Cada iteración cierra un producto usable.
+  El gobierno puede devolver el trabajo a la arquitectura.
+endlegend
+@enduml

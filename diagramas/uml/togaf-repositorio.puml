@@ -1,0 +1,25 @@
+@startuml togaf-repositorio
+!include estilo.puml
+title Repositorio · de lo genérico a lo propio
+skinparam dpi 140
+skinparam nodesep 18
+skinparam ranksep 26
+skinparam Padding 6
+skinparam defaultFontSize 12
+skinparam linetype ortho
+
+rectangle "Marcos externos\nTOGAF, BIAN y normas del banco" as ext
+rectangle "Continuum\nactivos reutilizables" as cont #FBF8FF
+rectangle "Repositorio propio\nprincipios, contratos y decisiones" as repo
+rectangle "Paisaje del canal\nbaseline y target" as land
+
+ext -down-> cont
+cont -down-> repo
+repo -down-> land
+
+legend bottom
+  La primera vuelta toma prestado de fuera.
+  Las siguientes reutilizan lo que el banco ya aprobó.
+  El paisaje operado alimenta la vuelta siguiente.
+endlegend
+@enduml

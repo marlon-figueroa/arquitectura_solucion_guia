@@ -1,0 +1,22 @@
+@startuml togaf-gap
+!include estilo.puml
+title Baseline, target y gap · canal de Banco Horizonte
+skinparam dpi 140
+skinparam nodesep 20
+skinparam ranksep 32
+skinparam Padding 8
+skinparam defaultFontSize 12
+
+rectangle "Baseline\ncanales actuales,\ncore on-premise,\nsin canal digital\nunificado" as base
+rectangle "Gap\nidentidad federada,\norden idempotente,\nenlace al core,\npago asíncrono" as gap #FBF8FF
+rectangle "Target\ncanal en AWS,\ncore como registro,\ncámara con reintentos" as target
+
+base -down-> gap
+gap -down-> target
+
+legend bottom
+  El gap no es una lista de productos.
+  Es la diferencia entre lo que el banco puede hacer hoy
+  y lo que debe poder hacer cuando el canal esté en marcha.
+endlegend
+@enduml

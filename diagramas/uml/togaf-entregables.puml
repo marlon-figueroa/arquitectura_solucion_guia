@@ -1,0 +1,27 @@
+@startuml togaf-entregables
+!include estilo.puml
+title Entregables · de la visión al cambio
+skinparam dpi 140
+skinparam nodesep 16
+skinparam ranksep 18
+skinparam Padding 5
+skinparam defaultFontSize 12
+
+rectangle "Preliminar\nmarco y principios" as pre #FBF8FF
+rectangle "A · Visión y\nStatement of Architecture Work" as a
+rectangle "B a D · Definición\nde arquitectura" as b
+rectangle "E y F · Hoja de ruta\ny plan de migración" as e
+rectangle "G · Contratos y\nrevisión de conformidad" as g
+rectangle "H · Registro de cambios\ny decisión de ciclo" as h
+
+pre -down-> a
+a -down-> b
+b -down-> e
+e -down-> g
+g -down-> h
+
+legend bottom
+  Cada entregable alimenta al siguiente.
+  Un hueco en la visión se arrastra hasta el contrato.
+endlegend
+@enduml

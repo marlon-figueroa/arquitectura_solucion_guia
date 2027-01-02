@@ -1,0 +1,37 @@
+{
+  "theme": "base",
+  "look": "classic",
+  "themeVariables": {
+    "fontSize": "18px",
+    "fontFamily": "Arial",
+    "background": "#ffffff",
+    "primaryColor": "#F4F7FA",
+    "primaryTextColor": "#232F3E",
+    "primaryBorderColor": "#232F3E",
+    "secondaryColor": "#FBF8FF",
+    "secondaryTextColor": "#232F3E",
+    "secondaryBorderColor": "#232F3E",
+    "tertiaryColor": "#F7F7F5",
+    "tertiaryTextColor": "#232F3E",
+    "tertiaryBorderColor": "#232F3E",
+    "lineColor": "#232F3E",
+    "textColor": "#232F3E",
+    "mainBkg": "#F4F7FA",
+    "nodeBorder": "#232F3E",
+    "clusterBkg": "#F7F7F5",
+    "clusterBorder": "#232F3E",
+    "titleColor": "#232F3E",
+    "edgeLabelBackground": "#ffffff",
+    "nodeTextColor": "#232F3E"
+  },
+  "flowchart": {
+    "htmlLabels": false,
+    "curve": "stepAfter",
+    "padding": 8,
+    "nodeSpacing": 24,
+    "rankSpacing": 28,
+    "diagramPadding": 8,
+    "wrappingWidth": 200
+  },
+  "themeCSS": ".node rect, .node polygon, .node circle, .node ellipse { fill: #F4F7FA !important; stroke: #232F3E !important; } .node .label, .edgeLabel, .label { color: #232F3E !important; fill: #232F3E !important; } .edgePath path, .flowchart-link { stroke: #232F3E !important; } .cluster rect { fill: #F7F7F5 !important; stroke: #232F3E !important; } .cluster .cluster-label, .cluster span { color: #232F3E !important; fill: #232F3E !important; }"
+}

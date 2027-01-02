@@ -1,0 +1,35 @@
+@startuml togaf-matriz-gaps
+!include estilo.puml
+title Gaps · baseline frente a target
+skinparam dpi 140
+skinparam nodesep 24
+skinparam ranksep 28
+skinparam Padding 6
+skinparam defaultFontSize 12
+skinparam linetype ortho
+
+rectangle "Baseline\ncore, IdP y canales actuales" as base
+rectangle "Target\ncanal digital unificado" as tgt #FBF8FF
+rectangle "Diferencia\ncapacidades que faltan" as diff #FBF8FF
+rectangle "Gap de negocio\nrecorridos digitales" as g1
+rectangle "Gap de datos\norden e idempotencia" as g2
+rectangle "Gap de aplicaciones\ncanal y adaptadores" as g3
+rectangle "Gap de tecnología\nborde y enlace privado" as g4
+
+base -[hidden]right- tgt
+g1 -[hidden]right- g2
+g3 -[hidden]right- g4
+g1 -[hidden]down- g3
+g2 -[hidden]down- g4
+
+base -down-> diff
+tgt -down-> diff
+diff -down-> g1
+diff -down-> g2
+
+legend bottom
+  El gap nombra la capacidad que falta.
+  Los cuatro dominios se leen juntos, no en cadena.
+  El producto concreto se elige después, en la solución.
+endlegend
+@enduml

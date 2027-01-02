@@ -1,0 +1,25 @@
+@startuml togaf-bdat
+!include estilo.puml
+title Dominios BDAT · Banco Horizonte
+skinparam dpi 140
+skinparam nodesep 28
+skinparam ranksep 32
+skinparam Padding 8
+skinparam defaultFontSize 12
+
+rectangle "Negocio\ncapacidades, procesos\ny escenarios del canal" as negocio #FBF8FF
+rectangle "Datos\ncuenta, orden, asiento\ny dueño de cada dato" as datos
+rectangle "Aplicaciones\napp, canal, IdP,\ncore y cámara" as apps
+rectangle "Tecnología\nAWS, enlace privado\ny centro de datos" as tec
+
+negocio -down-> datos
+negocio -down-> apps
+datos -down-> tec
+apps -down-> tec
+
+legend bottom
+  El negocio pregunta qué debe poder hacer el banco.
+  Datos y aplicaciones describen la información y los sistemas.
+  La tecnología dice dónde corre cada pieza.
+endlegend
+@enduml

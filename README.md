@@ -201,6 +201,20 @@ bash scripts/build-arquitectura-4-mas-1-pdf.sh
 
 El script regenera los SVG y luego el PDF. Hacen falta Java, Graphviz (`dot`), Pandoc, Google Chrome y `puppeteer-core`.
 
+## TOGAF
+
+Manual didáctico de TOGAF Standard, 10th Edition: fundamentos, ciclo ADM, artefactos, gobierno e implementación con el canal de Banco Horizonte.
+
+- Fuente: [docs/togaf.md](docs/togaf.md)
+- PDF: [docs/togaf.pdf](docs/togaf.pdf)
+- Diagramas: [diagramas/export/togaf-adm.svg](diagramas/export/togaf-adm.svg), [diagramas/export/togaf-bdat.svg](diagramas/export/togaf-bdat.svg), [diagramas/export/togaf-gap.svg](diagramas/export/togaf-gap.svg), [diagramas/export/togaf-hoja-ruta.svg](diagramas/export/togaf-hoja-ruta.svg), [diagramas/export/togaf-iteraciones.svg](diagramas/export/togaf-iteraciones.svg), [diagramas/export/togaf-entregables.svg](diagramas/export/togaf-entregables.svg), [diagramas/export/togaf-repositorio.svg](diagramas/export/togaf-repositorio.svg), [diagramas/export/togaf-matriz-gaps.svg](diagramas/export/togaf-matriz-gaps.svg), [diagramas/export/togaf-enfoque-sistemas.svg](diagramas/export/togaf-enfoque-sistemas.svg)
+
+```bash
+bash scripts/build-togaf-pdf.sh
+```
+
+El script regenera los SVG y luego el PDF. Hacen falta Java, Graphviz (`dot`), Pandoc, Google Chrome, `puppeteer-core` y `@mermaid-js/mermaid-cli`.
+
 ## Skills, rules, agentes y MCP
 
 Guía para crear skills y rules, integrar agentes y conectar servidores MCP en un flujo de IA generativa. El caso es Estudio Horizonte: rules de idioma y de fichas, una skill de documentación, un catálogo por MCP y un subagente revisor.

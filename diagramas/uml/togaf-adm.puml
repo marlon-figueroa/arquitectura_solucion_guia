@@ -1,0 +1,36 @@
+@startuml togaf-adm
+!include estilo.puml
+title Ciclo ADM · requisitos en el centro
+skinparam dpi 130
+skinparam nodesep 16
+skinparam ranksep 14
+skinparam Padding 4
+skinparam defaultFontSize 12
+
+rectangle "Preliminar · marco y principios" as pre #FBF8FF
+rectangle "A · Visión" as a
+rectangle "B · Negocio" as b
+rectangle "C · Sistemas de información" as c
+rectangle "D · Tecnología" as d
+rectangle "E · Oportunidades y soluciones" as e
+rectangle "F · Plan de migración" as f
+rectangle "G · Gobierno de implementación" as g
+rectangle "H · Gestión del cambio" as h
+rectangle "Gestión de requisitos\nen todas las fases" as req #FBF8FF
+
+pre -down-> a
+a -down-> b
+b -down-> c
+c -down-> d
+d -down-> e
+e -down-> f
+f -down-> g
+g -down-> h
+h -up-> a : siguiente vuelta
+
+req -[hidden]left- d
+
+legend bottom
+  H vuelve a A. La preliminar no se recorre en cada vuelta.
+endlegend
+@enduml

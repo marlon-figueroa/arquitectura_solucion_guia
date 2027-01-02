@@ -648,6 +648,82 @@ body.doc-arquitectura-4-mas-1 figure.apaisada img {
   max-height: 162mm;
 }
 
+@page togaf {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "TOGAF · fundamentos e implementación";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-togaf {
+  page: togaf;
+}
+
+@page togaf-apaisada {
+  size: A4 landscape;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "TOGAF · fundamentos e implementación";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-togaf figure.apaisada {
+  page: togaf-apaisada;
+}
+
+body.doc-togaf figure.apaisada img {
+  max-height: 162mm;
+}
+
+body.doc-togaf figure.adm img {
+  max-height: 148mm;
+}
+
+body.doc-togaf figure.reducida img {
+  width: 70%;
+  max-width: 70%;
+  max-height: 154mm;
+}
+
+body.doc-togaf #TOC::before {
+  margin-bottom: 3mm;
+}
+
+body.doc-togaf #TOC > ul > li > ul > li {
+  padding: 0.7mm 0 0.45mm;
+}
+
+body.doc-togaf #TOC > ul > li > ul > li > a {
+  font-size: 10.5pt;
+}
+
+body.doc-togaf #TOC li li li {
+  padding: 0.08mm 0 0.08mm 6mm;
+}
+
+body.doc-togaf #TOC li li li a {
+  font-size: 9.5pt;
+}
+
 @page skills-rules-agentes-mcp {
   size: A4 portrait;
   margin: 14mm 12mm 16mm 12mm;

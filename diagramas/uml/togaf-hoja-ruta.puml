@@ -1,0 +1,25 @@
+@startuml togaf-hoja-ruta
+!include estilo.puml
+title Hoja de ruta · transiciones del canal
+skinparam dpi 140
+skinparam nodesep 18
+skinparam ranksep 28
+skinparam Padding 8
+skinparam defaultFontSize 12
+
+rectangle "Baseline\ncore e IdP\non-premise" as t0
+rectangle "Transición 1\nidentidad y\nconsulta de saldo" as t1
+rectangle "Transición 2\ntransferencia\ninterna síncrona" as t2
+rectangle "Transición 3\npago interbancario\nasíncrono" as t3
+rectangle "Target\ncanal completo\nen dos zonas" as t4 #FBF8FF
+
+t0 -down-> t1
+t1 -down-> t2
+t2 -down-> t3
+t3 -down-> t4
+
+legend bottom
+  Cada transición deja un incremento operable.
+  El core sigue siendo el sistema de registro en todas.
+endlegend
+@enduml
