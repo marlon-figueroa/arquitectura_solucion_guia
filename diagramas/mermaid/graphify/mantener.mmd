@@ -1,0 +1,9 @@
+flowchart TB
+  inicio((Inicio)) --> cambio{Que cambio en el repositorio}
+  cambio -->|codigo| update(Ejecutar graphify update)
+  cambio -->|documentos| skill(Enviar /graphify . --update)
+  cambio -->|commit o pull| hook(Dejar que el hook reconstruya el grafo)
+  update --> juntar(Reunir el grafo actualizado antes de consultar)
+  skill --> juntar
+  hook --> juntar
+  juntar --> fin(((Fin)))

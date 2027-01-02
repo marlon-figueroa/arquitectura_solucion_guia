@@ -66,6 +66,20 @@ bash scripts/build-rust-pdf.sh
 
 Hacen falta Pandoc, Google Chrome, Node, `puppeteer-core` y `@mermaid-js/mermaid-cli`. El script instala las dependencias de Node si faltan. Para ejecutar las prácticas hace falta Rust estable y Cargo.
 
+## Graphify
+
+Guía para instalar, mantener y usar Graphify con Grok Build: el CLI local y el plugin hospedado. Incluye diagramas Mermaid en blanco y negro.
+
+- Fuente: [docs/graphify.md](docs/graphify.md)
+- PDF: [docs/graphify.pdf](docs/graphify.pdf)
+- Diagramas: `diagramas/export/graphify-*.svg`, a partir de `diagramas/mermaid/graphify/`
+
+```bash
+bash scripts/build-graphify-pdf.sh
+```
+
+Hacen falta Pandoc, Google Chrome, Node, `puppeteer-core` y `@mermaid-js/mermaid-cli`. El script instala las dependencias de Node si faltan.
+
 ## NGINX en Linux
 
 Guía de uso, configuración, mantenimiento, monitoreo y buenas prácticas de NGINX open source en Linux con systemd.

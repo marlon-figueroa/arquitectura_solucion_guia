@@ -16,7 +16,8 @@
     "pdf:arquitectura-4-mas-1": "bash scripts/build-arquitectura-4-mas-1-pdf.sh",
     "pdf:skills-rules-agentes-mcp": "bash scripts/build-skills-rules-agentes-mcp-pdf.sh",
     "pdf:bash": "bash scripts/build-bash-pdf.sh",
-    "pdf:rust": "bash scripts/build-rust-pdf.sh"
+    "pdf:rust": "bash scripts/build-rust-pdf.sh",
+    "pdf:graphify": "bash scripts/build-graphify-pdf.sh"
   },
   "devDependencies": {
     "puppeteer-core": "^26.3.0"

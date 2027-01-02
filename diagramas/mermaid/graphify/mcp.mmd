@@ -1,0 +1,7 @@
+flowchart TB
+  inicio((Inicio)) --> tipo{Que servidor MCP se conecta}
+  tipo -->|local| local(Servir graph.json con graphify-mcp)
+  tipo -->|hospedado| remoto(Conectar api.graphify.com con OAuth)
+  local --> juntar(Reunir una sola entrada graphify en mcp.json)
+  remoto --> juntar
+  juntar --> fin(((Fin)))

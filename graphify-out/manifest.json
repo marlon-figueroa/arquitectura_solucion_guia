@@ -1,0 +1,162 @@
+{
+  "diagramas/mermaid/bash/config.json": {
+    "mtime": 1798781578.9927497,
+    "seen": 1798786014.555579,
+    "ast_hash": "da9370235c27f9947317b8bfb9ad3d6b",
+    "semantic_hash": "da9370235c27f9947317b8bfb9ad3d6b",
+    "ast_empty": true
+  },
+  "diagramas/mermaid/graphify/config.json": {
+    "mtime": 1798784649.875225,
+    "seen": 1798786014.55558,
+    "ast_hash": "da9370235c27f9947317b8bfb9ad3d6b",
+    "semantic_hash": "da9370235c27f9947317b8bfb9ad3d6b",
+    "ast_empty": true
+  },
+  "diagramas/mermaid/rust/config.json": {
+    "mtime": 1798782084.6109614,
+    "seen": 1798786014.5555809,
+    "ast_hash": "da9370235c27f9947317b8bfb9ad3d6b",
+    "semantic_hash": "da9370235c27f9947317b8bfb9ad3d6b",
+    "ast_empty": true
+  },
+  "docs/guia.css": {
+    "mtime": 1798784642.8480537,
+    "seen": 1798786014.5555809,
+    "ast_hash": "79b4f083c5336a2f64634e4081f605ae",
+    "semantic_hash": "79b4f083c5336a2f64634e4081f605ae",
+    "ast_empty": true
+  },
+  "package.json": {
+    "mtime": 1798784830.4594748,
+    "seen": 1798786014.555582,
+    "ast_hash": "a8e652207213354e312b9c32aba90740",
+    "semantic_hash": "a8e652207213354e312b9c32aba90740"
+  },
+  "scripts/build-arquitectura-4-mas-1-pdf.sh": {
+    "mtime": 1797808302.1692083,
+    "seen": 1798786014.555603,
+    "ast_hash": "3a5443b2d0206b1fdb5c24d8fc0c769d",
+    "semantic_hash": "3a5443b2d0206b1fdb5c24d8fc0c769d"
+  },
+  "scripts/build-bash-pdf.sh": {
+    "mtime": 1798781606.7943234,
+    "seen": 1798786014.5556202,
+    "ast_hash": "2550883bc8b2e4175aedc823ea0bc8ae",
+    "semantic_hash": "2550883bc8b2e4175aedc823ea0bc8ae"
+  },
+  "scripts/build-gemma4-e4b-it-qat-pdf.sh": {
+    "mtime": 1797805216.947026,
+    "seen": 1798786014.555636,
+    "ast_hash": "57364006acdb75483058097b7a4823be",
+    "semantic_hash": "57364006acdb75483058097b7a4823be"
+  },
+  "scripts/build-graphify-pdf.sh": {
+    "mtime": 1798784644.4477909,
+    "seen": 1798786014.5556512,
+    "ast_hash": "328530ab5e18798fb9f274a48df51efb",
+    "semantic_hash": "328530ab5e18798fb9f274a48df51efb"
+  },
+  "scripts/build-laravel-pulse-pdf.sh": {
+    "mtime": 1797805605.0724392,
+    "seen": 1798786014.555667,
+    "ast_hash": "4b0b4db04c758554e4c4986058c61fdf",
+    "semantic_hash": "4b0b4db04c758554e4c4986058c61fdf"
+  },
+  "scripts/build-migracion-medallon-pdf.sh": {
+    "mtime": 1797397420.278415,
+    "seen": 1798786014.555682,
+    "ast_hash": "1ef209affa31fdb79445a566b172fe77",
+    "semantic_hash": "1ef209affa31fdb79445a566b172fe77"
+  },
+  "scripts/build-modelado-datos-pdf.sh": {
+    "mtime": 1797397421.1822855,
+    "seen": 1798786014.555695,
+    "ast_hash": "ffd38a136d1d15db94dfcc417b697a3c",
+    "semantic_hash": "ffd38a136d1d15db94dfcc417b697a3c"
+  },
+  "scripts/build-nginx-linux-pdf.sh": {
+    "mtime": 1797397419.4594147,
+    "seen": 1798786014.555709,
+    "ast_hash": "94f28618f6aa770e4d5c4ed554abe3a8",
+    "semantic_hash": "94f28618f6aa770e4d5c4ed554abe3a8"
+  },
+  "scripts/build-olap-warehouse-lake-pdf.sh": {
+    "mtime": 1797807258.748158,
+    "seen": 1798786014.555725,
+    "ast_hash": "b80a714085b6fccfdc2318f5483821cf",
+    "semantic_hash": "b80a714085b6fccfdc2318f5483821cf"
+  },
+  "scripts/build-ollama-vscode-pdf.sh": {
+    "mtime": 1797398091.0035152,
+    "seen": 1798786014.5557451,
+    "ast_hash": "72b15de865348d7ac939e8c0a9b0ec68",
+    "semantic_hash": "72b15de865348d7ac939e8c0a9b0ec68"
+  },
+  "scripts/build-pdf.sh": {
+    "mtime": 1797397418.2571845,
+    "seen": 1798786014.555763,
+    "ast_hash": "ee20a2042fb3957c76253b5d661d5424",
+    "semantic_hash": "ee20a2042fb3957c76253b5d661d5424"
+  },
+  "scripts/build-qwen35-9b-pdf.sh": {
+    "mtime": 1797738318.4418206,
+    "seen": 1798786014.555787,
+    "ast_hash": "20f87ecad89a3cd7c8635c3c2d0a7fe3",
+    "semantic_hash": "20f87ecad89a3cd7c8635c3c2d0a7fe3"
+  },
+  "scripts/build-rust-pdf.sh": {
+    "mtime": 1798783181.5747092,
+    "seen": 1798786014.555804,
+    "ast_hash": "9db7c722a2f29c651455a2efcd119493",
+    "semantic_hash": "9db7c722a2f29c651455a2efcd119493"
+  },
+  "scripts/build-servicio-linux-pdf.sh": {
+    "mtime": 1797397418.876269,
+    "seen": 1798786014.555823,
+    "ast_hash": "eb0003c31944daa06d844207ee763b52",
+    "semantic_hash": "eb0003c31944daa06d844207ee763b52"
+  },
+  "scripts/build-skills-rules-agentes-mcp-pdf.sh": {
+    "mtime": 1797810577.418339,
+    "seen": 1798786014.5558422,
+    "ast_hash": "92214205f15d12d746c3b7ec81dbac3a",
+    "semantic_hash": "92214205f15d12d746c3b7ec81dbac3a"
+  },
+  "scripts/fix-bash-monitoreo-svg.py": {
+    "mtime": 1798781617.9449468,
+    "seen": 1798786014.55586,
+    "ast_hash": "b893b0f33c18b53637463230098a372e",
+    "semantic_hash": "b893b0f33c18b53637463230098a372e"
+  },
+  "scripts/fix-rust-edges-svg.py": {
+    "mtime": 1798783180.9890726,
+    "seen": 1798786014.5558789,
+    "ast_hash": "b553e4c8b4bc2354c21d1983414ebc35",
+    "semantic_hash": "b553e4c8b4bc2354c21d1983414ebc35"
+  },
+  "scripts/fix-rust-loop-svg.py": {
+    "mtime": 1798782552.2517307,
+    "seen": 1798786014.555894,
+    "ast_hash": "b8594df19709ad48cb9b4719eddb03a9",
+    "semantic_hash": "b8594df19709ad48cb9b4719eddb03a9"
+  },
+  "scripts/lib/common.sh": {
+    "mtime": 1797397414.9772375,
+    "seen": 1798786014.5559092,
+    "ast_hash": "346ba34295695c18c1ea746d53baffd6",
+    "semantic_hash": "346ba34295695c18c1ea746d53baffd6"
+  },
+  "scripts/print-pdf.mjs": {
+    "mtime": 1797021111.1805797,
+    "seen": 1798786014.555937,
+    "ast_hash": "52a84690e2509e71b28d33c7b3941cb7",
+    "semantic_hash": "52a84690e2509e71b28d33c7b3941cb7"
+  },
+  "package-lock.json": {
+    "mtime": 1798784830.7655215,
+    "seen": 1798786014.555956,
+    "ast_hash": "4e40d9fe9b14cefabf6c630ec8deb6ec",
+    "semantic_hash": "4e40d9fe9b14cefabf6c630ec8deb6ec"
+  }
+}

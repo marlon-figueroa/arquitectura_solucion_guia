@@ -1,0 +1,8 @@
+flowchart TB
+  inicio((Inicio)) --> origen{Desde donde se pregunta}
+  origen -->|skill| skill(Pedir a Grok Build que consulte el grafo)
+  origen -->|terminal| term(Ejecutar graphify query en la terminal)
+  skill --> juntar(Reunir la respuesta del grafo y sus citas)
+  term --> juntar
+  juntar --> fuente(Abrir el archivo y la linea citados)
+  fuente --> fin(((Fin)))

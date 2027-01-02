@@ -1,0 +1,7 @@
+flowchart TB
+  inicio((Inicio)) --> uv(Instalar uv y el paquete graphifyy)
+  uv --> registrar(Registrar la skill con platform cursor)
+  registrar --> abrir(Abrir el repositorio en Grok Build)
+  abrir --> construir(Enviar /graphify . o extraer el codigo)
+  construir --> salida(Revisar graphify-out y GRAPH_REPORT)
+  salida --> fin(((Fin)))

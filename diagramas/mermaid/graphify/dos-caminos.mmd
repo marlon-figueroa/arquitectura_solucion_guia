@@ -1,0 +1,7 @@
+flowchart TB
+  inicio((Inicio)) --> elegir{Que grafo se necesita}
+  elegir -->|local| cli(Instalar el CLI y construir graphify-out)
+  elegir -->|hospedado| plugin(Conectar el plugin y un repositorio indexado)
+  cli --> juntar(Reunir el camino elegido para consultar el grafo)
+  plugin --> juntar
+  juntar --> fin(((Fin)))
