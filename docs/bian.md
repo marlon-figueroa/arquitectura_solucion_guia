@@ -624,7 +624,7 @@ La consulta de saldo es una lectura de Current Account. El canal guarda una proy
 
 Tratar la proyección del canal como la cuenta. La proyección informa. El dueño de la cuenta y del saldo sigue en el core.
 
-<figure class="ancha">
+<figure class="duenos">
 <img src="../diagramas/export/bian-duenos.svg" alt="Dueños del recorte entre canal y core">
 <figcaption>Figura 5. Dueños del recorte. El canal guarda la orden y una vista enmascarada. El core escribe el asiento. La cámara es el riel. Fuente editable: <code>diagramas/uml/bian-duenos.puml</code>.</figcaption>
 </figure>

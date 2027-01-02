@@ -784,6 +784,12 @@ body.doc-bian figure.ancha img {
   max-height: 145mm;
 }
 
+body.doc-bian figure.duenos img {
+  width: 73.6%;
+  max-width: 73.6%;
+  max-height: 116mm;
+}
+
 body.doc-bian figure.ciclo {
   page: bian-apaisada;
   break-before: page;

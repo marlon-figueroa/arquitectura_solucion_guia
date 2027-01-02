@@ -1,6 +1,26 @@
 {
   "communities": {
     "0": [
+      "package_scripts",
+      "package_scripts_pdf",
+      "package_scripts_pdf_arquitectura_4_mas_1",
+      "package_scripts_pdf_bash",
+      "package_scripts_pdf_bian",
+      "package_scripts_pdf_gemma4_e4b_it_qat",
+      "package_scripts_pdf_graphify",
+      "package_scripts_pdf_laravel_pulse",
+      "package_scripts_pdf_migracion_medallon",
+      "package_scripts_pdf_modelado_datos",
+      "package_scripts_pdf_nginx_linux",
+      "package_scripts_pdf_olap_warehouse_lake",
+      "package_scripts_pdf_ollama_vscode",
+      "package_scripts_pdf_qwen35_9b",
+      "package_scripts_pdf_rust",
+      "package_scripts_pdf_servicio_linux",
+      "package_scripts_pdf_skills_rules_agentes_mcp",
+      "package_scripts_pdf_togaf"
+    ],
+    "1": [
       "pathlib",
       "re",
       "scripts_fix_bash_monitoreo_svg",
@@ -19,25 +39,25 @@
       "scripts_fix_rust_loop_svg_rationale_2",
       "sys"
     ],
-    "1": [
-      "package_scripts",
-      "package_scripts_pdf",
-      "package_scripts_pdf_arquitectura_4_mas_1",
-      "package_scripts_pdf_bash",
-      "package_scripts_pdf_gemma4_e4b_it_qat",
-      "package_scripts_pdf_graphify",
-      "package_scripts_pdf_laravel_pulse",
-      "package_scripts_pdf_migracion_medallon",
-      "package_scripts_pdf_modelado_datos",
-      "package_scripts_pdf_nginx_linux",
-      "package_scripts_pdf_olap_warehouse_lake",
-      "package_scripts_pdf_ollama_vscode",
-      "package_scripts_pdf_qwen35_9b",
-      "package_scripts_pdf_rust",
-      "package_scripts_pdf_servicio_linux",
-      "package_scripts_pdf_skills_rules_agentes_mcp"
-    ],
     "2": [
+      "package",
+      "package_description",
+      "package_devdependencies",
+      "package_devdependencies_puppeteer_core",
+      "package_name",
+      "package_private",
+      "ref_node_child_process",
+      "ref_node_fs",
+      "ref_node_os",
+      "ref_node_path",
+      "ref_node_url",
+      "ref_puppeteer_core",
+      "scripts_print_pdf",
+      "scripts_print_pdf_htmlpath",
+      "scripts_print_pdf_leerpaginasdelindice",
+      "scripts_print_pdf_pdfpath"
+    ],
+    "3": [
       "scripts_build_arquitectura_4_mas_1_pdf",
       "scripts_build_arquitectura_4_mas_1_pdf_sh__entry",
       "scripts_build_modelado_datos_pdf",
@@ -46,105 +66,90 @@
       "scripts_build_olap_warehouse_lake_pdf_sh__entry",
       "scripts_build_pdf",
       "scripts_build_pdf_sh__entry",
+      "scripts_build_skills_rules_agentes_mcp_pdf",
+      "scripts_build_skills_rules_agentes_mcp_pdf_sh__entry",
       "scripts_lib_common_ensure_plantuml",
       "scripts_lib_common_render_plantuml"
     ],
-    "3": [
-      "ref_node_child_process",
-      "ref_node_fs",
-      "ref_node_os",
-      "ref_node_path",
-      "ref_node_url",
-      "scripts_print_pdf",
-      "scripts_print_pdf_htmlpath",
-      "scripts_print_pdf_leerpaginasdelindice",
-      "scripts_print_pdf_pdfpath"
-    ],
     "4": [
       "scripts_build_bash_pdf",
-      "scripts_build_gemma4_e4b_it_qat_pdf",
-      "scripts_build_gemma4_e4b_it_qat_pdf_sh__entry",
+      "scripts_build_bash_pdf_sh__entry",
       "scripts_build_graphify_pdf",
-      "scripts_build_rust_pdf",
-      "scripts_lib_common",
-      "scripts_lib_common_ensure_pandoc",
-      "scripts_lib_common_sh__entry"
+      "scripts_build_graphify_pdf_sh__entry",
+      "scripts_build_togaf_pdf",
+      "scripts_build_togaf_pdf_sh__entry",
+      "scripts_lib_common_ensure_node_modules"
     ],
     "5": [
-      "package",
-      "package_description",
-      "package_devdependencies",
-      "package_devdependencies_puppeteer_core",
-      "package_name",
-      "package_private",
-      "ref_puppeteer_core"
-    ],
-    "6": [
-      "scripts_build_bash_pdf_sh__entry",
-      "scripts_build_graphify_pdf_sh__entry",
-      "scripts_build_rust_pdf_sh__entry",
-      "scripts_lib_common_ensure_node_modules",
+      "scripts_build_migracion_medallon_pdf",
+      "scripts_build_migracion_medallon_pdf_sh__entry",
+      "scripts_build_qwen35_9b_pdf",
+      "scripts_build_qwen35_9b_pdf_sh__entry",
+      "scripts_lib_common_ensure_pandoc",
       "scripts_lib_common_render_markdown_pdf"
     ],
+    "6": [
+      "scripts_build_ollama_vscode_pdf",
+      "scripts_build_ollama_vscode_pdf_sh__entry",
+      "scripts_build_servicio_linux_pdf",
+      "scripts_build_servicio_linux_pdf_sh__entry",
+      "scripts_lib_common",
+      "scripts_lib_common_sh__entry"
+    ],
     "7": [
+      "scripts_build_bian_pdf",
+      "scripts_build_bian_pdf_sh__entry"
+    ],
+    "8": [
+      "scripts_build_gemma4_e4b_it_qat_pdf",
+      "scripts_build_gemma4_e4b_it_qat_pdf_sh__entry"
+    ],
+    "9": [
       "scripts_build_laravel_pulse_pdf",
       "scripts_build_laravel_pulse_pdf_sh__entry"
     ],
-    "8": [
-      "scripts_build_migracion_medallon_pdf",
-      "scripts_build_migracion_medallon_pdf_sh__entry"
-    ],
-    "9": [
+    "10": [
       "scripts_build_nginx_linux_pdf",
       "scripts_build_nginx_linux_pdf_sh__entry"
     ],
-    "10": [
-      "scripts_build_ollama_vscode_pdf",
-      "scripts_build_ollama_vscode_pdf_sh__entry"
-    ],
     "11": [
-      "scripts_build_qwen35_9b_pdf",
-      "scripts_build_qwen35_9b_pdf_sh__entry"
-    ],
-    "12": [
-      "scripts_build_servicio_linux_pdf",
-      "scripts_build_servicio_linux_pdf_sh__entry"
-    ],
-    "13": [
-      "scripts_build_skills_rules_agentes_mcp_pdf",
-      "scripts_build_skills_rules_agentes_mcp_pdf_sh__entry"
+      "scripts_build_rust_pdf",
+      "scripts_build_rust_pdf_sh__entry"
     ]
   },
   "cohesion": {
-    "0": 0.23529411764705882,
-    "1": 0.125,
-    "2": 0.2,
-    "3": 0.2222222222222222,
-    "4": 0.25,
+    "0": 0.1111111111111111,
+    "1": 0.23529411764705882,
+    "2": 0.13333333333333333,
+    "3": 0.16666666666666666,
+    "4": 0.2857142857142857,
     "5": 0.3333333333333333,
-    "6": 0.7,
+    "6": 0.3333333333333333,
     "7": 1.0,
     "8": 1.0,
     "9": 1.0,
     "10": 1.0,
-    "11": 1.0,
-    "12": 1.0,
-    "13": 1.0
+    "11": 1.0
   },
   "gods": [
     {
       "id": "scripts_lib_common_render_markdown_pdf",
       "label": "render_markdown_pdf()",
-      "degree": 18
+      "degree": 20
     },
     {
       "id": "package_scripts",
       "label": "scripts",
-      "degree": 16
+      "degree": 18
     },
     {
       "id": "scripts_lib_common_render_plantuml",
       "label": "render_plantuml()",
+      "degree": 9
+    },
+    {
+      "id": "scripts_lib_common_ensure_node_modules",
+      "label": "ensure_node_modules()",
       "degree": 7
     },
     {
@@ -153,9 +158,14 @@
       "degree": 5
     },
     {
-      "id": "scripts_lib_common_ensure_node_modules",
-      "label": "ensure_node_modules()",
-      "degree": 5
+      "id": "scripts_build_togaf_pdf_sh__entry",
+      "label": "build-togaf-pdf.sh script",
+      "degree": 4
+    },
+    {
+      "id": "scripts_build_bian_pdf_sh__entry",
+      "label": "build-bian-pdf.sh script",
+      "degree": 4
     },
     {
       "id": "scripts_fix_bash_monitoreo_svg_main",
@@ -171,51 +181,19 @@
       "id": "scripts_fix_rust_edges_svg_node_geom",
       "label": "node_geom()",
       "degree": 3
-    },
-    {
-      "id": "scripts_fix_rust_edges_svg_path_points",
-      "label": "path_points()",
-      "degree": 3
-    },
-    {
-      "id": "scripts_fix_rust_loop_svg_main",
-      "label": "main()",
-      "degree": 3
     }
   ],
   "surprises": [
     {
-      "source": "build-ollama-vscode-pdf.sh script",
+      "source": "build-nginx-linux-pdf.sh script",
       "target": "render_markdown_pdf()",
       "source_files": [
-        "scripts/build-ollama-vscode-pdf.sh",
+        "scripts/build-nginx-linux-pdf.sh",
         "scripts/lib/common.sh"
       ],
       "confidence": "EXTRACTED",
       "relation": "calls",
-      "why": "bridges separate communities; peripheral node `build-ollama-vscode-pdf.sh script` unexpectedly reaches hub `render_markdown_pdf()`"
-    },
-    {
-      "source": "build-qwen35-9b-pdf.sh script",
-      "target": "render_markdown_pdf()",
-      "source_files": [
-        "scripts/build-qwen35-9b-pdf.sh",
-        "scripts/lib/common.sh"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "calls",
-      "why": "bridges separate communities; peripheral node `build-qwen35-9b-pdf.sh script` unexpectedly reaches hub `render_markdown_pdf()`"
-    },
-    {
-      "source": "build-servicio-linux-pdf.sh script",
-      "target": "render_markdown_pdf()",
-      "source_files": [
-        "scripts/build-servicio-linux-pdf.sh",
-        "scripts/lib/common.sh"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "calls",
-      "why": "bridges separate communities; peripheral node `build-servicio-linux-pdf.sh script` unexpectedly reaches hub `render_markdown_pdf()`"
+      "why": "bridges separate communities; peripheral node `build-nginx-linux-pdf.sh script` unexpectedly reaches hub `render_markdown_pdf()`"
     },
     {
       "source": "build-gemma4-e4b-it-qat-pdf.sh script",
@@ -238,28 +216,50 @@
       "confidence": "EXTRACTED",
       "relation": "calls",
       "why": "bridges separate communities; peripheral node `build-laravel-pulse-pdf.sh script` unexpectedly reaches hub `render_markdown_pdf()`"
+    },
+    {
+      "source": "build-ollama-vscode-pdf.sh script",
+      "target": "render_markdown_pdf()",
+      "source_files": [
+        "scripts/build-ollama-vscode-pdf.sh",
+        "scripts/lib/common.sh"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities; peripheral node `build-ollama-vscode-pdf.sh script` unexpectedly reaches hub `render_markdown_pdf()`"
+    },
+    {
+      "source": "build-servicio-linux-pdf.sh script",
+      "target": "render_markdown_pdf()",
+      "source_files": [
+        "scripts/build-servicio-linux-pdf.sh",
+        "scripts/lib/common.sh"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities; peripheral node `build-servicio-linux-pdf.sh script` unexpectedly reaches hub `render_markdown_pdf()`"
     }
   ],
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `scripts` connect `Community 1` to `Community 5`?",
-      "why": "High betweenness centrality (0.097) - this node is a cross-community bridge."
+      "question": "Why does `scripts` connect `scripts` to `print-pdf.mjs`?",
+      "why": "High betweenness centrality (0.100) - this node is a cross-community bridge."
     },
     {
       "type": "low_cohesion",
-      "question": "Should `Community 1` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.125 - nodes in this community are weakly interconnected."
+      "question": "Should `scripts` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `render_markdown_pdf()` connect `Community 6` to `Community 2`, `Community 4`, `Community 7`, `Community 8`, `Community 9`, `Community 10`, `Community 11`, `Community 12`, `Community 13`?",
-      "why": "High betweenness centrality (0.076) - this node is a cross-community bridge."
+      "question": "Why does `render_markdown_pdf()` connect `render_markdown_pdf` to `render_plantuml`, `ensure_node_modules`, `common.sh`, `build-bian-pdf.sh script`, `build-gemma4-e4b-it-qat-pdf.sh`, `build-laravel-pulse-pdf.sh`, `build-nginx-linux-pdf.sh`, `build-rust-pdf.sh script`?",
+      "why": "High betweenness centrality (0.079) - this node is a cross-community bridge."
     },
     {
-      "type": "bridge_node",
-      "question": "Why does `puppeteer-core` connect `Community 5` to `Community 3`?",
-      "why": "High betweenness centrality (0.058) - this node is a cross-community bridge."
+      "type": "low_cohesion",
+      "question": "Should `print-pdf.mjs` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected."
     }
   ]
 }
