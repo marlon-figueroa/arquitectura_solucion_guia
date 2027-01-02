@@ -1,0 +1,27 @@
+@startuml bian-anatomia
+!include estilo.puml
+title Anatomía de un service domain
+skinparam dpi 140
+skinparam nodesep 16
+skinparam ranksep 20
+skinparam defaultFontSize 12
+
+rectangle "Service domain\nuna responsabilidad de negocio" as sd #FBF8FF
+rectangle "Functional pattern\ncómo se comporta" as fp
+rectangle "Control record\nel hecho que gobierna" as cr
+rectangle "Behavior qualifier\nun aspecto del hecho" as bq
+rectangle "Service operation\nla acción sobre el hecho" as so
+rectangle "Semantic API\nel contrato publicado" as api
+
+sd -down-> fp
+sd -down-> cr
+cr -down-> bq
+cr -down-> so
+so -down-> api
+
+legend bottom
+  El dominio nombra la capacidad.
+  El control record nombra el hecho.
+  La operación cambia o consulta ese hecho.
+endlegend
+@enduml

@@ -1,0 +1,25 @@
+@startuml bian-paisaje
+!include estilo.puml
+title Paisaje recortado · canal de Banco Horizonte
+skinparam dpi 140
+skinparam nodesep 18
+skinparam ranksep 22
+skinparam Padding 6
+skinparam defaultFontSize 12
+
+rectangle "Referencia\nParty, producto,\ncuenta de cliente" as ref #FBF8FF
+rectangle "Ventas y servicio\ncanal, acceso,\noferta" as ven
+rectangle "Operaciones\npagos, posiciones,\nliquidación" as ope
+rectangle "Riesgo y control\nlímites, fraude,\nrastro" as rie
+rectangle "Soporte\nidentidad técnica,\narchivo, operación" as sop
+
+ref -down-> ven
+ven -down-> ope
+ope -down-> rie
+rie -down-> sop
+
+legend bottom
+  El recorte didáctico no inventaría el paisaje oficial.
+  Cada caja agrupa capacidades que el canal necesita nombrar.
+endlegend
+@enduml

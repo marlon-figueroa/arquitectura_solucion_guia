@@ -21,15 +21,15 @@
     "ast_empty": true
   },
   "docs/guia.css": {
-    "mtime": 1798855002.2355225,
-    "seen": 1798855026.661697,
-    "ast_hash": "8a677991005dea526e37fc0c05123890",
+    "mtime": 1798857494.4383063,
+    "seen": 1798857508.316146,
+    "ast_hash": "3fb2dfbbcc7f071eb5bd761f64a0c334",
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1798851637.893312,
-    "seen": 1798851822.0370848,
-    "ast_hash": "b77d22fabf1dc24833576698ebb39bbc",
+    "mtime": 1798856017.058735,
+    "seen": 1798856253.518672,
+    "ast_hash": "eb780252f22c14c834d7d436302dcb22",
     "semantic_hash": ""
   },
   "scripts/build-arquitectura-4-mas-1-pdf.sh": {
@@ -171,9 +171,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798854927.06398,
-    "seen": 1798855026.661712,
-    "ast_hash": "68803b18cb00a80d3dd8469b2687d238",
+    "mtime": 1798856019.006501,
+    "seen": 1798856253.518687,
+    "ast_hash": "ced7b44632cd5c6508269dec9fac4862",
     "semantic_hash": ""
   },
   "docs/arquitectura-4-mas-1.html": {
@@ -822,6 +822,102 @@
     "mtime": 1798855308.5430768,
     "seen": 1798855358.5059829,
     "ast_hash": "86b62531da5805ba0d46a3f97862d604",
+    "semantic_hash": ""
+  },
+  "diagramas/mermaid/bian/config.json": {
+    "mtime": 1798855991.616328,
+    "seen": 1798856253.518667,
+    "ast_hash": "86b62531da5805ba0d46a3f97862d604",
+    "semantic_hash": ""
+  },
+  "scripts/build-bian-pdf.sh": {
+    "mtime": 1798856014.7188756,
+    "seen": 1798856253.518674,
+    "ast_hash": "323ecc6fee95a0461b2e4ce656091877",
+    "semantic_hash": ""
+  },
+  "docs/bian.html": {
+    "mtime": 1798857501.7045784,
+    "seen": 1798857508.316163,
+    "ast_hash": "5d44e908948834ac196f2169fd1acc97",
+    "semantic_hash": ""
+  },
+  "docs/bian.md": {
+    "mtime": 1798857417.8889647,
+    "seen": 1798857440.792246,
+    "ast_hash": "73973fadfdbd7e73ed174c8a98a8aedd",
+    "semantic_hash": ""
+  },
+  "docs/bian.pdf": {
+    "mtime": 1798857503.898863,
+    "seen": 1798857508.316179,
+    "ast_hash": "7d473cfc5639f36a7e331f3249c8c514",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bian-anatomia.svg": {
+    "mtime": 1798857498.8857112,
+    "seen": 1798857508.316193,
+    "ast_hash": "890252d732cd266e72ac40e73fa9f178",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bian-capas.svg": {
+    "mtime": 1798857500.2615478,
+    "seen": 1798857508.316194,
+    "ast_hash": "d8db7ee51a6b7915e4f7a80ac1cfc603",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bian-ciclo-orden.svg": {
+    "mtime": 1798857501.1598256,
+    "seen": 1798857508.316194,
+    "ast_hash": "c36e784ba620cf756dbad99b474ac675",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bian-duenos.svg": {
+    "mtime": 1798857498.9256628,
+    "seen": 1798857508.316195,
+    "ast_hash": "a73636bff360ffe41bf7e0ed82387d4d",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bian-interna.svg": {
+    "mtime": 1798857499.0510302,
+    "seen": 1798857508.316195,
+    "ast_hash": "4b32f39ef50a5414773fe9145592e947",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bian-login.svg": {
+    "mtime": 1798857499.0241027,
+    "seen": 1798857508.3161962,
+    "ast_hash": "dc829ed041c534444b74f04c0c1deb28",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bian-pago.svg": {
+    "mtime": 1798857499.0646818,
+    "seen": 1798857508.3161962,
+    "ast_hash": "1deea44a6958ed8528e24ef1eee8e72f",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bian-pagos-14.svg": {
+    "mtime": 1798857498.9627306,
+    "seen": 1798857508.3161972,
+    "ast_hash": "04fc4703f27c5f8eb879ddb9e5b9d1a5",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bian-paisaje.svg": {
+    "mtime": 1798857498.839753,
+    "seen": 1798857508.3161979,
+    "ast_hash": "b82d6fe7b4e7f9dd2f8d441ba7ddf80b",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bian-saldo.svg": {
+    "mtime": 1798857499.0409453,
+    "seen": 1798857508.3161979,
+    "ast_hash": "9bfe94f753946b66cb0bd0573525363c",
+    "semantic_hash": ""
+  },
+  "diagramas/export/bian-togaf.svg": {
+    "mtime": 1798857498.998954,
+    "seen": 1798857508.3161988,
+    "ast_hash": "4d5ebf0978b49a7ca0eb97cc4777cc4c",
     "semantic_hash": ""
   },
   "package-lock.json": {

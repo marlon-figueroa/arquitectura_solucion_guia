@@ -1,0 +1,26 @@
+@startuml bian-login
+!include estilo.puml
+title Escenario · inicio de sesión
+skinparam dpi 130
+skinparam defaultFontSize 12
+
+actor Cliente
+participant "App" as App
+participant "IdP" as IdP
+participant "Canal" as Canal
+participant "Customer Access\nEntitlement" as CAE
+participant "Current Account" as CA
+
+Cliente -> App : abre la app
+App -> IdP : pide autenticación
+IdP -> IdP : segundo factor
+IdP --> App : token OIDC
+App -> Canal : consulta con token
+Canal -> Canal : valida firma y vigencia
+Canal -> CAE : qué cuentas puede mover
+CAE -> CA : reconoce la cuenta
+CA --> CAE : cuenta del cliente
+CAE --> Canal : cuentas habilitadas
+Canal --> App : sesión abierta
+App --> Cliente : puede consultar y pagar
+@enduml

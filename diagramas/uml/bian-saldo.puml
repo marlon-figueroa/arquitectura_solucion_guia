@@ -1,0 +1,32 @@
+@startuml bian-saldo
+!include estilo.puml
+title Escenario · consulta de saldo
+skinparam dpi 130
+skinparam defaultFontSize 12
+
+actor Cliente
+participant "App" as App
+participant "Canal" as Canal
+database "Caché\ninformativa" as Cache
+participant "Current Account" as CA
+participant "Position Keeping" as PK
+
+Cliente -> App : pide saldo
+App -> Canal : consulta autenticada
+Canal -> Cache : ¿dato vigente?
+alt caché vigente
+  Cache --> Canal : saldo informativo
+else caché vencida
+  Canal -> CA : lectura de la cuenta
+  CA -> PK : saldo contable
+  PK --> CA : posición
+  CA --> Canal : saldo de la cuenta
+  Canal -> Cache : guarda unos segundos
+end
+Canal --> App : saldo marcado como informativo
+App --> Cliente : muestra el dato
+note over Canal, PK
+  Un débito nunca usa la caché.
+  El saldo oficial está en Position Keeping.
+end note
+@enduml

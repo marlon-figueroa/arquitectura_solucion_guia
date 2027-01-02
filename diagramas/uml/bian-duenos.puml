@@ -1,0 +1,24 @@
+@startuml bian-duenos
+!include estilo.puml
+title Dueños del recorte · canal y core
+skinparam dpi 140
+skinparam nodesep 16
+skinparam ranksep 48
+skinparam defaultFontSize 12
+left to right direction
+
+rectangle "IdP\nautentica" as idp
+rectangle "Canal\nPayment Order\ny proyección" as canal #FBF8FF
+rectangle "Core\nCurrent Account,\nreserva y asiento" as core
+rectangle "Cámara\nriel interbancario" as cam
+
+idp -right-> canal : sujeto válido
+canal -right-> core : pide reserva o asiento
+canal -down-> cam : envía con la misma clave
+core -down-> cam : liquida con el riel
+
+legend bottom
+  El canal guarda la orden y una vista enmascarada.
+  El core escribe el asiento. La cámara es el riel.
+endlegend
+@enduml

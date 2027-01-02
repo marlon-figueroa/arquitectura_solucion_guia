@@ -724,6 +724,108 @@ body.doc-togaf #TOC li li li a {
   font-size: 9.5pt;
 }
 
+@page bian {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "BIAN · paisaje de servicios e implementación";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-bian {
+  page: bian;
+}
+
+@page bian-apaisada {
+  size: A4 landscape;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "BIAN · paisaje de servicios e implementación";
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #44515c;
+  }
+}
+
+body.doc-bian figure img {
+  width: 60%;
+  max-width: 60%;
+  max-height: 132mm;
+}
+
+body.doc-bian figure.apaisada {
+  page: bian-apaisada;
+}
+
+body.doc-bian figure.apaisada img {
+  width: 60%;
+  max-width: 60%;
+  max-height: 97mm;
+}
+
+body.doc-bian figure.ancha img {
+  width: 92%;
+  max-width: 92%;
+  max-height: 145mm;
+}
+
+body.doc-bian figure.ciclo {
+  page: bian-apaisada;
+  break-before: page;
+  break-after: page;
+}
+
+body.doc-bian figure.ciclo img {
+  width: 82%;
+  max-width: 82%;
+  max-height: 120mm;
+}
+
+body.doc-bian figure.adm img {
+  max-height: 89mm;
+}
+
+body.doc-bian figure.reducida img {
+  width: 42%;
+  max-width: 42%;
+  max-height: 92mm;
+}
+
+body.doc-bian #TOC::before {
+  margin-bottom: 3mm;
+}
+
+body.doc-bian #TOC > ul > li > ul > li {
+  padding: 0.7mm 0 0.45mm;
+}
+
+body.doc-bian #TOC > ul > li > ul > li > a {
+  font-size: 10.5pt;
+}
+
+body.doc-bian #TOC li li li {
+  padding: 0.08mm 0 0.08mm 6mm;
+}
+
+body.doc-bian #TOC li li li a {
+  font-size: 9.5pt;
+}
+
 @page skills-rules-agentes-mcp {
   size: A4 portrait;
   margin: 14mm 12mm 16mm 12mm;

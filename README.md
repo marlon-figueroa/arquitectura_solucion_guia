@@ -215,6 +215,20 @@ bash scripts/build-togaf-pdf.sh
 
 El script regenera los SVG y luego el PDF. Hacen falta Java, Graphviz (`dot`), Pandoc, Google Chrome, `puppeteer-core` y `@mermaid-js/mermaid-cli`.
 
+## BIAN
+
+Manual didáctico de BIAN Service Landscape 14.0: conceptos núcleo, paisaje de servicios, service domains del canal de Banco Horizonte, escenarios y correspondencia con la guía de banca.
+
+- Fuente: [docs/bian.md](docs/bian.md)
+- PDF: [docs/bian.pdf](docs/bian.pdf)
+- Diagramas: [diagramas/export/bian-paisaje.svg](diagramas/export/bian-paisaje.svg), [diagramas/export/bian-anatomia.svg](diagramas/export/bian-anatomia.svg), [diagramas/export/bian-duenos.svg](diagramas/export/bian-duenos.svg), [diagramas/export/bian-pagos-14.svg](diagramas/export/bian-pagos-14.svg), [diagramas/export/bian-togaf.svg](diagramas/export/bian-togaf.svg), [diagramas/export/bian-login.svg](diagramas/export/bian-login.svg), [diagramas/export/bian-saldo.svg](diagramas/export/bian-saldo.svg), [diagramas/export/bian-interna.svg](diagramas/export/bian-interna.svg), [diagramas/export/bian-pago.svg](diagramas/export/bian-pago.svg), [diagramas/export/bian-capas.svg](diagramas/export/bian-capas.svg), [diagramas/export/bian-ciclo-orden.svg](diagramas/export/bian-ciclo-orden.svg)
+
+```bash
+bash scripts/build-bian-pdf.sh
+```
+
+El script regenera los SVG y luego el PDF. Hacen falta Java, Graphviz (`dot`), Pandoc, Google Chrome, `puppeteer-core` y `@mermaid-js/mermaid-cli`.
+
 ## Skills, rules, agentes y MCP
 
 Guía para crear skills y rules, integrar agentes y conectar servidores MCP en un flujo de IA generativa. El caso es Estudio Horizonte: rules de idioma y de fichas, una skill de documentación, un catálogo por MCP y un subagente revisor.

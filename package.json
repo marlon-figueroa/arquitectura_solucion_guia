@@ -15,6 +15,7 @@
     "pdf:olap-warehouse-lake": "bash scripts/build-olap-warehouse-lake-pdf.sh",
     "pdf:arquitectura-4-mas-1": "bash scripts/build-arquitectura-4-mas-1-pdf.sh",
     "pdf:togaf": "bash scripts/build-togaf-pdf.sh",
+    "pdf:bian": "bash scripts/build-bian-pdf.sh",
     "pdf:skills-rules-agentes-mcp": "bash scripts/build-skills-rules-agentes-mcp-pdf.sh",
     "pdf:bash": "bash scripts/build-bash-pdf.sh",
     "pdf:rust": "bash scripts/build-rust-pdf.sh",

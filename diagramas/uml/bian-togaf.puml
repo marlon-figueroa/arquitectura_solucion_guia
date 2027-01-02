@@ -1,0 +1,23 @@
+@startuml bian-togaf
+!include estilo.puml
+title BIAN y TOGAF · dos preguntas distintas
+skinparam dpi 140
+skinparam nodesep 24
+skinparam ranksep 28
+skinparam defaultFontSize 12
+
+rectangle "TOGAF\ncómo se desarrolla\ny se gobierna\nla arquitectura" as togaf #FBF8FF
+rectangle "BIAN\ncómo se nombra\ny se parte\nel negocio bancario" as bian
+rectangle "Guía de banca\ncómo se construye\nel canal" as banca
+rectangle "4+1\nqué vista lee\ncada interesado" as cuatro
+
+togaf -right-> bian : usa el vocabulario
+bian -down-> banca : nombra dueños
+togaf -down-> banca : gobierna el cambio
+banca -right-> cuatro : se explica por vistas
+
+legend bottom
+  TOGAF no sustituye el paisaje.
+  BIAN no sustituye el ADM ni el diagrama de componentes.
+endlegend
+@enduml

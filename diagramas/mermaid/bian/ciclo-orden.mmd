@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph orden["Control record de la orden"]
+    direction TB
+    a["Aceptada"]
+    r["Reservada"]
+    e["Enviada"]
+    l["Liquidada"]
+    x["Rechazada"]
+    v["En revisión"]
+    a --> r --> e
+    e --> l
+    e --> x
+    e --> v
+  end
+
+  subgraph posicion["Control record de la posición"]
+    direction TB
+    d["Disponible"]
+    s["Reservado"]
+    c["Contabilizado"]
+    d --> s
+    s --> c
+    s --> d
+  end
+
+  r -.->|reserva fondos| s
+  l -.->|confirma débito| c
+  x -.->|libera reserva| d
+  v -.->|reserva intacta| s

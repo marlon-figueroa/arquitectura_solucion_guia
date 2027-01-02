@@ -1,0 +1,26 @@
+@startuml bian-interna
+!include estilo.puml
+title Escenario · transferencia interna
+skinparam dpi 130
+skinparam defaultFontSize 12
+
+actor Cliente
+participant "App" as App
+participant "Payment Order" as PO
+participant "Payment Execution" as PE
+participant "Position Keeping" as PK
+
+Cliente -> App : ordena transferencia
+App -> PO : instrucción con clave
+PO -> PO : valida y guarda la orden
+PO -> PE : cumplir dentro del banco
+PE -> PK : débito y crédito juntos
+PK --> PE : asiento
+PE --> PO : referencia del asiento
+PO --> App : transferencia hecha
+App --> Cliente : resultado
+note over PO, PK
+  La respuesta espera el asiento.
+  La misma clave no contabiliza dos veces.
+end note
+@enduml

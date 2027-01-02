@@ -1,0 +1,31 @@
+@startuml bian-pagos-14
+!include estilo.puml
+title Correspondencia didáctica · pagos en BIAN 14.0
+skinparam dpi 140
+skinparam nodesep 18
+skinparam ranksep 28
+skinparam defaultFontSize 12
+left to right direction
+
+rectangle "Guía de banca\nPayment Order" as gpo
+rectangle "14.0 · Obsolete\nPayment Order" as opo #FBF8FF
+rectangle "Sucesor anunciado\nPayment Confirmation" as spo
+
+rectangle "Guía de banca\nPayment Execution" as gpe
+rectangle "14.0 · Obsolete\nPayment Execution" as ope #FBF8FF
+rectangle "Sucesor anunciado\nPayment Settlement" as spe
+
+gpo -right-> opo
+opo -right-> spo
+gpe -right-> ope
+ope -right-> spe
+
+gpo -[hidden]down- gpe
+opo -[hidden]down- ope
+spo -[hidden]down- spe
+
+legend bottom
+  Este manual usa los nombres de la guía de banca para leer el caso.
+  Un diseño nuevo consulta el paisaje 14.0 y sus sucesores.
+endlegend
+@enduml

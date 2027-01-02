@@ -1,0 +1,29 @@
+flowchart TB
+  subgraph exp["Experiencia · recoge el recorrido"]
+    direction LR
+    app["App móvil"]
+    bff["BFF del canal"]
+    agente["Capa multiagente"]
+    app ~~~ bff ~~~ agente
+  end
+
+  subgraph neg["Negocio · un dueño por capacidad"]
+    direction LR
+    cae["Customer Access<br/>Entitlement"]
+    ca["Current Account"]
+    po["Payment Order"]
+    pe["Payment Execution"]
+    pk["Position Keeping"]
+    cae ~~~ ca ~~~ po ~~~ pe ~~~ pk
+  end
+
+  subgraph dat["Datos · el libro permanece en el core"]
+    direction LR
+    proy["Proyección<br/>enmascarada"]
+    orden["Orden y clave"]
+    asiento["Asiento y reserva"]
+    proy ~~~ orden ~~~ asiento
+  end
+
+  exp -->|elige qué capacidad llamar| neg
+  neg -->|lee o escribe el dato de su dueño| dat

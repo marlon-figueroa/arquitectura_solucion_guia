@@ -1,0 +1,32 @@
+@startuml bian-pago
+!include estilo.puml
+title Escenario · pago interbancario
+skinparam dpi 130
+skinparam defaultFontSize 12
+
+actor Cliente
+participant "Payment Order" as PO
+participant "Payment Execution" as PE
+participant "Position Keeping" as PK
+queue "Cola" as Cola
+participant "Cámara" as Cam
+
+Cliente -> PO : orden a otro banco
+PO -> PE : pedir reserva
+PE -> PK : reservar fondos
+PK --> PE : reserva
+PO -> PO : guarda orden y pendiente
+PO --> Cliente : orden aceptada
+PO -> Cola : publica el pendiente
+Cola -> Cam : envía con la misma clave
+alt cámara acusa y liquida
+  Cam --> PE : liquidado
+  PE -> PK : confirma el débito
+else cámara rechaza
+  Cam --> PE : rechazo
+  PE -> PK : libera la reserva
+else reintentos agotados
+  Cola -> PO : orden en revisión
+  note over PK : la reserva sigue intacta
+end
+@enduml
